@@ -36,7 +36,7 @@ export function ToastProvider({ children }) {
           const styles = {
             success: 'bg-white border-emerald-200 text-slate-900 shadow-emerald-950/10',
             error: 'bg-white border-rose-200 text-slate-900 shadow-rose-950/10',
-            info: 'bg-white border-indigo-200 text-slate-900 shadow-indigo-950/10',
+            info: 'bg-white border-blue-200 text-slate-900 shadow-blue-950/10',
           }[t.type];
           const Icon = {
             success: CheckCircle2,
@@ -46,7 +46,7 @@ export function ToastProvider({ children }) {
           const iconColor = {
             success: 'text-emerald-600',
             error: 'text-rose-600',
-            info: 'text-indigo-600',
+            info: 'text-blue-600',
           }[t.type];
 
           return (

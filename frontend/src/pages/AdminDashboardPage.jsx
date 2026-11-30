@@ -267,7 +267,7 @@ export default function AdminDashboardPage() {
     >
       {loading && !dashboard ? (
         <div className="py-20 flex justify-center">
-          <div className="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin" />
+          <div className="w-10 h-10 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin" />
         </div>
       ) : (
         <div className="space-y-6">
@@ -276,7 +276,7 @@ export default function AdminDashboardPage() {
             <div className="space-y-6">
               <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
                 {[
-                  { label: 'Customers', value: metrics.total_customers, icon: Users, color: 'bg-indigo-50 text-indigo-600' },
+                  { label: 'Customers', value: metrics.total_customers, icon: Users, color: 'bg-blue-50 text-blue-600' },
                   { label: 'Total Shops', value: metrics.total_shops, icon: Store, color: 'bg-blue-50 text-blue-600' },
                   { label: 'Pending Shops', value: metrics.pending_shops_count, icon: ShieldAlert, color: 'bg-amber-50 text-amber-600' },
                   { label: 'Products', value: metrics.total_products, icon: Package, color: 'bg-sky-50 text-sky-600' },
@@ -342,7 +342,7 @@ export default function AdminDashboardPage() {
                         <p className="font-bold text-slate-900">#{idx + 1} {s.name}</p>
                         <p className="text-xs text-slate-500">{s.location} • {s.order_count} order(s)</p>
                       </div>
-                      <span className="font-extrabold text-indigo-600">{formatINR(s.revenue)}</span>
+                      <span className="font-extrabold text-blue-600">{formatINR(s.revenue)}</span>
                     </div>
                   ))}
                 </div>
@@ -404,7 +404,7 @@ export default function AdminDashboardPage() {
                       key={st}
                       onClick={() => setShopFilter(st)}
                       className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
-                        shopFilter === st ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200 text-slate-600'
+                        shopFilter === st ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-600'
                       }`}
                     >
                       {st}
@@ -413,7 +413,7 @@ export default function AdminDashboardPage() {
                 </div>
                 <button
                   onClick={() => setShopModal(true)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer"
                 >
                   <Plus className="w-4 h-4" /> Add Campus Shop
                 </button>
@@ -500,7 +500,7 @@ export default function AdminDashboardPage() {
                       key={r}
                       onClick={() => setRoleFilter(r)}
                       className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
-                        roleFilter === r ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200 text-slate-600'
+                        roleFilter === r ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-600'
                       }`}
                     >
                       {r.replace('_', ' ')}
@@ -509,7 +509,7 @@ export default function AdminDashboardPage() {
                 </div>
                 <button
                   onClick={() => setUserModal(true)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer"
                 >
                   <Plus className="w-4 h-4" /> Create Shop Owner / User
                 </button>
@@ -534,7 +534,7 @@ export default function AdminDashboardPage() {
                           <p className="text-xs text-slate-500">@{u.username} • {u.email}</p>
                         </td>
                         <td className="px-4 py-3.5">
-                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
+                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700">
                             {u.role.replace('_', ' ')}
                           </span>
                         </td>
@@ -596,7 +596,7 @@ export default function AdminDashboardPage() {
                 />
                 <button
                   type="submit"
-                  className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm cursor-pointer"
+                  className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm cursor-pointer"
                 >
                   Create Category
                 </button>
@@ -629,7 +629,7 @@ export default function AdminDashboardPage() {
                   type="checkbox"
                   checked={reportedOnlyProducts}
                   onChange={(e) => setReportedOnlyProducts(e.target.checked)}
-                  className="rounded text-indigo-600"
+                  className="rounded text-blue-600"
                 />
                 Show reported products only
               </label>
@@ -709,7 +709,7 @@ export default function AdminDashboardPage() {
                         <p className="text-[11px] text-slate-400">{o.order_group_code}</p>
                       </td>
                       <td className="px-4 py-3.5">{o.customer_name}</td>
-                      <td className="px-4 py-3.5 font-medium text-indigo-700">{o.shop_name}</td>
+                      <td className="px-4 py-3.5 font-medium text-blue-700">{o.shop_name}</td>
                       <td className="px-4 py-3.5 font-extrabold">{formatINR(o.total_amount)}</td>
                       <td className="px-4 py-3.5"><OrderStatusBadge status={o.order_status} /></td>
                       <td className="px-4 py-3.5 text-xs text-slate-600">{o.payment_method_display}</td>
@@ -729,7 +729,7 @@ export default function AdminDashboardPage() {
                   type="checkbox"
                   checked={reportedOnlyReviews}
                   onChange={(e) => setReportedOnlyReviews(e.target.checked)}
-                  className="rounded text-indigo-600"
+                  className="rounded text-blue-600"
                 />
                 Show reported reviews only
               </label>
@@ -843,7 +843,7 @@ export default function AdminDashboardPage() {
               </div>
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm cursor-pointer"
               >
                 Create Account
               </button>
@@ -940,7 +940,7 @@ export default function AdminDashboardPage() {
               />
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm cursor-pointer"
               >
                 Create & Approve Shop
               </button>

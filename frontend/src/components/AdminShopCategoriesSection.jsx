@@ -289,7 +289,7 @@ export default function AdminShopCategoriesSection() {
       <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
         <div>
           <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
-            <FolderTree className="w-5 h-5 text-indigo-600" />
+            <FolderTree className="w-5 h-5 text-blue-600" />
             Shop Categories & Types Management
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -305,7 +305,7 @@ export default function AdminShopCategoriesSection() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search categories or types..."
-              className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-xs sm:text-sm"
+              className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-500 outline-none text-xs sm:text-sm"
             />
           </div>
 
@@ -315,7 +315,7 @@ export default function AdminShopCategoriesSection() {
                 key={f}
                 onClick={() => setStatusFilter(f)}
                 className={`px-2.5 py-1 rounded-lg cursor-pointer transition-colors ${
-                  statusFilter === f ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                  statusFilter === f ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {f}
@@ -325,7 +325,7 @@ export default function AdminShopCategoriesSection() {
 
           <button
             onClick={handleOpenAddCategory}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer transition-colors"
           >
             <Plus className="w-4 h-4" />
             Add Category
@@ -336,7 +336,7 @@ export default function AdminShopCategoriesSection() {
       {/* Main Categories Accordion / List */}
       {loading ? (
         <div className="py-12 flex justify-center">
-          <div className="w-8 h-8 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin" />
         </div>
       ) : filteredCategories.length === 0 ? (
         <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500 text-sm">
@@ -353,7 +353,7 @@ export default function AdminShopCategoriesSection() {
               <div
                 key={cat.id}
                 className={`bg-white rounded-2xl border transition-all duration-200 overflow-hidden shadow-xs ${
-                  isExpanded ? 'border-indigo-300 ring-2 ring-indigo-500/10' : 'border-slate-200 hover:border-slate-300'
+                  isExpanded ? 'border-blue-300 ring-2 ring-blue-500/10' : 'border-slate-200 hover:border-slate-300'
                 }`}
               >
                 {/* Category Header Row */}
@@ -365,7 +365,7 @@ export default function AdminShopCategoriesSection() {
                     <div
                       className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border ${
                         cat.is_active
-                          ? 'bg-indigo-50 border-indigo-100 text-indigo-600'
+                          ? 'bg-blue-50 border-blue-100 text-blue-600'
                           : 'bg-slate-100 border-slate-200 text-slate-400'
                       }`}
                     >
@@ -392,7 +392,7 @@ export default function AdminShopCategoriesSection() {
 
                     <div className="hidden sm:flex items-center gap-4 text-xs font-semibold text-slate-500 px-3">
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-100">
-                        <Store className="w-3.5 h-3.5 text-indigo-600" />
+                        <Store className="w-3.5 h-3.5 text-blue-600" />
                         {shopCount} {shopCount === 1 ? 'Shop' : 'Shops'}
                       </span>
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-100">
@@ -423,7 +423,7 @@ export default function AdminShopCategoriesSection() {
                     <button
                       title="Edit Category"
                       onClick={() => handleOpenEditCategory(cat)}
-                      className="p-2 rounded-xl border border-slate-200 hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200 text-slate-600 text-xs font-semibold cursor-pointer transition-colors"
+                      className="p-2 rounded-xl border border-slate-200 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 text-slate-600 text-xs font-semibold cursor-pointer transition-colors"
                     >
                       <Edit2 className="w-4 h-4" />
                     </button>
@@ -431,7 +431,7 @@ export default function AdminShopCategoriesSection() {
                     <button
                       title="Add Shop Type"
                       onClick={() => handleOpenAddType(cat)}
-                      className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold border border-indigo-200 cursor-pointer transition-colors"
+                      className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold border border-blue-200 cursor-pointer transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Add Type
@@ -452,14 +452,14 @@ export default function AdminShopCategoriesSection() {
                   <div className="bg-slate-50/70 border-t border-slate-100 p-4 sm:p-6 space-y-4">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <Tag className="w-4 h-4 text-indigo-600" />
+                        <Tag className="w-4 h-4 text-blue-600" />
                         <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600">
                           Shop Types under &ldquo;{cat.name}&rdquo; ({shopTypes.length})
                         </h4>
                       </div>
                       <button
                         onClick={() => handleOpenAddType(cat)}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         Add New Type
@@ -475,7 +475,7 @@ export default function AdminShopCategoriesSection() {
                         {shopTypes.map((st) => (
                           <div
                             key={st.id}
-                            className="bg-white rounded-xl border border-slate-200/90 p-3.5 flex items-start justify-between gap-3 shadow-2xs hover:border-indigo-200 transition-colors"
+                            className="bg-white rounded-xl border border-slate-200/90 p-3.5 flex items-start justify-between gap-3 shadow-2xs hover:border-blue-200 transition-colors"
                           >
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2">
@@ -496,7 +496,7 @@ export default function AdminShopCategoriesSection() {
                             <div className="flex items-center gap-1 shrink-0">
                               <button
                                 onClick={() => handleOpenEditType(cat, st)}
-                                className="p-1 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 cursor-pointer"
+                                className="p-1 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 cursor-pointer"
                                 title="Edit Type"
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
@@ -548,7 +548,7 @@ export default function AdminShopCategoriesSection() {
                   value={catForm.name}
                   onChange={(e) => setCatForm((p) => ({ ...p, name: e.target.value }))}
                   placeholder="e.g. Food & Beverages or Electronics & Technology"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-500 outline-none text-sm"
                 />
               </div>
 
@@ -561,7 +561,7 @@ export default function AdminShopCategoriesSection() {
                   value={catForm.description}
                   onChange={(e) => setCatForm((p) => ({ ...p, description: e.target.value }))}
                   placeholder="Brief summary of shops and supplies found in this category..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-500 outline-none text-sm"
                 />
               </div>
 
@@ -579,8 +579,8 @@ export default function AdminShopCategoriesSection() {
                         onClick={() => setCatForm((p) => ({ ...p, icon: ic.name }))}
                         className={`p-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-all ${
                           isSelected
-                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-                            : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'
+                            ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                            : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300'
                         }`}
                       >
                         <CategoryIcon name={ic.name} icon={ic.name} className="w-4 h-4 shrink-0" />
@@ -630,7 +630,7 @@ export default function AdminShopCategoriesSection() {
                   id="catIsActive"
                   checked={catForm.is_active}
                   onChange={(e) => setCatForm((p) => ({ ...p, is_active: e.target.checked }))}
-                  className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                  className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer"
                 />
                 <label htmlFor="catIsActive" className="text-xs font-bold text-slate-700 cursor-pointer">
                   Category is Active (Visible to students and shop owners)
@@ -648,7 +648,7 @@ export default function AdminShopCategoriesSection() {
                 <button
                   type="submit"
                   disabled={savingCat}
-                  className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer disabled:opacity-60 shadow-xs"
+                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer disabled:opacity-60 shadow-xs"
                 >
                   {savingCat ? 'Saving...' : editingCat ? 'Update Category' : 'Create Category'}
                 </button>
@@ -667,7 +667,7 @@ export default function AdminShopCategoriesSection() {
                 <h3 className="font-extrabold text-base text-slate-900">
                   {editingType ? 'Edit Shop Type' : 'Add Shop Type'}
                 </h3>
-                <p className="text-xs text-indigo-600 font-semibold mt-0.5">Under: {targetCategory.name}</p>
+                <p className="text-xs text-blue-600 font-semibold mt-0.5">Under: {targetCategory.name}</p>
               </div>
               <button
                 onClick={() => setTypeModalOpen(false)}
@@ -688,7 +688,7 @@ export default function AdminShopCategoriesSection() {
                   value={typeForm.name}
                   onChange={(e) => setTypeForm((p) => ({ ...p, name: e.target.value }))}
                   placeholder="e.g. Canteen, Bakery, Coffee Shop..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-500 outline-none text-sm"
                 />
               </div>
 
@@ -701,7 +701,7 @@ export default function AdminShopCategoriesSection() {
                   value={typeForm.description}
                   onChange={(e) => setTypeForm((p) => ({ ...p, description: e.target.value }))}
                   placeholder="Brief note about this shop type..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-500 outline-none text-sm"
                 />
               </div>
 
@@ -711,7 +711,7 @@ export default function AdminShopCategoriesSection() {
                   id="typeIsActive"
                   checked={typeForm.is_active}
                   onChange={(e) => setTypeForm((p) => ({ ...p, is_active: e.target.checked }))}
-                  className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                  className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer"
                 />
                 <label htmlFor="typeIsActive" className="text-xs font-bold text-slate-700 cursor-pointer">
                   Shop Type is Active
@@ -729,7 +729,7 @@ export default function AdminShopCategoriesSection() {
                 <button
                   type="submit"
                   disabled={savingType}
-                  className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer disabled:opacity-60 shadow-xs"
+                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer disabled:opacity-60 shadow-xs"
                 >
                   {savingType ? 'Saving...' : editingType ? 'Update Type' : 'Add Shop Type'}
                 </button>
@@ -756,9 +756,9 @@ export default function AdminShopCategoriesSection() {
               </p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs text-indigo-900">
+            <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100 text-xs text-blue-900">
               <p className="font-bold">Recommended Administrator Action:</p>
-              <p className="mt-0.5 text-indigo-700">
+              <p className="mt-0.5 text-blue-700">
                 Deactivate this category to immediately prevent new shops from selecting it and hide it from customer search, while keeping historical order and shop records intact.
               </p>
             </div>

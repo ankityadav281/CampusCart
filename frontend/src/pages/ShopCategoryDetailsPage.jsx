@@ -104,7 +104,7 @@ export default function ShopCategoryDetailsPage() {
           action={
             <Link
               to="/shops"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-sm shadow"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to All Shops
@@ -121,11 +121,11 @@ export default function ShopCategoryDetailsPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Breadcrumb Navigation */}
       <nav className="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
-        <Link to="/" className="hover:text-indigo-600 transition-colors">
+        <Link to="/" className="hover:text-blue-600 transition-colors">
           Home
         </Link>
         <span>/</span>
-        <Link to="/shops" className="hover:text-indigo-600 transition-colors">
+        <Link to="/shops" className="hover:text-blue-600 transition-colors">
           Campus Shops
         </Link>
         <span>/</span>
@@ -133,14 +133,14 @@ export default function ShopCategoryDetailsPage() {
       </nav>
 
       {/* Category Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-10 border border-slate-800 shadow-xl">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-6 sm:p-10 border border-slate-800 shadow-xl">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start gap-4 sm:gap-5">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-indigo-300 flex items-center justify-center shrink-0 shadow-inner">
-              <CategoryIcon name={category.name} icon={category.icon} className="w-8 h-8 sm:w-10 sm:h-10 text-indigo-300" />
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-blue-300 flex items-center justify-center shrink-0 shadow-inner">
+              <CategoryIcon name={category.name} icon={category.icon} className="w-8 h-8 sm:w-10 sm:h-10 text-blue-300" />
             </div>
             <div className="space-y-1.5 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold">
                 <Sparkles className="w-3.5 h-3.5" />
                 University Campus Category
               </div>
@@ -182,7 +182,7 @@ export default function ShopCategoryDetailsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={`Search within ${category.name} (name, location)...`}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none text-sm"
             />
           </div>
 
@@ -207,7 +207,7 @@ export default function ShopCategoryDetailsPage() {
         {shopTypes.length > 0 && (
           <div className="pt-2 border-t border-slate-100">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">
-              <Filter className="w-3.5 h-3.5 text-indigo-600" />
+              <Filter className="w-3.5 h-3.5 text-blue-600" />
               Filter by Shop Type:
             </div>
             <div className="flex flex-wrap gap-2">
@@ -216,7 +216,7 @@ export default function ShopCategoryDetailsPage() {
                 onClick={() => setSelectedType('ALL')}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   selectedType === 'ALL'
-                    ? 'bg-indigo-600 text-white shadow-xs'
+                    ? 'bg-blue-600 text-white shadow-xs'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
@@ -229,8 +229,8 @@ export default function ShopCategoryDetailsPage() {
                   onClick={() => setSelectedType(String(st.id))}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                     selectedType === String(st.id)
-                      ? 'bg-indigo-600 text-white shadow-xs'
-                      : 'bg-white text-slate-600 border border-slate-200 hover:border-indigo-300 hover:text-indigo-600'
+                      ? 'bg-blue-600 text-white shadow-xs'
+                      : 'bg-white text-slate-600 border border-slate-200 hover:border-blue-300 hover:text-blue-600'
                   }`}
                 >
                   {st.name}
@@ -265,7 +265,7 @@ export default function ShopCategoryDetailsPage() {
                   setSearch('');
                   setSelectedType('ALL');
                 }}
-                className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow transition-colors cursor-pointer"
               >
                 Reset Category Filters
               </button>

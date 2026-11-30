@@ -31,7 +31,7 @@ const BENEFITS = [
   },
   {
     icon: Users,
-    color: 'bg-indigo-50 text-indigo-600',
+    color: 'bg-blue-50 text-blue-600',
     title: '5,000+ Campus Reach',
     description: 'Instantly connect with every university student, hostel resident, faculty, and administrative staff member.',
   },
@@ -107,16 +107,16 @@ export default function BecomeShopkeeperPage() {
   return (
     <div className="space-y-16 pb-16">
       {/* Hero Banner Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-indigo-900 via-indigo-800 to-slate-900 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-blue-900 via-blue-800 to-slate-900 text-white">
         <div className="absolute inset-0 opacity-15 pointer-events-none">
-          <div className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-indigo-400 blur-3xl" />
+          <div className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-blue-400 blur-3xl" />
           <div className="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-violet-400 blur-3xl" />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-semibold text-indigo-200">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-semibold text-blue-200">
                 <Store className="w-4 h-4 text-amber-300" />
                 CampusCart Vendor & Merchant Hub
               </div>
@@ -125,7 +125,7 @@ export default function BecomeShopkeeperPage() {
                 Become a Campus <span className="text-amber-300">Shopkeeper.</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-indigo-100 max-w-xl leading-relaxed">
+              <p className="text-base sm:text-lg text-blue-100 max-w-xl leading-relaxed">
                 Bring your campus canteen, bookstore, printing kiosk, or store online. Receive orders before classes end, eliminate counter congestion, and grow your campus sales.
               </p>
 
@@ -162,13 +162,13 @@ export default function BecomeShopkeeperPage() {
               <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 text-white">
                 <div className="text-3xl sm:text-4xl font-extrabold text-amber-300">5,000+</div>
                 <div className="text-sm font-bold text-slate-100 mt-1">Students & Faculty</div>
-                <p className="text-xs text-indigo-200 mt-1">Directly reachable across campus hostels and departments</p>
+                <p className="text-xs text-blue-200 mt-1">Directly reachable across campus hostels and departments</p>
               </div>
 
               <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 text-white">
                 <div className="text-3xl sm:text-4xl font-extrabold text-emerald-300">0%</div>
                 <div className="text-sm font-bold text-slate-100 mt-1">Platform Setup Fee</div>
-                <p className="text-xs text-indigo-200 mt-1">Free university digital commerce for approved campus stores</p>
+                <p className="text-xs text-blue-200 mt-1">Free university digital commerce for approved campus stores</p>
               </div>
 
               <div className="col-span-2 bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 text-white flex items-start gap-4">
@@ -177,7 +177,7 @@ export default function BecomeShopkeeperPage() {
                 </div>
                 <div>
                   <h3 className="font-bold text-base text-white">Smart Pickup Slot Management</h3>
-                  <p className="text-xs sm:text-sm text-indigo-200 mt-0.5 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-blue-200 mt-0.5 leading-relaxed">
                     Say goodbye to chaotic 15-minute recess lines. Customers pick up their pre-packed bags when their slot arrives.
                   </p>
                 </div>
@@ -201,7 +201,7 @@ export default function BecomeShopkeeperPage() {
             {BENEFITS.map((b, i) => (
               <div
                 key={i}
-                className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-950/5 transition-all"
+                className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs hover:border-blue-300 hover:shadow-lg hover:shadow-blue-950/5 transition-all"
               >
                 <div className={`w-12 h-12 rounded-2xl ${b.color} flex items-center justify-center mb-4`}>
                   <b.icon className="w-6 h-6" />
@@ -214,15 +214,15 @@ export default function BecomeShopkeeperPage() {
         </section>
 
         {/* 3 Simple Steps */}
-        <section className="bg-gradient-to-br from-indigo-50 to-blue-50/60 rounded-3xl p-8 sm:p-12 border border-indigo-100">
+        <section className="bg-gradient-to-br from-blue-50 to-blue-50/60 rounded-3xl p-8 sm:p-12 border border-blue-100">
           <div className="text-center max-w-xl mx-auto mb-10 space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">Simple Onboarding</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Simple Onboarding</span>
             <h2 className="text-3xl font-extrabold text-slate-900">How to Open Your Campus Store</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white rounded-2xl p-6 border border-indigo-100 shadow-xs relative">
-              <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center text-lg mb-4">
+            <div className="bg-white rounded-2xl p-6 border border-blue-100 shadow-xs relative">
+              <div className="w-10 h-10 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center text-lg mb-4">
                 1
               </div>
               <h3 className="font-bold text-lg text-slate-900">Enter Details & Category</h3>
@@ -231,8 +231,8 @@ export default function BecomeShopkeeperPage() {
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 border border-indigo-100 shadow-xs relative">
-              <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center text-lg mb-4">
+            <div className="bg-white rounded-2xl p-6 border border-blue-100 shadow-xs relative">
+              <div className="w-10 h-10 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center text-lg mb-4">
                 2
               </div>
               <h3 className="font-bold text-lg text-slate-900">Admin Verification</h3>
@@ -241,8 +241,8 @@ export default function BecomeShopkeeperPage() {
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 border border-indigo-100 shadow-xs relative">
-              <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center text-lg mb-4">
+            <div className="bg-white rounded-2xl p-6 border border-blue-100 shadow-xs relative">
+              <div className="w-10 h-10 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center text-lg mb-4">
                 3
               </div>
               <h3 className="font-bold text-lg text-slate-900">List Products & Start Selling</h3>
@@ -257,7 +257,7 @@ export default function BecomeShopkeeperPage() {
         {isAuthenticated && (
           <section id="shop-registration-section" className="space-y-6 pt-6">
             <div className="text-center max-w-2xl mx-auto space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">Application Form</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Application Form</span>
               <h2 className="text-3xl font-extrabold text-slate-900">Start Your Shopkeeper Application</h2>
               <p className="text-sm text-slate-500">
                 Complete the guided steps below to submit your campus store for administrator approval.
@@ -344,7 +344,7 @@ export default function BecomeShopkeeperPage() {
                     <span>{faq.q}</span>
                     <ChevronDown
                       className={`w-5 h-5 text-slate-400 shrink-0 transition-transform ${
-                        isOpen ? 'rotate-180 text-indigo-600' : ''
+                        isOpen ? 'rotate-180 text-blue-600' : ''
                       }`}
                     />
                   </button>

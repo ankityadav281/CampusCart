@@ -37,7 +37,7 @@ const EMPTY_PRODUCT_FORM = {
 const NEXT_ACTION_META = {
   ACCEPTED: { label: 'Accept Order', cls: 'bg-emerald-600 hover:bg-emerald-700 text-white' },
   REJECTED: { label: 'Reject', cls: 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200' },
-  PREPARING: { label: 'Start Preparing', cls: 'bg-indigo-600 hover:bg-indigo-700 text-white' },
+  PREPARING: { label: 'Start Preparing', cls: 'bg-blue-600 hover:bg-blue-700 text-white' },
   READY_FOR_PICKUP: { label: 'Mark Ready for Pickup', cls: 'bg-blue-600 hover:bg-blue-700 text-white' },
   COMPLETED: { label: 'Mark Completed', cls: 'bg-slate-900 hover:bg-slate-800 text-white' },
 };
@@ -283,7 +283,7 @@ export default function ShopOwnerDashboardPage() {
     >
       {loading && !dashboard ? (
         <div className="py-20 flex justify-center">
-          <div className="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin" />
+          <div className="w-10 h-10 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin" />
         </div>
       ) : !shop ? (
         <EmptyState
@@ -311,7 +311,7 @@ export default function ShopOwnerDashboardPage() {
             <div className="space-y-6">
               <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
                 {[
-                  { label: 'Total Products', value: metrics.total_products, icon: Package, color: 'bg-indigo-50 text-indigo-600' },
+                  { label: 'Total Products', value: metrics.total_products, icon: Package, color: 'bg-blue-50 text-blue-600' },
                   { label: 'Total Orders', value: metrics.total_orders, icon: ShoppingBag, color: 'bg-blue-50 text-blue-600' },
                   { label: 'Pending Orders', value: metrics.pending_orders, icon: Clock, color: 'bg-amber-50 text-amber-600' },
                   { label: 'Completed', value: metrics.completed_orders, icon: Check, color: 'bg-emerald-50 text-emerald-600' },
@@ -338,7 +338,7 @@ export default function ShopOwnerDashboardPage() {
                     <h2 className="font-extrabold text-slate-900">Recent Incoming Orders</h2>
                     <button
                       onClick={() => setActiveTab('orders')}
-                      className="text-xs font-bold text-indigo-600 hover:underline cursor-pointer"
+                      className="text-xs font-bold text-blue-600 hover:underline cursor-pointer"
                     >
                       Manage All →
                     </button>
@@ -391,7 +391,7 @@ export default function ShopOwnerDashboardPage() {
                     </h2>
                     <button
                       onClick={openAddProduct}
-                      className="text-xs font-bold text-indigo-600 hover:underline cursor-pointer"
+                      className="text-xs font-bold text-blue-600 hover:underline cursor-pointer"
                     >
                       + Add Product
                     </button>
@@ -415,7 +415,7 @@ export default function ShopOwnerDashboardPage() {
                           </div>
                           <button
                             onClick={() => handleQuickStockToggle(p, { stock_quantity: p.stock_quantity + 20 })}
-                            className="shrink-0 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
+                            className="shrink-0 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer"
                           >
                             +20 Stock
                           </button>
@@ -439,8 +439,8 @@ export default function ShopOwnerDashboardPage() {
                       onClick={() => setOrderStatusFilter(st)}
                       className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
                         orderStatusFilter === st
-                          ? 'bg-indigo-600 text-white'
-                          : 'bg-white border border-slate-200 text-slate-600 hover:border-indigo-300'
+                          ? 'bg-blue-600 text-white'
+                          : 'bg-white border border-slate-200 text-slate-600 hover:border-blue-300'
                       }`}
                     >
                       {st.replaceAll('_', ' ')}
@@ -466,7 +466,7 @@ export default function ShopOwnerDashboardPage() {
                             Customer: <strong className="text-slate-800">{ord.customer_name}</strong> ({ord.customer_phone || ord.customer_email})
                             {ord.customer_student_id ? ` • ID: ${ord.customer_student_id}` : ''}
                           </p>
-                          <p className="text-xs text-indigo-700 font-semibold">
+                          <p className="text-xs text-blue-700 font-semibold">
                             Pickup Slot: {ord.pickup_time}
                           </p>
                           {ord.customer_notes && (
@@ -534,7 +534,7 @@ export default function ShopOwnerDashboardPage() {
                     value={productSearch}
                     onChange={(e) => setProductSearch(e.target.value)}
                     placeholder="Search your products..."
-                    className="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm outline-none focus:bg-white focus:border-indigo-500 w-full sm:w-64"
+                    className="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm outline-none focus:bg-white focus:border-blue-500 w-full sm:w-64"
                   />
                   <select
                     value={stockFilter}
@@ -548,7 +548,7 @@ export default function ShopOwnerDashboardPage() {
                 </div>
                 <button
                   onClick={openAddProduct}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   Add New Product
@@ -580,7 +580,7 @@ export default function ShopOwnerDashboardPage() {
                             <div className="min-w-0">
                               <p className="font-bold text-slate-900 truncate max-w-[220px]">{p.name}</p>
                               {p.is_featured && (
-                                <span className="text-[10px] font-bold text-indigo-600 uppercase">Featured</span>
+                                <span className="text-[10px] font-bold text-blue-600 uppercase">Featured</span>
                               )}
                             </div>
                           </div>
@@ -607,7 +607,7 @@ export default function ShopOwnerDashboardPage() {
                             </span>
                             <button
                               onClick={() => handleQuickStockToggle(p, { stock_quantity: p.stock_quantity + 10 })}
-                              className="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-indigo-100 text-xs font-bold text-indigo-700 cursor-pointer"
+                              className="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-blue-100 text-xs font-bold text-blue-700 cursor-pointer"
                             >
                               +10
                             </button>
@@ -629,7 +629,7 @@ export default function ShopOwnerDashboardPage() {
                           <div className="inline-flex items-center gap-1.5">
                             <button
                               onClick={() => openEditProduct(p)}
-                              className="p-2 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 cursor-pointer"
+                              className="p-2 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 cursor-pointer"
                               title="Edit product"
                             >
                               <Edit3 className="w-4 h-4" />
@@ -669,7 +669,7 @@ export default function ShopOwnerDashboardPage() {
                           </p>
                           <p className="text-xs text-slate-500">{item.units_sold} unit(s) sold</p>
                         </div>
-                        <span className="font-extrabold text-indigo-600">{formatINR(item.revenue)}</span>
+                        <span className="font-extrabold text-blue-600">{formatINR(item.revenue)}</span>
                       </div>
                     ))}
                   </div>
@@ -694,7 +694,7 @@ export default function ShopOwnerDashboardPage() {
                             </div>
                             <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
                               <div
-                                className="h-full bg-indigo-600 rounded-full"
+                                className="h-full bg-blue-600 rounded-full"
                                 style={{ width: `${Math.max((d.revenue / maxRev) * 100, 6)}%` }}
                               />
                             </div>
@@ -812,7 +812,7 @@ export default function ShopOwnerDashboardPage() {
                     type="file"
                     accept="image/*"
                     onChange={(e) => setShopFiles((f) => ({ ...f, logo: e.target.files?.[0] || null }))}
-                    className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-700 file:font-semibold"
+                    className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold"
                   />
                 </div>
                 <div>
@@ -821,7 +821,7 @@ export default function ShopOwnerDashboardPage() {
                     type="file"
                     accept="image/*"
                     onChange={(e) => setShopFiles((f) => ({ ...f, banner: e.target.files?.[0] || null }))}
-                    className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-700 file:font-semibold"
+                    className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold"
                   />
                 </div>
               </div>
@@ -829,7 +829,7 @@ export default function ShopOwnerDashboardPage() {
               <button
                 type="submit"
                 disabled={savingShop}
-                className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm cursor-pointer disabled:opacity-60"
+                className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm cursor-pointer disabled:opacity-60"
               >
                 {savingShop ? 'Saving...' : 'Save Shop Profile'}
               </button>
@@ -932,7 +932,7 @@ export default function ShopOwnerDashboardPage() {
                   type="file"
                   accept="image/*"
                   onChange={(e) => setProductForm((f) => ({ ...f, image: e.target.files?.[0] || null }))}
-                  className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-700 file:font-semibold"
+                  className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold"
                 />
               </div>
               <div className="flex items-center gap-5">
@@ -941,7 +941,7 @@ export default function ShopOwnerDashboardPage() {
                     type="checkbox"
                     checked={productForm.is_available}
                     onChange={(e) => setProductForm((f) => ({ ...f, is_available: e.target.checked }))}
-                    className="rounded text-indigo-600"
+                    className="rounded text-blue-600"
                   />
                   Available for sale
                 </label>
@@ -950,7 +950,7 @@ export default function ShopOwnerDashboardPage() {
                     type="checkbox"
                     checked={productForm.is_featured}
                     onChange={(e) => setProductForm((f) => ({ ...f, is_featured: e.target.checked }))}
-                    className="rounded text-indigo-600"
+                    className="rounded text-blue-600"
                   />
                   Featured badge
                 </label>
@@ -966,7 +966,7 @@ export default function ShopOwnerDashboardPage() {
                 <button
                   type="submit"
                   disabled={savingProduct}
-                  className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm cursor-pointer disabled:opacity-60"
+                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm cursor-pointer disabled:opacity-60"
                 >
                   {savingProduct ? 'Saving...' : editingProduct ? 'Save Changes' : 'Create Product'}
                 </button>
