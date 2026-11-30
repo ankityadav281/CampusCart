@@ -55,15 +55,17 @@ export default function Navbar() {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `text-xs sm:text-sm font-bold transition-colors ${
-      isActive ? 'text-indigo-600' : 'text-slate-600 hover:text-indigo-600'
+    `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+      isActive
+        ? 'bg-slate-900 text-white shadow-xs'
+        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
     }`;
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-2xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-17 flex items-center justify-between gap-3 sm:gap-4">
-          {/* Logo & Quick Commerce Location Header */}
+        <div className="h-17 flex items-center justify-between gap-4">
+          {/* 1. Left: Logo & Quick Commerce Location Header */}
           <div className="flex items-center gap-3 sm:gap-4 shrink-0">
             <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
               <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-600 via-rose-500 to-amber-500 flex items-center justify-center text-white shadow-md shadow-rose-600/30 group-hover:scale-105 transition-transform">
@@ -92,126 +94,129 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Desktop Navigation & Actions */}
-          <div className="hidden md:flex items-center gap-3 lg:gap-4 whitespace-nowrap">
-            <nav className="flex items-center gap-3 lg:gap-4 whitespace-nowrap">
-              <NavLink to="/shops" className={navLinkClass}>
-                Shops
-              </NavLink>
-              <NavLink to="/products" className={navLinkClass}>
-                Products
-              </NavLink>
+          {/* 2. Center: Navigation Links (Cleanly Spaced) */}
+          <nav className="hidden md:flex items-center gap-1.5 lg:gap-2">
+            <NavLink to="/shops" className={navLinkClass}>
+              <Store className="w-4 h-4" />
+              <span>Shops</span>
+            </NavLink>
+            <NavLink to="/products" className={navLinkClass}>
+              <ShoppingBag className="w-4 h-4" />
+              <span>Products</span>
+            </NavLink>
+            <NavLink
+              to="/products?on_sale=true"
+              className={({ isActive }) =>
+                `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                  isActive
+                    ? 'bg-amber-500 text-white shadow-xs'
+                    : 'text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200/70'
+                }`
+              }
+            >
+              <Percent className="w-3.5 h-3.5 text-amber-600" />
+              <span>Offers</span>
+            </NavLink>
+
+            {/* Direct "Become a Shopkeeper" - strictly hidden for authenticated customers */}
+            {!isAuthenticated && (
               <NavLink
-                to="/products?on_sale=true"
+                to="/become-shopkeeper"
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1 text-xs sm:text-sm font-bold transition-colors ${
-                    isActive ? 'text-amber-600' : 'text-slate-600 hover:text-amber-600'
+                  `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                    isActive
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'text-indigo-700 bg-indigo-50/70 hover:bg-indigo-100 border border-indigo-200/80'
                   }`
                 }
               >
-                <Percent className="w-3.5 h-3.5 text-amber-500" />
-                <span>Offers</span>
+                <Store className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Become a Shopkeeper</span>
               </NavLink>
+            )}
 
-              {/* Direct "Become a Shopkeeper" - strictly hidden for authenticated customers */}
-              {!isAuthenticated && (
-                <NavLink
-                  to="/become-shopkeeper"
-                  className={({ isActive }) =>
-                    `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
-                      isActive
-                        ? 'text-indigo-600 bg-indigo-50 border border-indigo-200'
-                        : 'text-slate-700 hover:text-indigo-600 hover:bg-slate-100'
-                    }`
-                  }
-                >
-                  <Store className="w-3.5 h-3.5 text-indigo-600" />
-                  <span>Become a Shopkeeper</span>
-                </NavLink>
-              )}
+            {isAuthenticated && (
+              <NavLink to="/my-orders" className={navLinkClass}>
+                <Package className="w-4 h-4" />
+                <span>My Orders</span>
+              </NavLink>
+            )}
+          </nav>
 
-              {isAuthenticated && (
-                <NavLink to="/my-orders" className={navLinkClass}>
-                  My Orders
-                </NavLink>
-              )}
-            </nav>
-
-            <div className="h-5 w-px bg-slate-200" />
-
-            <div className="flex items-center gap-2">
-              {isShopOwner && (
-                <Link
-                  to="/shop-dashboard"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold transition-colors"
-                >
-                  <Store className="w-3.5 h-3.5" />
-                  Shop Dashboard
-                </Link>
-              )}
-              {isAdmin && (
-                <Link
-                  to="/admin-dashboard"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-white hover:bg-indigo-700 text-xs font-bold transition-colors"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  Admin
-                </Link>
-              )}
-
-              <NotificationBell />
-
-              {/* Quick-Commerce Blinkit-Style Cart Pill Button */}
+          {/* 3. Right: Action Buttons (Cart & Account with Matching Heights) */}
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+            {isShopOwner && (
               <Link
-                to="/cart"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-sm shadow-emerald-600/25 active:scale-95 transition-all"
-                aria-label="Shopping Cart"
+                to="/shop-dashboard"
+                className="h-10 inline-flex items-center gap-1.5 px-3.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition-colors"
               >
-                <ShoppingCart className="w-4 h-4 text-white" />
-                {cart.total_items > 0 ? (
-                  <span className="flex items-center gap-1">
-                    <span>{cart.total_items} items</span>
-                    <span className="opacity-60">•</span>
-                    <span>{formatINR(cart.grand_total)}</span>
-                  </span>
-                ) : (
-                  <span>My Cart</span>
-                )}
+                <Store className="w-4 h-4" />
+                Shop Dashboard
               </Link>
+            )}
+            {isAdmin && (
+              <Link
+                to="/admin-dashboard"
+                className="h-10 inline-flex items-center gap-1.5 px-3.5 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-xs font-bold transition-colors"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                Admin
+              </Link>
+            )}
 
-              {/* Account / Login Trigger with Popover Dropdown */}
-              <div className="relative" ref={dropdownRef}>
-                {isAuthenticated ? (
-                  <button
-                    onClick={() => setDropdownOpen((v) => !v)}
-                    className="flex items-center gap-2 pl-2 pr-2.5 py-1.5 rounded-2xl border border-slate-200 hover:border-indigo-300 bg-white transition-colors cursor-pointer shadow-2xs"
-                  >
-                    <div className="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">
-                      {(user.full_name || user.username).slice(0, 1).toUpperCase()}
-                    </div>
-                    <span className="text-xs font-bold text-slate-800 max-w-[90px] truncate">
-                      {user.full_name?.split(' ')[0] || user.username}
-                    </span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
-                        dropdownOpen ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                ) : (
-                  <button
-                    onClick={() => setDropdownOpen((v) => !v)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl border border-slate-200 hover:border-indigo-500 hover:text-indigo-600 text-slate-800 font-bold text-xs sm:text-sm bg-white transition-all cursor-pointer shadow-2xs"
-                  >
-                    <User className="w-4 h-4 text-slate-600" />
-                    <span>Login</span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
-                        dropdownOpen ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                )}
+            <NotificationBell />
+
+            {/* Quick-Commerce Cart Button (Height: h-10) */}
+            <Link
+              to="/cart"
+              className="h-10 inline-flex items-center gap-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-xs active:scale-95 transition-all"
+              aria-label="Shopping Cart"
+            >
+              <ShoppingCart className="w-4 h-4 text-white" />
+              {cart.total_items > 0 ? (
+                <span className="flex items-center gap-1.5">
+                  <span>{cart.total_items} items</span>
+                  <span className="opacity-60">•</span>
+                  <span>{formatINR(cart.grand_total)}</span>
+                </span>
+              ) : (
+                <span>My Cart</span>
+              )}
+            </Link>
+
+            {/* Account / Login Trigger (Height: h-10) */}
+            <div className="relative" ref={dropdownRef}>
+              {isAuthenticated ? (
+                <button
+                  onClick={() => setDropdownOpen((v) => !v)}
+                  className="h-10 flex items-center gap-2 px-3 rounded-xl border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 transition-all cursor-pointer shadow-2xs"
+                >
+                  <div className="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-black flex items-center justify-center">
+                    {(user.full_name || user.username).slice(0, 1).toUpperCase()}
+                  </div>
+                  <span className="text-xs font-bold text-slate-800 max-w-[90px] truncate">
+                    {user.full_name?.split(' ')[0] || user.username}
+                  </span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
+                      dropdownOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+              ) : (
+                <button
+                  onClick={() => setDropdownOpen((v) => !v)}
+                  className="h-10 flex items-center gap-2 px-4 rounded-xl border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-2xs active:scale-95"
+                >
+                  <User className="w-4 h-4 text-slate-600" />
+                  <span>Login</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
+                      dropdownOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+              )}
 
                 {/* Dropdown Menu */}
                 {dropdownOpen && (
@@ -332,7 +337,6 @@ export default function Navbar() {
                 )}
               </div>
             </div>
-          </div>
 
           {/* Mobile Actions */}
           <div className="flex md:hidden items-center gap-2">

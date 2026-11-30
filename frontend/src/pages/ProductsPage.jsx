@@ -389,15 +389,25 @@ export default function ProductsPage() {
             </div>
           ) : products.length === 0 ? (
             <EmptyState
-              title="No campus products found"
-              description="Try adjusting your search query, price filters, or category aisle to discover available items."
+              title={
+                search || category || shop || minPrice || maxPrice || availableOnly || onSale
+                  ? 'No matching campus products found'
+                  : 'No products added yet'
+              }
+              description={
+                search || category || shop || minPrice || maxPrice || availableOnly || onSale
+                  ? 'Try adjusting your search query, price filters, or category aisle to discover available items.'
+                  : 'Registered campus store owners have not added any products yet. Products will appear here as soon as they are added from the shopkeeper dashboard.'
+              }
               action={
-                <button
-                  onClick={clearFilters}
-                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors shadow"
-                >
-                  Reset All Filters
-                </button>
+                (search || category || shop || minPrice || maxPrice || availableOnly || onSale) && (
+                  <button
+                    onClick={clearFilters}
+                    className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors shadow"
+                  >
+                    Reset All Filters
+                  </button>
+                )
               }
             />
           ) : (

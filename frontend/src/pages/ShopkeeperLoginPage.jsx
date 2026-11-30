@@ -98,7 +98,7 @@ export default function ShopkeeperLoginPage() {
                   required
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
-                  placeholder="e.g. lovelybakestudio or store@campus.edu"
+                  placeholder="e.g. campusstore or store@campus.edu"
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all text-slate-800"
                 />
               </div>

@@ -239,7 +239,7 @@ export default function ShopkeeperRegisterPage() {
                   name="shop_name"
                   value={formData.shop_name}
                   onChange={handleShopNameChange}
-                  placeholder="e.g. Lovely Bake Studio"
+                  placeholder="e.g. Campus Stationery & Prints"
                   className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border ${
                     fieldErrors.shop_name ? 'border-rose-400 focus:border-rose-500' : 'border-slate-200 focus:border-indigo-500'
                   } focus:bg-white outline-none text-sm transition-all`}
@@ -261,7 +261,7 @@ export default function ShopkeeperRegisterPage() {
                   name="username"
                   value={formData.username}
                   onChange={handleUsernameChange}
-                  placeholder="e.g. lovelybakestudio"
+                  placeholder="e.g. campusstationery"
                   className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border ${
                     fieldErrors.username ? 'border-rose-400 focus:border-rose-500' : 'border-slate-200 focus:border-indigo-500'
                   } focus:bg-white outline-none text-sm transition-all`}

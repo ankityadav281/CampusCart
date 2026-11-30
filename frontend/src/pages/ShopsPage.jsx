@@ -284,11 +284,15 @@ export default function ShopsPage() {
       ) : shops.length === 0 ? (
         <EmptyState
           icon={Store}
-          title="No campus shops match your filters"
+          title={
+            search || selectedCategory !== 'All' || selectedType !== 'All'
+              ? 'No campus shops match your filters'
+              : 'No registered campus shops yet'
+          }
           description={
             search || selectedCategory !== 'All' || selectedType !== 'All'
               ? 'Try adjusting your search terms or clearing category filters to discover more campus stores.'
-              : 'There are currently no active campus stores listed.'
+              : 'Campus stores will appear here as soon as merchants complete their registration and are approved.'
           }
           action={
             (search || selectedCategory !== 'All' || selectedType !== 'All') && (

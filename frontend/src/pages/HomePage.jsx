@@ -2,22 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
-  BookOpen,
-  CheckCircle2,
   Clock,
-  Laptop,
   Percent,
-  Printer,
   Search,
-  ShieldCheck,
-  Shirt,
   ShoppingBag,
-  ShoppingBasket,
-  Sparkles,
   Store,
   TrendingUp,
-  Users,
-  UtensilsCrossed,
   Zap,
 } from 'lucide-react';
 import { marketplaceAPI, shopCategoryAPI } from '../services/api';
@@ -25,24 +15,14 @@ import { useAuth } from '../context/AuthContext';
 import ProductCard from '../components/ProductCard';
 import ShopCard from '../components/ShopCard';
 import ShopCategoryCard from '../components/ShopCategoryCard';
+import CategoryIcon from '../components/CategoryIcon';
 import { ProductCardSkeleton, ShopCardSkeleton } from '../components/Skeletons';
-
-const QUICK_SUGGESTIONS = [
-  'Cold Coffee',
-  'Notebooks',
-  'Sandwiches',
-  'Lab Coat',
-  'Thesis Print',
-  'Samosa',
-  'Earphones',
-];
 
 export default function HomePage() {
   const { isAuthenticated, isCustomer } = useAuth();
   const navigate = useNavigate();
   const [heroSearch, setHeroSearch] = useState('');
   const [summary, setSummary] = useState({ active_products: 0, approved_shops: 0, campus_members: 0 });
-  const [categories, setCategories] = useState([]);
   const [shopCategories, setShopCategories] = useState([]);
   const [shops, setShops] = useState([]);
   const [popularProducts, setPopularProducts] = useState([]);
@@ -55,9 +35,8 @@ export default function HomePage() {
     async function load() {
       setLoading(true);
       try {
-        const [sumRes, catRes, shopCatRes, shopRes, popRes, recRes, offRes] = await Promise.all([
+        const [sumRes, shopCatRes, shopRes, popRes, recRes, offRes] = await Promise.all([
           marketplaceAPI.getSummary(),
-          marketplaceAPI.getCategories(),
           shopCategoryAPI.list(),
           marketplaceAPI.getShops(),
           marketplaceAPI.getProducts({ sort: 'popular', limit: 8 }),
@@ -65,15 +44,14 @@ export default function HomePage() {
           marketplaceAPI.getProducts({ on_sale: 'true', limit: 4 }),
         ]);
         if (!active) return;
-        setSummary(sumRes.data);
-        setCategories(catRes.data);
+        setSummary(sumRes.data || { active_products: 0, approved_shops: 0, campus_members: 0 });
         setShopCategories(shopCatRes.data || []);
-        setShops(shopRes.data.slice(0, 6));
-        setPopularProducts(popRes.data);
-        setRecentProducts(recRes.data);
-        setOfferProducts(offRes.data);
+        setShops(shopRes.data || []);
+        setPopularProducts(popRes.data || []);
+        setRecentProducts(recRes.data || []);
+        setOfferProducts(offRes.data || []);
       } catch {
-        // handled gracefully by empty states
+        // Handled gracefully
       } finally {
         if (active) setLoading(false);
       }
@@ -90,13 +68,11 @@ export default function HomePage() {
     navigate(q ? `/products?search=${encodeURIComponent(q)}` : '/products');
   };
 
-  const handleQuickChip = (term) => {
-    navigate(`/products?search=${encodeURIComponent(term)}`);
-  };
+  const hasAnyProducts = popularProducts.length > 0 || recentProducts.length > 0 || offerProducts.length > 0;
 
   return (
     <div className="space-y-12 pb-16">
-      {/* Top Quick-Commerce Announcement Strip - Zomato/Blinkit Punchy Strip */}
+      {/* Top Quick-Commerce Announcement Strip */}
       <div className="bg-gradient-to-r from-rose-600 via-red-600 to-amber-500 text-white text-xs font-black py-2.5 px-4 shadow-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 truncate">
@@ -104,7 +80,7 @@ export default function HomePage() {
               ⚡ 10-15 Min Ready
             </span>
             <span className="truncate">
-              Order from university canteens, stationery & daily marts • Zero recess queues!
+              Pre-order from registered university stores • Pick up at counter without queues!
             </span>
           </div>
           <Link
@@ -117,7 +93,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Hero Section (Blinkit / Zomato Quick-Commerce Style) */}
+      {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#1E112A] to-[#0F172A] text-white rounded-3xl mx-4 sm:mx-6 lg:mx-8 p-6 sm:p-10 lg:p-14 shadow-xl border border-rose-950/40">
         <div className="absolute inset-0 opacity-20 pointer-events-none">
           <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-rose-600 blur-3xl" />
@@ -131,17 +107,17 @@ export default function HomePage() {
           </div>
 
           <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]">
-            Campus Food, Books & Essentials,{' '}
+            Campus Stores & Essentials,{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-400 to-amber-200">
               Ready in 10 Mins ⚡
             </span>
           </h1>
 
           <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
-            Order ahead from university cafeterias, stationery centers, electronics hubs, and book depots. Collect directly at the counter with zero queue waiting.
+            Browse registered university campus stores, check live product availability, and collect orders directly at the counter.
           </p>
 
-          {/* Quick Commerce Search Input */}
+          {/* Search Input */}
           <form onSubmit={handleHeroSearch} className="max-w-2xl mx-auto pt-2">
             <div className="relative flex items-center bg-white rounded-2xl p-1.5 shadow-2xl border-2 border-white/40 focus-within:border-emerald-500 transition-all">
               <Search className="w-5 h-5 text-slate-400 ml-3.5 shrink-0" />
@@ -149,7 +125,7 @@ export default function HomePage() {
                 type="text"
                 value={heroSearch}
                 onChange={(e) => setHeroSearch(e.target.value)}
-                placeholder='Search "cold coffee", "notebooks", "samosa", "lab coat", "printouts"...'
+                placeholder="Search products or stores across campus..."
                 className="w-full px-3 py-2.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 outline-none bg-transparent"
               />
               <button
@@ -161,29 +137,14 @@ export default function HomePage() {
             </div>
           </form>
 
-          {/* Quick Search Chips */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs">
-            <span className="text-slate-400 font-semibold mr-1">Trending:</span>
-            {QUICK_SUGGESTIONS.map((term) => (
-              <button
-                key={term}
-                type="button"
-                onClick={() => handleQuickChip(term)}
-                className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 border border-white/10 font-bold transition-all cursor-pointer"
-              >
-                {term}
-              </button>
-            ))}
-          </div>
-
-          {/* Micro Stat Badges */}
+          {/* Micro Stat Badges (Strictly Real Dynamic Data Only) */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-3xl mx-auto">
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/10">
-              <div className="text-xl sm:text-2xl font-black text-white">{summary.active_products || '45+'}</div>
+              <div className="text-xl sm:text-2xl font-black text-white">{summary.active_products ?? 0}</div>
               <p className="text-[11px] font-bold text-slate-300 uppercase">Live Products</p>
             </div>
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/10">
-              <div className="text-xl sm:text-2xl font-black text-emerald-400">{summary.approved_shops || '7'}</div>
+              <div className="text-xl sm:text-2xl font-black text-emerald-400">{summary.approved_shops ?? 0}</div>
               <p className="text-[11px] font-bold text-slate-300 uppercase">Verified Stores</p>
             </div>
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/10">
@@ -192,63 +153,103 @@ export default function HomePage() {
             </div>
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/10">
               <div className="text-xl sm:text-2xl font-black text-teal-300">0%</div>
-              <p className="text-[11px] font-bold text-slate-300 uppercase">Recess Queue</p>
+              <p className="text-[11px] font-bold text-slate-300 uppercase">Queue Hassle</p>
             </div>
           </div>
         </div>
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-        {/* Quick-Commerce Category Grid (Blinkit Style Icon Cards) */}
-        <section>
-          <div className="flex items-center justify-between mb-5">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                Quick Category Aisles
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-                Pick your campus aisle for quick item browsing
-              </p>
+        {/* Dynamic Category Aisles (From Actual Database Categories Only) */}
+        {shopCategories.length > 0 && (
+          <section>
+            <div className="flex items-center justify-between mb-5">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                  Campus Store Categories
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  Browse stores by official campus categories
+                </p>
+              </div>
+              <Link
+                to="/shops"
+                className="text-xs sm:text-sm font-extrabold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1"
+              >
+                View all stores <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
-            <Link
-              to="/products"
-              className="text-xs sm:text-sm font-extrabold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1"
-            >
-              See all items <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-            {[
-              { id: 'canteen', name: 'Canteen & Food', icon: UtensilsCrossed, color: 'bg-amber-50 text-amber-600 border-amber-200' },
-              { id: 'stationery', name: 'Stationery', icon: BookOpen, color: 'bg-indigo-50 text-indigo-600 border-indigo-200' },
-              { id: 'groceries', name: 'Hostel Mart', icon: ShoppingBasket, color: 'bg-emerald-50 text-emerald-600 border-emerald-200' },
-              { id: 'electronics', name: 'Electronics', icon: Laptop, color: 'bg-purple-50 text-purple-600 border-purple-200' },
-              { id: 'printing', name: 'Printing & Xerox', icon: Printer, color: 'bg-blue-50 text-blue-600 border-blue-200' },
-              { id: 'clothing', name: 'Apparel & Labs', icon: Shirt, color: 'bg-rose-50 text-rose-600 border-rose-200' },
-              { id: 'personal', name: 'Care & Grooming', icon: Sparkles, color: 'bg-pink-50 text-pink-600 border-pink-200' },
-              { id: 'all-shops', name: 'Campus Shops', icon: Store, color: 'bg-sky-50 text-sky-600 border-sky-200' },
-            ].map((cat, i) => {
-              const Icon = cat.icon;
-              return (
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+              {shopCategories.map((cat) => (
                 <Link
                   key={cat.id}
-                  to={cat.id === 'all-shops' ? '/shops' : `/products?search=${encodeURIComponent(cat.name.split(' ')[0])}`}
+                  to={`/shops?category=${cat.id}`}
                   className="bg-white rounded-2xl border border-slate-200/90 hover:border-emerald-500 p-3 flex flex-col items-center text-center shadow-2xs hover:shadow-md transition-all group"
                 >
-                  <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-2 border ${cat.color} group-hover:scale-105 transition-transform`}>
-                    <Icon className="w-6 h-6" />
+                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-2 border bg-slate-50 text-indigo-600 border-indigo-100 group-hover:scale-105 transition-transform">
+                    <CategoryIcon name={cat.name} icon={cat.icon} className="w-6 h-6" />
                   </div>
                   <span className="text-xs font-bold text-slate-800 group-hover:text-emerald-700 leading-tight">
                     {cat.name}
                   </span>
+                  {cat.shop_count !== undefined && cat.shop_count > 0 && (
+                    <span className="mt-1 px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">
+                      {cat.shop_count} {cat.shop_count === 1 ? 'store' : 'stores'}
+                    </span>
+                  )}
                 </Link>
-              );
-            })}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+        )}
 
-        {/* Special Campus Flash Offers */}
+        {/* Featured Campus Shops (Only Registered Approved Stores) */}
+        {shops.length > 0 ? (
+          <section>
+            <div className="flex items-center justify-between mb-5">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                  <Store className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+                    Registered University Stores
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-500">
+                    Verified campus merchants ready to prepare your counter pickup
+                  </p>
+                </div>
+              </div>
+              <Link
+                to="/shops"
+                className="text-xs sm:text-sm font-extrabold text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1"
+              >
+                All stores ({shops.length}) <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {shops.map((shop) => (
+                <ShopCard key={shop.id} shop={shop} />
+              ))}
+            </div>
+          </section>
+        ) : (
+          !loading && (
+            <section className="bg-white rounded-3xl border border-slate-200/90 p-8 text-center max-w-xl mx-auto shadow-xs space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+                <Store className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-black text-slate-900">No Stores Registered Yet</h3>
+              <p className="text-xs sm:text-sm text-slate-500">
+                Stores will appear here as soon as campus merchants register their shops.
+              </p>
+            </section>
+          )
+        )}
+
+        {/* Special Campus Flash Offers (Only When Active) */}
         {offerProducts.length > 0 && (
           <section className="bg-gradient-to-br from-amber-500/10 via-emerald-500/10 to-teal-500/10 rounded-3xl p-6 sm:p-8 border-2 border-amber-300/60 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
@@ -282,126 +283,95 @@ export default function HomePage() {
           </section>
         )}
 
-        {/* Popular Campus Products (With Stepper Buttons) */}
-        <section>
-          <div className="flex items-center justify-between mb-5">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                <TrendingUp className="w-5 h-5" />
-              </div>
-              <div>
-                <h2 className="text-xl sm:text-2xl font-black text-slate-900">
-                  Most Ordered by Students
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-500">
-                  Instant cart addition with live quantity stepper
-                </p>
-              </div>
-            </div>
-            <Link
-              to="/products?sort=popular"
-              className="text-xs sm:text-sm font-extrabold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1"
-            >
-              See all <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {loading
-              ? Array.from({ length: 4 }).map((_, i) => <ProductCardSkeleton key={i} />)
-              : popularProducts.map((p) => <ProductCard key={p.id} product={p} />)}
-          </div>
-        </section>
-
-        {/* Featured Campus Shops */}
-        <section>
-          <div className="flex items-center justify-between mb-5">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                <Store className="w-5 h-5" />
-              </div>
-              <div>
-                <h2 className="text-xl sm:text-2xl font-black text-slate-900">
-                  Featured University Stores
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-500">
-                  Verified campus outlets ready to prepare your pickup
-                </p>
-              </div>
-            </div>
-            <Link
-              to="/shops"
-              className="text-xs sm:text-sm font-extrabold text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1"
-            >
-              All stores <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {loading
-              ? Array.from({ length: 3 }).map((_, i) => <ShopCardSkeleton key={i} />)
-              : shops.map((shop) => <ShopCard key={shop.id} shop={shop} />)}
-          </div>
-        </section>
-
-        {/* Dedicated Shop Categories Section */}
-        {shopCategories.length > 0 && (
+        {/* Popular Campus Products (Only When Products Exist) */}
+        {popularProducts.length > 0 && (
           <section>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                  <Store className="w-5 h-5" />
+            <div className="flex items-center justify-between mb-5">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                  <TrendingUp className="w-5 h-5" />
                 </div>
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-slate-900">
-                    Campus Store Categories
+                    Most Ordered by Students
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-500">
-                    Browse stores by official university category & specialty shop types
+                    Instant cart addition with live quantity stepper
                   </p>
                 </div>
               </div>
               <Link
-                to="/shops"
-                className="text-xs sm:text-sm font-extrabold text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1 self-start sm:self-auto"
+                to="/products?sort=popular"
+                className="text-xs sm:text-sm font-extrabold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1"
               >
-                Browse all stores <ArrowRight className="w-4 h-4" />
+                See all <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {shopCategories.map((sc) => (
-                <ShopCategoryCard key={sc.id} category={sc} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {popularProducts.map((p) => (
+                <ProductCard key={p.id} product={p} />
               ))}
             </div>
           </section>
         )}
 
-        {/* Recently Stocked Products */}
-        <section>
-          <div className="flex items-center justify-between mb-5">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900">
-                Fresh Stock Arrivals
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-                Newly added campus stationery, tech items, and canteen specials
+        {/* Recently Stocked Products (Only When Products Exist) */}
+        {recentProducts.length > 0 && (
+          <section>
+            <div className="flex items-center justify-between mb-5">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+                  Fresh Stock Arrivals
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  Newly added items from campus stores
+                </p>
+              </div>
+              <Link
+                to="/products?sort=newest"
+                className="text-xs sm:text-sm font-extrabold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1"
+              >
+                Browse all <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {recentProducts.map((p) => (
+                <ProductCard key={p.id} product={p} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Clean Info Card If 0 Products Added Across Campus Yet */}
+        {!loading && !hasAnyProducts && (
+          <section className="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 text-center max-w-2xl mx-auto shadow-xs space-y-4">
+            <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto border border-amber-100">
+              <ShoppingBag className="w-7 h-7" />
+            </div>
+            <div className="space-y-1">
+              <h3 className="text-lg sm:text-xl font-black text-slate-900">
+                Products Show Only When Added
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
+                No products have been added yet. As soon as registered campus merchants upload items to their store catalog, they will appear here automatically.
               </p>
             </div>
-            <Link
-              to="/products?sort=newest"
-              className="text-xs sm:text-sm font-extrabold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1"
-            >
-              Browse all <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {loading
-              ? Array.from({ length: 4 }).map((_, i) => <ProductCardSkeleton key={i} />)
-              : recentProducts.map((p) => <ProductCard key={p.id} product={p} />)}
-          </div>
-        </section>
+            {shops.length > 0 && (
+              <div className="pt-2">
+                <Link
+                  to={`/shops/${shops[0].id}`}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-all shadow-xs"
+                >
+                  <Store className="w-4 h-4" />
+                  <span>Visit Registered Store: {shops[0].name}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            )}
+          </section>
+        )}
 
         {/* How It Works (Quick-Commerce 3-Step Bento) */}
         <section className="bg-slate-100/70 rounded-3xl p-8 sm:p-12 border border-slate-200">
@@ -424,7 +394,7 @@ export default function HomePage() {
               </div>
               <h3 className="font-black text-base text-slate-900">Browse & Add in 1 Tap</h3>
               <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
-                Add snacks, printing requests, stationery, or groceries from multiple shops into a single cart.
+                Add items from registered campus stores into a single cart.
               </p>
             </div>
 
@@ -444,7 +414,7 @@ export default function HomePage() {
               </div>
               <h3 className="font-black text-base text-slate-900">Skip Queues & Grab Order</h3>
               <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
-                Walk up directly to the shop's express pickup counter, flash your Order ID, and take your packed bag.
+                Walk up directly to the shop counter, flash your Order ID, and collect your packed items.
               </p>
             </div>
           </div>
@@ -462,7 +432,7 @@ export default function HomePage() {
                 Bring Your Campus Store Online with CampusCart
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Manage live stock, receive pre-paid and counter-pickup orders before recess, and eliminate chaotic counter lines with your free merchant portal.
+                Manage live stock, receive pre-orders before recess, and eliminate chaotic counter lines with your free merchant portal.
               </p>
             </div>
             <Link

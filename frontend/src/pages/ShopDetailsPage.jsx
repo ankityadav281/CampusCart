@@ -235,8 +235,16 @@ export default function ShopDetailsPage() {
           </div>
         ) : products.length === 0 ? (
           <EmptyState
-            title="No products match your search"
-            description="Try a different keyword or turn off the in-stock filter."
+            title={
+              search || availableOnly
+                ? "No products match your search"
+                : "No products added yet"
+            }
+            description={
+              search || availableOnly
+                ? "Try a different keyword or turn off the in-stock filter."
+                : "This store has not added any products to its catalog yet. Items will appear here once the shopkeeper uploads them from their merchant dashboard."
+            }
             action={
               (search || availableOnly) && (
                 <button

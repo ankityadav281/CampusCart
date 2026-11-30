@@ -25,10 +25,12 @@ import ShopkeeperLoginPage from './pages/ShopkeeperLoginPage';
 import ShopkeeperRegisterPage from './pages/ShopkeeperRegisterPage';
 import ShopOwnerDashboardPage from './pages/ShopOwnerDashboardPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
+import ScrollToTop from './components/ScrollToTop';
 
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <ToastProvider>
         <AuthProvider>
           <CartProvider>
