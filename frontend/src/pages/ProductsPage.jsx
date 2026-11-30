@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Filter, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
+import { Filter, RotateCcw, Search, SlidersHorizontal, Sparkles, Tag, X, Zap } from 'lucide-react';
 import { marketplaceAPI } from '../services/api';
 import { useDebounce } from '../hooks/useDebounce';
 import ProductCard from '../components/ProductCard';
@@ -29,7 +29,7 @@ export default function ProductsPage() {
   const debouncedMin = useDebounce(minPrice, 350);
   const debouncedMax = useDebounce(maxPrice, 350);
 
-  // Sync incoming URL changes (e.g. Navbar search)
+  // Sync incoming URL changes
   useEffect(() => {
     const urlSearch = searchParams.get('search') || '';
     const urlCategory = searchParams.get('category') || '';
@@ -44,7 +44,7 @@ export default function ProductsPage() {
   useEffect(() => {
     marketplaceAPI
       .getCategories()
-      .then((catRes) => setCategories(catRes.data))
+      .then((catRes) => setCategories(catRes.data || []))
       .catch(() => {});
   }, []);
 
@@ -84,7 +84,7 @@ export default function ProductsPage() {
         sort,
       })
       .then((res) => {
-        if (active) setProducts(res.data);
+        if (active) setProducts(res.data || []);
       })
       .catch(() => {
         if (active) setProducts([]);
@@ -109,52 +109,45 @@ export default function ProductsPage() {
     setSearchParams({});
   };
 
+  const handleCategorySelect = (catId) => {
+    const nextCat = category === String(catId) ? '' : String(catId);
+    setCategory(nextCat);
+    const newParams = new URLSearchParams(searchParams);
+    if (nextCat) {
+      newParams.set('category', nextCat);
+    } else {
+      newParams.delete('category');
+    }
+    setSearchParams(newParams, { replace: true });
+  };
+
   const FiltersPanel = (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h3 className="font-bold text-slate-900 flex items-center gap-2">
+      <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 className="font-extrabold text-slate-900 flex items-center gap-2 text-sm">
           <Filter className="w-4 h-4 text-indigo-600" />
-          Filters
+          Refine Products
         </h3>
         <button
           onClick={clearFilters}
-          className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1 cursor-pointer"
+          className="text-xs font-bold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1 cursor-pointer transition-colors"
         >
           <RotateCcw className="w-3.5 h-3.5" />
-          Reset
+          Reset All
         </button>
       </div>
 
-      {/* Category */}
+      {/* Campus Shop Filter */}
       <div>
-        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-          Category
-        </label>
-        <select
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium outline-none focus:bg-white focus:border-indigo-500"
-        >
-          <option value="">All Categories</option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name} ({c.product_count})
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {/* Shop */}
-      <div>
-        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-          Campus Shop
+        <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+          Campus Store
         </label>
         <select
           value={shop}
           onChange={(e) => setShop(e.target.value)}
-          className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium outline-none focus:bg-white focus:border-indigo-500"
+          className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 text-slate-800 cursor-pointer"
         >
-          <option value="">{category ? 'All Shops in Category' : 'All Approved Shops'}</option>
+          <option value="">{category ? 'All Stores in Category' : 'All Campus Stores'}</option>
           {shops.map((s) => (
             <option key={s.id} value={s.id}>
               {s.name}
@@ -165,17 +158,17 @@ export default function ProductsPage() {
 
       {/* Price Range */}
       <div>
-        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+        <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
           Price Range (₹)
         </label>
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 gap-2">
           <input
             type="number"
             min="0"
             value={minPrice}
             onChange={(e) => setMinPrice(e.target.value)}
             placeholder="Min ₹"
-            className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm outline-none focus:bg-white focus:border-indigo-500"
+            className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold outline-none focus:bg-white focus:border-indigo-500 text-slate-800"
           />
           <input
             type="number"
@@ -183,71 +176,152 @@ export default function ProductsPage() {
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
             placeholder="Max ₹"
-            className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm outline-none focus:bg-white focus:border-indigo-500"
+            className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold outline-none focus:bg-white focus:border-indigo-500 text-slate-800"
           />
         </div>
       </div>
 
-      {/* Availability & Offers */}
-      <div className="space-y-3 pt-1">
-        <label className="flex items-center gap-2.5 text-sm font-medium text-slate-700 cursor-pointer">
+      {/* Stock & Discount Toggles */}
+      <div className="space-y-3 pt-2 border-t border-slate-100">
+        <label className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer select-none">
           <input
             type="checkbox"
             checked={availableOnly}
             onChange={(e) => setAvailableOnly(e.target.checked)}
-            className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+            className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 cursor-pointer"
           />
-          In-stock products only
+          <span>In-Stock Only</span>
         </label>
-        <label className="flex items-center gap-2.5 text-sm font-medium text-slate-700 cursor-pointer">
+        <label className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer select-none">
           <input
             type="checkbox"
             checked={onSale}
             onChange={(e) => setOnSale(e.target.checked)}
-            className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+            className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 cursor-pointer"
           />
-          Discounted deals only
+          <span className="inline-flex items-center gap-1 text-amber-700 font-bold">
+            <Tag className="w-3.5 h-3.5" />
+            Special Deals & Discounts
+          </span>
         </label>
       </div>
     </div>
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      {/* Top Quick-Commerce Aisle Pill Bar */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between px-1">
+          <span className="text-xs font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
+            <Zap className="w-3.5 h-3.5 text-emerald-600 fill-emerald-500" />
+            Instant Campus Aisles (10-15 Min Pickup)
+          </span>
+          {(category || onSale || availableOnly || shop || minPrice || maxPrice || search) && (
+            <button
+              onClick={clearFilters}
+              className="text-xs font-bold text-indigo-600 hover:text-indigo-800 hover:underline cursor-pointer"
+            >
+              Clear All
+            </button>
+          )}
+        </div>
+
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar">
+          <button
+            onClick={() => handleCategorySelect('')}
+            className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 ${
+              !category
+                ? 'bg-slate-900 text-white shadow-md shadow-slate-900/20'
+                : 'bg-white text-slate-700 border border-slate-200/90 hover:border-indigo-400 hover:text-indigo-600'
+            }`}
+          >
+            All Items
+          </button>
+
+          <button
+            onClick={() => setOnSale((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 ${
+              onSale
+                ? 'bg-amber-500 text-white shadow-md shadow-amber-500/20'
+                : 'bg-amber-50 text-amber-900 border border-amber-200/80 hover:bg-amber-100'
+            }`}
+          >
+            <Tag className="w-3.5 h-3.5" />
+            <span>⚡ On Sale</span>
+          </button>
+
+          {categories.map((c) => {
+            const isSelected = category === String(c.id);
+            return (
+              <button
+                key={c.id}
+                onClick={() => handleCategorySelect(c.id)}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0 ${
+                  isSelected
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20 font-bold'
+                    : 'bg-white text-slate-700 border border-slate-200/90 hover:border-indigo-400 hover:text-indigo-600'
+                }`}
+              >
+                <span>{c.name}</span>
+                {c.product_count !== undefined && (
+                  <span
+                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+                      isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+                    }`}
+                  >
+                    {c.product_count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="flex flex-col lg:flex-row gap-7">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:block w-68 shrink-0">
-          <div className="sticky top-22 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <aside className="hidden lg:block w-64 shrink-0">
+          <div className="sticky top-24 bg-white rounded-3xl border border-slate-200/90 p-5 shadow-sm">
             {FiltersPanel}
           </div>
         </aside>
 
-        {/* Main Content */}
+        {/* Main Content Area */}
         <div className="flex-1 space-y-5">
-          {/* Top Bar */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          {/* Top Search & Sort Bar */}
+          <div className="bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search products, shops, or categories..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-sm"
+                placeholder="Search food, stationery, books, lab coats, snacks..."
+                className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all text-slate-800"
               />
+              {search && (
+                <button
+                  onClick={() => setSearch('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
             </div>
-            <div className="flex items-center gap-2.5">
+
+            <div className="flex items-center gap-2">
               <button
                 onClick={() => setMobileFiltersOpen(true)}
-                className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 bg-white"
+                className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 bg-white"
               >
-                <SlidersHorizontal className="w-4 h-4" />
+                <SlidersHorizontal className="w-4 h-4 text-indigo-600" />
                 Filters
               </button>
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-700 outline-none focus:border-indigo-500"
+                className="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 outline-none focus:border-indigo-500 cursor-pointer"
               >
                 <option value="newest">Sort: Newest</option>
                 <option value="popular">Sort: Most Popular</option>
@@ -257,9 +331,52 @@ export default function ProductsPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-sm text-slate-500 px-1">
+          {/* Active Filter Chips */}
+          {(category || onSale || availableOnly || shop || minPrice || maxPrice || search) && (
+            <div className="flex flex-wrap items-center gap-2 px-1">
+              <span className="text-xs text-slate-500 font-semibold">Active filters:</span>
+              {category && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  Category: {categories.find((c) => String(c.id) === category)?.name || category}
+                  <button onClick={() => handleCategorySelect(category)} className="hover:text-indigo-900">
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              )}
+              {onSale && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                  On Sale
+                  <button onClick={() => setOnSale(false)} className="hover:text-amber-950">
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              )}
+              {availableOnly && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  In Stock Only
+                  <button onClick={() => setAvailableOnly(false)} className="hover:text-emerald-950">
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              )}
+              {search && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200">
+                  Query: "{search}"
+                  <button onClick={() => setSearch('')} className="hover:text-black">
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              )}
+            </div>
+          )}
+
+          <div className="flex items-center justify-between text-xs sm:text-sm text-slate-500 px-1">
             <span>
-              Showing <strong className="text-slate-900">{products.length}</strong> campus products
+              Showing <strong className="text-slate-900">{products.length}</strong> verified campus items
+            </span>
+            <span className="text-[11px] text-emerald-600 font-bold flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              10-15 Min Pickup Ready
             </span>
           </div>
 
@@ -272,14 +389,14 @@ export default function ProductsPage() {
             </div>
           ) : products.length === 0 ? (
             <EmptyState
-              title="No products found"
-              description="Try adjusting your search keywords, price range, or category filter."
+              title="No campus products found"
+              description="Try adjusting your search query, price filters, or category aisle to discover available items."
               action={
                 <button
                   onClick={clearFilters}
-                  className="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors shadow"
                 >
-                  Clear All Filters
+                  Reset All Filters
                 </button>
               }
             />
@@ -296,20 +413,25 @@ export default function ProductsPage() {
       {/* Mobile Filters Modal */}
       {mobileFiltersOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="fixed inset-0 bg-slate-900/50" onClick={() => setMobileFiltersOpen(false)} />
-          <div className="relative ml-auto w-80 max-w-full bg-white h-full p-6 overflow-y-auto shadow-2xl">
-            <div className="flex items-center justify-between mb-5">
-              <h3 className="font-bold text-lg text-slate-900">Filter Products</h3>
-              <button onClick={() => setMobileFiltersOpen(false)} className="p-1.5 rounded-lg hover:bg-slate-100">
-                <X className="w-5 h-5" />
-              </button>
+          <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs" onClick={() => setMobileFiltersOpen(false)} />
+          <div className="relative ml-auto w-80 max-w-full bg-white h-full p-6 overflow-y-auto shadow-2xl flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-5">
+                <h3 className="font-extrabold text-lg text-slate-900">Filter Products</h3>
+                <button
+                  onClick={() => setMobileFiltersOpen(false)}
+                  className="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              {FiltersPanel}
             </div>
-            {FiltersPanel}
             <button
               onClick={() => setMobileFiltersOpen(false)}
-              className="mt-6 w-full py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm"
+              className="mt-6 w-full py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow-md shadow-indigo-600/20"
             >
-              Show {products.length} Results
+              Show {products.length} Products
             </button>
           </div>
         </div>

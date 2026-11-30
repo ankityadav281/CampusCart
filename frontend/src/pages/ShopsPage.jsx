@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowUpDown, Filter, Search, Store } from 'lucide-react';
+import { ArrowUpDown, Filter, Search, Sparkles, Store, X, Zap } from 'lucide-react';
 import { marketplaceAPI, shopCategoryAPI } from '../services/api';
 import { useDebounce } from '../hooks/useDebounce';
 import ShopCard from '../components/ShopCard';
@@ -119,70 +119,86 @@ export default function ShopsPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      {/* Header */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-xs">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">All University Shops</h1>
-          <p className="text-sm text-slate-500 mt-1">
-            Browse verified campus stores, filter by primary category and specialized shop types, or locate by block.
+      {/* Header Banner */}
+      <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
+            <Zap className="w-3.5 h-3.5 fill-emerald-500 text-emerald-600" />
+            <span>10-15 Min Express Campus Pickup</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            All Campus Stores
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-500 max-w-2xl">
+            Order directly from university canteens, stationery hubs, bakeries, daily marts, and print centers with instant counter pickup.
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <div className="relative w-full sm:w-72">
+        {/* Search & Sort Controls */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+          <div className="relative flex-1 sm:w-72">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search shops or campus locations..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm"
+              placeholder="Search stores or locations..."
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all"
             />
+            {search && (
+              <button
+                onClick={() => setSearch('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
           </div>
 
-          <div className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-600 shrink-0">
+          <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-600 shrink-0">
             <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
-            <span>Sort:</span>
+            <span className="text-slate-400">Sort:</span>
             <select
               value={ordering}
               onChange={(e) => setOrdering(e.target.value)}
               className="bg-transparent font-bold text-slate-800 outline-none cursor-pointer"
             >
-              <option value="name">A to Z</option>
-              <option value="-name">Z to A</option>
+              <option value="name">Alphabetical (A - Z)</option>
+              <option value="-name">Alphabetical (Z - A)</option>
               <option value="-created_at">Newest First</option>
             </select>
           </div>
         </div>
       </div>
 
-      {/* Main Category Filter Pills */}
+      {/* Main Category Filter Aisles */}
       <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-            Main Shop Categories
+        <div className="flex items-center justify-between px-1">
+          <span className="text-xs font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
+            <Store className="w-3.5 h-3.5 text-indigo-600" />
+            Campus Store Aisles
           </span>
           {selectedCategory !== 'All' && (
             <button
               onClick={() => handleCategoryChange('All')}
-              className="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer"
+              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 hover:underline cursor-pointer"
             >
-              Clear Category Filter
+              View All Stores
             </button>
           )}
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar">
           <button
             onClick={() => handleCategoryChange('All')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 ${
               selectedCategory === 'All'
-                ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/20'
-                : 'bg-white text-slate-600 border border-slate-200 hover:border-indigo-300 hover:text-indigo-600'
+                ? 'bg-slate-900 text-white shadow-md shadow-slate-900/20'
+                : 'bg-white text-slate-700 border border-slate-200/90 hover:border-indigo-400 hover:text-indigo-600'
             }`}
           >
             <Store className="w-4 h-4" />
-            <span>All Categories</span>
+            <span>All Stores</span>
           </button>
 
           {categories.map((cat) => {
@@ -195,18 +211,18 @@ export default function ShopsPage() {
               <button
                 key={cat.id}
                 onClick={() => handleCategoryChange(String(cat.id))}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0 ${
                   isSelected
-                    ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/20'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:border-indigo-300 hover:text-indigo-600'
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20 font-bold'
+                    : 'bg-white text-slate-700 border border-slate-200/90 hover:border-indigo-400 hover:text-indigo-600'
                 }`}
               >
                 <CategoryIcon name={cat.name} icon={cat.icon} className="w-4 h-4" />
                 <span>{cat.name}</span>
                 {cat.shop_count !== undefined && (
                   <span
-                    className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
-                      isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
+                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+                      isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
                     }`}
                   >
                     {cat.shop_count}
@@ -220,10 +236,10 @@ export default function ShopsPage() {
 
       {/* Dynamic Sub-Category / Shop Types for Selected Main Category */}
       {selectedCategory !== 'All' && currentShopTypes.length > 0 && (
-        <div className="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100/80 space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-bold text-indigo-900 uppercase tracking-wider">
+        <div className="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-2.5">
+          <div className="flex items-center gap-2 text-xs font-bold text-indigo-950 uppercase tracking-wider">
             <Filter className="w-3.5 h-3.5 text-indigo-600" />
-            {activeCategoryObj?.name} Shop Types:
+            {activeCategoryObj?.name} Specialized Types:
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -246,7 +262,7 @@ export default function ShopsPage() {
                   onClick={() => handleTypeChange(String(st.id))}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-indigo-600 text-white shadow-xs'
+                      ? 'bg-indigo-600 text-white shadow-xs font-bold'
                       : 'bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 hover:text-indigo-600'
                   }`}
                 >
@@ -268,11 +284,11 @@ export default function ShopsPage() {
       ) : shops.length === 0 ? (
         <EmptyState
           icon={Store}
-          title="No matching campus shops found"
+          title="No campus shops match your filters"
           description={
             search || selectedCategory !== 'All' || selectedType !== 'All'
-              ? 'No stores match your chosen filters. Try selecting a different category or resetting filters.'
-              : 'There are currently no approved campus stores.'
+              ? 'Try adjusting your search terms or clearing category filters to discover more campus stores.'
+              : 'There are currently no active campus stores listed.'
           }
           action={
             (search || selectedCategory !== 'All' || selectedType !== 'All') && (
@@ -292,8 +308,12 @@ export default function ShopsPage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500 px-1">
             <span>
-              Showing {shops.length} {shops.length === 1 ? 'store' : 'stores'}
+              Showing {shops.length} verified {shops.length === 1 ? 'store' : 'stores'}
               {activeCategoryObj ? ` in ${activeCategoryObj.name}` : ''}
+            </span>
+            <span className="text-[11px] text-emerald-600 font-bold flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              Live Campus Ordering
             </span>
           </div>
 

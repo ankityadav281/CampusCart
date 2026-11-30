@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   LogIn,
   LogOut,
+  MapPin,
   Menu,
   Package,
   Percent,
@@ -16,9 +17,11 @@ import {
   Store,
   User,
   X,
+  Zap,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { formatINR } from '../services/api';
 import NotificationBell from './NotificationBell';
 
 export default function Navbar() {
@@ -61,43 +64,57 @@ export default function Navbar() {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `text-sm font-semibold transition-colors ${
+    `text-xs sm:text-sm font-bold transition-colors ${
       isActive ? 'text-indigo-600' : 'text-slate-600 hover:text-indigo-600'
     }`;
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-2xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-16 flex items-center justify-between gap-4">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center text-white shadow-md shadow-indigo-600/20">
-              <ShoppingBag className="w-5 h-5" />
-            </div>
-            <div className="leading-tight">
-              <span className="font-display font-extrabold text-lg text-slate-900 tracking-tight">
-                Campus<span className="text-indigo-600">Cart</span>
-              </span>
-              <span className="hidden sm:block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
-                University Marketplace
-              </span>
-            </div>
-          </Link>
+        <div className="h-17 flex items-center justify-between gap-3 sm:gap-4">
+          {/* Logo & Quick Commerce Location Header */}
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+            <Link to="/" className="flex items-center gap-2.5 shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-blue-700 flex items-center justify-center text-white shadow-md shadow-indigo-600/25">
+                <ShoppingBag className="w-5 h-5" />
+              </div>
+              <div className="leading-tight">
+                <span className="font-display font-extrabold text-lg sm:text-xl text-slate-900 tracking-tight">
+                  Campus<span className="text-indigo-600">Cart</span>
+                </span>
+                <span className="hidden xl:block text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                  Campus Quick-Commerce
+                </span>
+              </div>
+            </Link>
 
-          {/* Search Bar (Desktop) */}
-          <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-lg">
+            {/* Quick-Commerce Pickup ETA Badge */}
+            <div className="hidden lg:flex flex-col border-l border-slate-200 pl-3">
+              <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wide text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/70 w-fit">
+                <Zap className="w-3 h-3 fill-emerald-600 text-emerald-600" />
+                10-15 Min Pickup
+              </span>
+              <span className="text-xs font-semibold text-slate-700 mt-0.5 flex items-center gap-1">
+                <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
+                University Campus Central
+              </span>
+            </div>
+          </div>
+
+          {/* Quick-Commerce Search Bar (Desktop) */}
+          <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-md lg:max-w-lg xl:max-w-xl">
             <div className="relative w-full">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search campus shops, notebooks, snacks, electronics..."
-                className="w-full pl-10 pr-20 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all"
+                placeholder='Search "notebooks", "cold coffee", "snacks", "lab coat"...'
+                className="w-full pl-10 pr-20 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/90 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none text-xs sm:text-sm transition-all text-slate-900 placeholder:text-slate-400"
               />
               <button
                 type="submit"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition-colors cursor-pointer"
               >
                 Search
               </button>
@@ -105,13 +122,10 @@ export default function Navbar() {
           </form>
 
           {/* Desktop Navigation & Actions */}
-          <div className="hidden md:flex items-center gap-4 lg:gap-5 whitespace-nowrap">
-            <nav className="flex items-center gap-4 lg:gap-5 whitespace-nowrap">
-              <NavLink to="/" className={navLinkClass}>
-                Home
-              </NavLink>
+          <div className="hidden md:flex items-center gap-3 lg:gap-4 whitespace-nowrap">
+            <nav className="flex items-center gap-3 lg:gap-4 whitespace-nowrap">
               <NavLink to="/shops" className={navLinkClass}>
-                Explore Shops
+                Shops
               </NavLink>
               <NavLink to="/products" className={navLinkClass}>
                 Products
@@ -119,7 +133,7 @@ export default function Navbar() {
               <NavLink
                 to="/products?on_sale=true"
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1 text-sm font-semibold transition-colors ${
+                  `inline-flex items-center gap-1 text-xs sm:text-sm font-bold transition-colors ${
                     isActive ? 'text-amber-600' : 'text-slate-600 hover:text-amber-600'
                   }`
                 }
@@ -128,19 +142,19 @@ export default function Navbar() {
                 <span>Offers</span>
               </NavLink>
 
-              {/* Direct "Become a Shopkeeper" Link on Navbar - Only visible to unauthenticated guests */}
+              {/* Direct "Become a Shopkeeper" - strictly hidden for authenticated customers */}
               {!isAuthenticated && (
                 <NavLink
                   to="/become-shopkeeper"
                   className={({ isActive }) =>
-                    `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+                    `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                       isActive
                         ? 'text-indigo-600 bg-indigo-50 border border-indigo-200'
                         : 'text-slate-700 hover:text-indigo-600 hover:bg-slate-100'
                     }`
                   }
                 >
-                  <Store className="w-4 h-4 text-indigo-600" />
+                  <Store className="w-3.5 h-3.5 text-indigo-600" />
                   <span>Become a Shopkeeper</span>
                 </NavLink>
               )}
@@ -160,7 +174,7 @@ export default function Navbar() {
                   to="/shop-dashboard"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold transition-colors"
                 >
-                  <Store className="w-4 h-4" />
+                  <Store className="w-3.5 h-3.5" />
                   Shop Dashboard
                 </Link>
               )}
@@ -169,24 +183,28 @@ export default function Navbar() {
                   to="/admin-dashboard"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-white hover:bg-indigo-700 text-xs font-bold transition-colors"
                 >
-                  <ShieldCheck className="w-4 h-4" />
-                  Admin Panel
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  Admin
                 </Link>
               )}
 
               <NotificationBell />
 
-              {/* Cart */}
+              {/* Quick-Commerce Blinkit-Style Cart Pill Button */}
               <Link
                 to="/cart"
-                className="relative p-2 rounded-xl text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-sm shadow-emerald-600/25 active:scale-95 transition-all"
                 aria-label="Shopping Cart"
               >
-                <ShoppingCart className="w-5 h-5" />
-                {cart.total_items > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center shadow-xs">
-                    {cart.total_items}
+                <ShoppingCart className="w-4 h-4 text-white" />
+                {cart.total_items > 0 ? (
+                  <span className="flex items-center gap-1">
+                    <span>{cart.total_items} items</span>
+                    <span className="opacity-60">•</span>
+                    <span>{formatINR(cart.grand_total)}</span>
                   </span>
+                ) : (
+                  <span>My Cart</span>
                 )}
               </Link>
 
@@ -195,16 +213,16 @@ export default function Navbar() {
                 {isAuthenticated ? (
                   <button
                     onClick={() => setDropdownOpen((v) => !v)}
-                    className="flex items-center gap-2 pl-2 pr-2.5 py-1.5 rounded-xl border border-slate-200 hover:border-indigo-300 bg-white transition-colors cursor-pointer shadow-2xs"
+                    className="flex items-center gap-2 pl-2 pr-2.5 py-1.5 rounded-2xl border border-slate-200 hover:border-indigo-300 bg-white transition-colors cursor-pointer shadow-2xs"
                   >
                     <div className="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">
                       {(user.full_name || user.username).slice(0, 1).toUpperCase()}
                     </div>
-                    <span className="text-sm font-semibold text-slate-800 max-w-[100px] truncate">
+                    <span className="text-xs font-bold text-slate-800 max-w-[90px] truncate">
                       {user.full_name?.split(' ')[0] || user.username}
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+                      className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
                         dropdownOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -212,7 +230,7 @@ export default function Navbar() {
                 ) : (
                   <button
                     onClick={() => setDropdownOpen((v) => !v)}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-200 hover:border-indigo-500 hover:text-indigo-600 text-slate-800 font-bold text-sm bg-white transition-all cursor-pointer shadow-2xs"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl border border-slate-200 hover:border-indigo-500 hover:text-indigo-600 text-slate-800 font-bold text-xs sm:text-sm bg-white transition-all cursor-pointer shadow-2xs"
                   >
                     <User className="w-4 h-4 text-slate-600" />
                     <span>Login</span>
@@ -229,7 +247,7 @@ export default function Navbar() {
                   <div className="absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
                     {isAuthenticated ? (
                       <>
-                        <div className="px-4 py-2.5 border-b border-slate-100 bg-slate-50/50">
+                        <div className="px-4 py-2.5 border-b border-slate-100 bg-slate-50/60">
                           <p className="text-sm font-bold text-slate-900 truncate">{user.full_name}</p>
                           <p className="text-xs text-slate-500 truncate">{user.email}</p>
                           <span className="inline-block mt-1 px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-bold uppercase">
@@ -253,7 +271,7 @@ export default function Navbar() {
                             className="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-indigo-600 transition-colors"
                           >
                             <Package className="w-4 h-4 text-slate-400" />
-                            Orders
+                            My Orders & Tracking
                           </Link>
 
                           {isShopOwner && (
@@ -303,7 +321,6 @@ export default function Navbar() {
                         </div>
 
                         <div className="py-1">
-                          {/* Become a Shopkeeper prominently featured */}
                           <Link
                             to="/become-shopkeeper"
                             onClick={() => setDropdownOpen(false)}
@@ -349,13 +366,12 @@ export default function Navbar() {
           {/* Mobile Actions */}
           <div className="flex md:hidden items-center gap-2">
             <NotificationBell />
-            <Link to="/cart" className="relative p-2 text-slate-700">
-              <ShoppingCart className="w-5 h-5" />
-              {cart.total_items > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center shadow-xs">
-                  {cart.total_items}
-                </span>
-              )}
+            <Link
+              to="/cart"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-xs"
+            >
+              <ShoppingCart className="w-4 h-4" />
+              {cart.total_items > 0 ? <span>{cart.total_items}</span> : <span>0</span>}
             </Link>
             <button
               onClick={() => setMobileOpen((v) => !v)}
@@ -378,25 +394,25 @@ export default function Navbar() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search products or shops..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm outline-none focus:bg-white focus:border-indigo-500"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm outline-none focus:bg-white focus:border-emerald-500"
             />
           </form>
 
           <div className="flex flex-col gap-1">
-            <Link to="/" onClick={() => setMobileOpen(false)} className="px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">
+            <Link to="/" onClick={() => setMobileOpen(false)} className="px-3 py-2 rounded-xl font-bold text-slate-700 hover:bg-slate-50">
               Home
             </Link>
-            <Link to="/shops" onClick={() => setMobileOpen(false)} className="px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">
+            <Link to="/shops" onClick={() => setMobileOpen(false)} className="px-3 py-2 rounded-xl font-bold text-slate-700 hover:bg-slate-50">
               Explore Shops
             </Link>
-            <Link to="/products" onClick={() => setMobileOpen(false)} className="px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">
+            <Link to="/products" onClick={() => setMobileOpen(false)} className="px-3 py-2 rounded-xl font-bold text-slate-700 hover:bg-slate-50">
               Products
             </Link>
-            <Link to="/products?on_sale=true" onClick={() => setMobileOpen(false)} className="px-3 py-2 rounded-xl font-semibold text-amber-600 hover:bg-amber-50">
-              Special Offers
+            <Link to="/products?on_sale=true" onClick={() => setMobileOpen(false)} className="px-3 py-2 rounded-xl font-bold text-amber-600 hover:bg-amber-50">
+              Campus Offers & Discounts
             </Link>
 
-            {/* Mobile "Become a Shopkeeper" - Only visible to unauthenticated guests */}
+            {/* Mobile "Become a Shopkeeper" - strictly hidden for authenticated customers */}
             {!isAuthenticated && (
               <Link
                 to="/become-shopkeeper"
@@ -415,10 +431,10 @@ export default function Navbar() {
 
             {isAuthenticated && (
               <>
-                <Link to="/my-orders" onClick={() => setMobileOpen(false)} className="px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">
+                <Link to="/my-orders" onClick={() => setMobileOpen(false)} className="px-3 py-2 rounded-xl font-bold text-slate-700 hover:bg-slate-50">
                   My Orders
                 </Link>
-                <Link to="/profile" onClick={() => setMobileOpen(false)} className="px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">
+                <Link to="/profile" onClick={() => setMobileOpen(false)} className="px-3 py-2 rounded-xl font-bold text-slate-700 hover:bg-slate-50">
                   Profile
                 </Link>
               </>
@@ -439,7 +455,7 @@ export default function Navbar() {
             {isAuthenticated ? (
               <button
                 onClick={handleLogout}
-                className="w-full py-2.5 rounded-xl bg-rose-50 text-rose-600 font-semibold text-sm cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-rose-50 text-rose-600 font-bold text-sm cursor-pointer"
               >
                 Sign Out ({user.username})
               </button>
@@ -448,14 +464,14 @@ export default function Navbar() {
                 <Link
                   to="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="py-2.5 text-center rounded-xl border border-slate-200 font-semibold text-sm text-slate-700"
+                  className="py-2.5 text-center rounded-xl border border-slate-200 font-bold text-sm text-slate-700"
                 >
                   Sign In
                 </Link>
                 <Link
                   to="/register"
                   onClick={() => setMobileOpen(false)}
-                  className="py-2.5 text-center rounded-xl bg-indigo-600 hover:bg-indigo-700 font-semibold text-sm text-white"
+                  className="py-2.5 text-center rounded-xl bg-indigo-600 hover:bg-indigo-700 font-bold text-sm text-white"
                 >
                   Register
                 </Link>

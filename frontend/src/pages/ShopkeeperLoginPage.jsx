@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Store, LogIn, Eye, EyeOff } from 'lucide-react';
+import { Store, LogIn, Eye, EyeOff, Lock, User, Zap } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { getErrorMessage } from '../services/api';
@@ -55,26 +55,33 @@ export default function ShopkeeperLoginPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-140px)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-50/70">
+    <div className="min-h-[calc(100vh-140px)] flex items-center justify-center py-10 px-4 sm:px-6 lg:px-8 bg-slate-50/70">
       <div className="w-full max-w-md space-y-6">
         {/* Header */}
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider">
-            <Store className="w-3.5 h-3.5 text-indigo-600" />
-            CampusCart Vendor Portal
+        <div className="text-center space-y-3">
+          <Link to="/" className="inline-flex items-center gap-2 group">
+            <div className="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-lg shadow-slate-900/25 group-hover:scale-105 transition-transform">
+              <Store className="w-6 h-6 text-emerald-400" />
+            </div>
+          </Link>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 text-slate-100 text-[11px] font-bold">
+            <Zap className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+            <span>CampusCart Seller Hub Portal</span>
           </div>
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-            Shopkeeper Sign In
-          </h1>
-          <p className="text-sm text-slate-500 max-w-sm mx-auto">
-            Manage your campus shop, live inventory, incoming pickup orders, and counter pickup slots.
-          </p>
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Shopkeeper Sign In
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-sm mx-auto">
+              Manage your store, inventory, live student pickup orders & counter slots
+            </p>
+          </div>
         </div>
 
         {/* Card */}
-        <div className="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-xl shadow-slate-200/50 space-y-6">
+        <div className="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/90 shadow-xl shadow-slate-200/40 space-y-5">
           {errorMessage && (
-            <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+            <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
               {errorMessage}
             </div>
           )}
@@ -84,14 +91,17 @@ export default function ShopkeeperLoginPage() {
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                 Username or Store Email
               </label>
-              <input
-                type="text"
-                required
-                value={identifier}
-                onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="e.g. lovelybakestudio or store@campus.edu"
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all"
-              />
+              <div className="relative">
+                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  required
+                  value={identifier}
+                  onChange={(e) => setIdentifier(e.target.value)}
+                  placeholder="e.g. lovelybakestudio or store@campus.edu"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all text-slate-800"
+                />
+              </div>
             </div>
 
             <div>
@@ -107,18 +117,19 @@ export default function ShopkeeperLoginPage() {
                 </Link>
               </div>
               <div className="relative">
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your store manager password"
-                  className="w-full pl-4 pr-11 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all"
+                  placeholder="Enter store manager password"
+                  className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all text-slate-800"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 cursor-pointer transition-colors"
                   tabIndex={-1}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
@@ -130,21 +141,28 @@ export default function ShopkeeperLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20 inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+              className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md shadow-slate-900/20 inline-flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 hover:shadow-lg active:scale-[0.99]"
             >
-              <LogIn className="w-4 h-4" />
+              <LogIn className="w-4 h-4 text-emerald-400" />
               {loading ? 'Signing in...' : 'Sign In as Shopkeeper'}
             </button>
           </form>
 
           {/* Registration link for shopkeepers */}
-          <div className="pt-3 border-t border-slate-100 text-center">
+          <div className="pt-4 border-t border-slate-100 text-center space-y-3">
             <p className="text-sm text-slate-600">
               Want to open a campus shop?{' '}
-              <Link to="/shopkeeper/register" className="font-bold text-indigo-600 hover:underline">
+              <Link to="/shopkeeper/register" className="font-bold text-indigo-600 hover:text-indigo-700 hover:underline">
                 Register as a Shopkeeper
               </Link>
             </p>
+
+            <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between text-xs">
+              <span className="text-slate-600 font-medium">Looking for student login?</span>
+              <Link to="/login" className="font-bold text-indigo-600 hover:text-indigo-800 hover:underline">
+                Student Sign In →
+              </Link>
+            </div>
           </div>
         </div>
       </div>
