@@ -1,6 +1,13 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, Lock, LogIn, ShoppingBag, Sparkles, Store, User, Zap } from 'lucide-react';
+import {
+  Eye,
+  EyeOff,
+  Lock,
+  LogIn,
+  ShoppingBag,
+  User,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { getErrorMessage } from '../services/api';
@@ -44,116 +51,118 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-140px)] flex items-center justify-center py-10 px-4 sm:px-6 lg:px-8 bg-slate-50/70">
-      <div className="w-full max-w-md space-y-6">
-        {/* Header Branding */}
-        <div className="text-center space-y-3">
-          <Link to="/" className="inline-flex items-center gap-2 group">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-600/25 group-hover:scale-105 transition-transform">
-              <ShoppingBag className="w-6 h-6" />
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-50 via-slate-100/60 to-slate-50">
+      <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200/90 shadow-2xl shadow-slate-200/60 p-7 sm:p-9 space-y-6">
+        {/* Top Header & Brand Switcher */}
+        <div className="flex flex-col items-center text-center space-y-3">
+          <Link to="/" className="inline-flex items-center gap-2.5 group">
+            <div className="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-600/30 group-hover:scale-105 transition-transform">
+              <ShoppingBag className="w-5 h-5" />
+            </div>
+            <div className="text-left">
+              <span className="font-display font-extrabold text-xl text-slate-900 tracking-tight">
+                Campus<span className="text-indigo-600">Cart</span>
+              </span>
+              <span className="block text-[10px] font-bold text-amber-500 tracking-wider uppercase">
+                Student Portal
+              </span>
             </div>
           </Link>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-[11px] font-bold">
-            <Zap className="w-3.5 h-3.5 fill-emerald-500 text-emerald-600" />
-            <span>10-15 Min Campus Counter Pickup</span>
+
+          {/* Segmented Auth Navigation Switcher */}
+          <div className="flex items-center p-1 bg-slate-100 rounded-2xl w-full max-w-xs mt-2">
+            <span className="flex-1 py-2 text-center text-xs font-bold rounded-xl bg-white text-indigo-600 shadow-xs cursor-default">
+              Sign In
+            </span>
+            <Link
+              to="/register"
+              className="flex-1 py-2 text-center text-xs font-bold rounded-xl text-slate-600 hover:text-slate-900 transition-colors"
+            >
+              Create Account
+            </Link>
           </div>
-          <div>
+
+          <div className="pt-2">
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Sign in to CampusCart
+              Welcome Back
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Order food, books, stationery & essentials from university shops
+            <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-sm mx-auto">
+              Sign in with your student credentials to order food, snacks & supplies
             </p>
           </div>
         </div>
 
-        {/* Card */}
-        <div className="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/90 shadow-xl shadow-slate-200/40 space-y-5">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                Username or Email
-              </label>
-              <div className="relative">
-                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  required
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="e.g. shivam005 or student@campus.edu"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all text-slate-800"
-                />
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600">
-                  Password
-                </label>
-                <Link
-                  to="/forgot-password"
-                  className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
-                >
-                  Forgot password?
-                </Link>
-              </div>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your account password"
-                  className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all text-slate-800"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 cursor-pointer transition-colors"
-                  tabIndex={-1}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/25 inline-flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 hover:shadow-lg active:scale-[0.99]"
-            >
-              <LogIn className="w-4 h-4" />
-              {loading ? 'Signing in...' : 'Sign In'}
-            </button>
-          </form>
-
-          {/* New Student Account Link */}
-          <div className="pt-4 border-t border-slate-100 text-center space-y-3">
-            <p className="text-sm text-slate-600">
-              New to CampusCart?{' '}
-              <Link to="/register" className="font-bold text-indigo-600 hover:text-indigo-700 hover:underline">
-                Create student account
-              </Link>
-            </p>
-
-            {/* Merchant Portal Prompt */}
-            <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between text-xs">
-              <span className="text-slate-600 font-medium inline-flex items-center gap-1.5">
-                <Store className="w-3.5 h-3.5 text-indigo-600" />
-                Are you a campus shopkeeper?
-              </span>
-              <Link
-                to="/shopkeeper/login"
-                className="font-bold text-indigo-600 hover:text-indigo-800 hover:underline"
-              >
-                Seller Hub Sign In →
-              </Link>
+        {/* Login Form */}
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              Username or Campus Email
+            </label>
+            <div className="relative">
+              <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                required
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="e.g. rohan_cs or student@campus.edu"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400"
+              />
             </div>
           </div>
+
+          <div>
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                Password
+              </label>
+              <Link
+                to="/forgot-password"
+                className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </div>
+            <div className="relative">
+              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type={showPassword ? 'text' : 'password'}
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your account password"
+                className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 cursor-pointer transition-colors"
+                tabIndex={-1}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/25 inline-flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 hover:shadow-lg active:scale-[0.99] mt-2"
+          >
+            <LogIn className="w-4 h-4" />
+            {loading ? 'Signing In...' : 'Sign In to CampusCart'}
+          </button>
+        </form>
+
+        {/* Footer Link */}
+        <div className="pt-2 text-center border-t border-slate-100">
+          <p className="text-xs text-slate-500">
+            Don&apos;t have an account yet?{' '}
+            <Link to="/register" className="font-bold text-indigo-600 hover:text-indigo-700 hover:underline">
+              Create student account
+            </Link>
+          </p>
         </div>
       </div>
     </div>

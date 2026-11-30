@@ -1,6 +1,22 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AlertCircle, Eye, EyeOff, Store, UserPlus } from 'lucide-react';
+import {
+  AlertCircle,
+  Building2,
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  Store,
+  User,
+  UserPlus,
+  Zap,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { getErrorMessage, shopCategoryAPI } from '../services/api';
@@ -10,19 +26,18 @@ export default function ShopkeeperRegisterPage() {
   const [formData, setFormData] = useState({
     shop_name: '',
     category: '',
-    shop_type: '',
+    location: '',
+    description: '',
     full_name: '',
-    username: '',
     email: '',
     phone: '',
-    department: '',
     password: '',
     confirm_password: '',
   });
+
   const [categories, setCategories] = useState(FALLBACK_SHOP_CATEGORIES);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [usernameTouched, setUsernameTouched] = useState(false);
   const [loading, setLoading] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
   const [generalError, setGeneralError] = useState('');
@@ -43,13 +58,12 @@ export default function ShopkeeperRegisterPage() {
       .list()
       .then((res) => {
         if (!isMounted) return;
-        const list = Array.isArray(res.data) ? res.data : (res.data?.results || []);
+        const list = Array.isArray(res.data) ? res.data : res.data?.results || [];
         if (list && list.length > 0) {
           setCategories(list);
         }
       })
       .catch((err) => {
-        // Keeps fallback categories on connection or network issues
         console.warn('Using preloaded campus shop categories:', err?.message || err);
       });
     return () => {
@@ -57,47 +71,10 @@ export default function ShopkeeperRegisterPage() {
     };
   }, []);
 
-  const selectedCategoryObj = categories.find(
-    (c) =>
-      String(c.id) === String(formData.category) ||
-      c.slug === formData.category ||
-      c.name === formData.category
-  );
-  const availableShopTypes = selectedCategoryObj?.shop_types || [];
-
-  const handleShopNameChange = (e) => {
-    const val = e.target.value;
-    setFormData((prev) => {
-      const updated = { ...prev, shop_name: val };
-      if (!usernameTouched) {
-        // Automatically follows shop name without underscore
-        updated.username = val.toLowerCase().replace(/[^a-z0-9]/g, '');
-      }
-      return updated;
-    });
-    if (fieldErrors.shop_name) {
-      setFieldErrors((prev) => ({ ...prev, shop_name: null }));
-    }
-    if (fieldErrors.username && !usernameTouched) {
-      setFieldErrors((prev) => ({ ...prev, username: null }));
-    }
-    if (generalError) setGeneralError('');
-  };
-
-  const handleUsernameChange = (e) => {
-    const rawVal = e.target.value;
-    const cleaned = rawVal.toLowerCase().replace(/[\s_]+/g, '').replace(/[^a-z0-9.@+-]/g, '');
-    if (!cleaned) {
-      setUsernameTouched(false);
-    } else {
-      setUsernameTouched(true);
-    }
-    setFormData((prev) => ({ ...prev, username: cleaned }));
-    if (fieldErrors.username) {
-      setFieldErrors((prev) => ({ ...prev, username: null }));
-    }
-    if (generalError) setGeneralError('');
-  };
+  // Auto-derived shop handle
+  const derivedHandle = formData.shop_name
+    ? formData.shop_name.toLowerCase().replace(/[^a-z0-9]/g, '')
+    : '';
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -122,23 +99,16 @@ export default function ShopkeeperRegisterPage() {
       toast.error(msg);
       return;
     }
-    if (!formData.username.trim()) {
-      const msg = 'Please enter a username.';
-      setFieldErrors({ username: msg });
-      setGeneralError(msg);
-      toast.error(msg);
-      return;
-    }
     if (!formData.category) {
-      const msg = 'Please select a shop category.';
+      const msg = 'Please select your shop category.';
       setFieldErrors({ category: msg });
       setGeneralError(msg);
       toast.error(msg);
       return;
     }
-    if (!formData.shop_type) {
-      const msg = 'Please select your type of shop.';
-      setFieldErrors({ shop_type: msg });
+    if (!formData.location.trim()) {
+      const msg = 'Please specify your campus store location (e.g. Uni Mall, Stall 3).';
+      setFieldErrors({ location: msg });
       setGeneralError(msg);
       toast.error(msg);
       return;
@@ -162,8 +132,9 @@ export default function ShopkeeperRegisterPage() {
     try {
       const payload = {
         ...formData,
-        category_id: formData.category ? (Number(formData.category) || formData.category) : null,
-        shop_type_id: formData.shop_type ? (Number(formData.shop_type) || formData.shop_type) : null,
+        category_id: formData.category ? Number(formData.category) || formData.category : null,
+        username: derivedHandle || undefined,
+        department: formData.location, // Syncs with user department for backwards compatibility
       };
       await registerShopkeeper(payload);
       toast.success('Shopkeeper account registered successfully! Welcome to your Shop Dashboard.');
@@ -186,113 +157,112 @@ export default function ShopkeeperRegisterPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-140px)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-50/70">
-      <div className="w-full max-w-xl space-y-6">
-        {/* Header */}
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider">
-            <Store className="w-3.5 h-3.5 text-indigo-600" />
-            Vendor Onboarding
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center py-10 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-50 via-slate-100/60 to-slate-50">
+      <div className="w-full max-w-2xl bg-white rounded-3xl border border-slate-200/90 shadow-2xl shadow-slate-200/60 p-7 sm:p-10 space-y-6">
+        {/* Top Header & Navigation Switcher */}
+        <div className="flex flex-col items-center text-center space-y-3">
+          <Link to="/" className="inline-flex items-center gap-2 group">
+            <div className="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-700 text-emerald-400 flex items-center justify-center shadow-lg shadow-slate-950/40 group-hover:scale-105 transition-transform">
+              <Store className="w-5 h-5 text-emerald-400" />
+            </div>
+            <div className="text-left">
+              <span className="font-display font-extrabold text-xl text-slate-900 tracking-tight">
+                Campus<span className="text-emerald-500">Cart</span>
+              </span>
+              <span className="block text-[10px] font-bold text-amber-500 tracking-wider uppercase">
+                Seller Hub
+              </span>
+            </div>
+          </Link>
+
+          {/* Segmented Auth Navigation Switcher */}
+          <div className="flex items-center p-1 bg-slate-100 rounded-2xl w-full max-w-xs mt-2">
+            <Link
+              to="/shopkeeper/login"
+              className="flex-1 py-2 text-center text-xs font-bold rounded-xl text-slate-600 hover:text-slate-900 transition-colors"
+            >
+              Shopkeeper Sign In
+            </Link>
+            <span className="flex-1 py-2 text-center text-xs font-bold rounded-xl bg-white text-slate-900 shadow-xs cursor-default">
+              Register Shop
+            </span>
           </div>
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-            Register as a Campus Shopkeeper
-          </h1>
-          <p className="text-sm text-slate-500 max-w-md mx-auto">
-            Create your campus merchant account to list your store, upload products, and start receiving orders.
-          </p>
+
+          <div className="pt-2">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Register as a Campus Shopkeeper
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
+              List your campus canteen, stationery, bakery, or tuck shop to start receiving online pickup orders
+            </p>
+          </div>
         </div>
 
-        {/* Highlights */}
-        <div className="grid grid-cols-3 gap-3">
-          <div className="p-3 rounded-2xl bg-white border border-slate-200/80 text-center shadow-xs">
-            <div className="text-xs font-bold text-indigo-600">0% Commission</div>
-            <div className="text-[11px] text-slate-500 mt-0.5">Free campus platform</div>
+        {/* General Error Banner */}
+        {generalError && (
+          <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+            <span>{generalError}</span>
           </div>
-          <div className="p-3 rounded-2xl bg-white border border-slate-200/80 text-center shadow-xs">
-            <div className="text-xs font-bold text-emerald-600">Zero Recess Queues</div>
-            <div className="text-[11px] text-slate-500 mt-0.5">Scheduled slot pickups</div>
-          </div>
-          <div className="p-3 rounded-2xl bg-white border border-slate-200/80 text-center shadow-xs">
-            <div className="text-xs font-bold text-blue-600">5,000+ Community</div>
-            <div className="text-[11px] text-slate-500 mt-0.5">Direct campus reach</div>
-          </div>
-        </div>
+        )}
 
-        {/* Form Card */}
-        <div className="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-xl shadow-slate-200/50">
-          {generalError && (
-            <div className="mb-5 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>{generalError}</span>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Shop Name *
-                </label>
-                <input
-                  type="text"
-                  required
-                  name="shop_name"
-                  value={formData.shop_name}
-                  onChange={handleShopNameChange}
-                  placeholder="e.g. Campus Stationery & Prints"
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border ${
-                    fieldErrors.shop_name ? 'border-rose-400 focus:border-rose-500' : 'border-slate-200 focus:border-indigo-500'
-                  } focus:bg-white outline-none text-sm transition-all`}
-                />
-                {fieldErrors.shop_name ? (
-                  <p className="text-xs text-rose-600 font-semibold mt-1">{fieldErrors.shop_name}</p>
-                ) : (
-                  <p className="text-[11px] text-slate-400 mt-1">Store name shown to campus students & shoppers</p>
-                )}
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Username *
-                </label>
-                <input
-                  type="text"
-                  required
-                  name="username"
-                  value={formData.username}
-                  onChange={handleUsernameChange}
-                  placeholder="e.g. campusstationery"
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border ${
-                    fieldErrors.username ? 'border-rose-400 focus:border-rose-500' : 'border-slate-200 focus:border-indigo-500'
-                  } focus:bg-white outline-none text-sm transition-all`}
-                />
-                {fieldErrors.username ? (
-                  <p className="text-xs text-rose-600 font-semibold mt-1">{fieldErrors.username}</p>
-                ) : (
-                  <p className="text-[11px] text-slate-400 mt-1">Unique handle without spaces or underscores (auto-follows shop name)</p>
-                )}
-              </div>
+        {/* Streamlined Registration Form */}
+        <form onSubmit={handleSubmit} className="space-y-5">
+          {/* Section 1: Store Information */}
+          <div className="space-y-3.5">
+            <div className="flex items-center gap-2 pb-1 border-b border-slate-100">
+              <Store className="w-4 h-4 text-emerald-600" />
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                1. Store Profile & Campus Location
+              </h3>
             </div>
 
-            {/* Shop Category & Type of Shop */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Shop Name */}
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Shop Name *
+              </label>
+              <input
+                type="text"
+                required
+                name="shop_name"
+                value={formData.shop_name}
+                onChange={handleChange}
+                placeholder="e.g. Campus Central Canteen"
+                className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50/80 border ${
+                  fieldErrors.shop_name
+                    ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100'
+                    : 'border-slate-200 focus:border-slate-800 focus:ring-slate-100'
+                } focus:bg-white focus:ring-4 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400`}
+              />
+              {derivedHandle ? (
+                <p className="text-[11px] text-emerald-600 font-semibold mt-1 flex items-center gap-1">
+                  <Sparkles className="w-3 h-3" />
+                  Store Handle: <span className="font-mono">@{derivedHandle}</span>
+                </p>
+              ) : (
+                <p className="text-[11px] text-slate-400 mt-1">
+                  Public name shown to campus students & shoppers
+                </p>
+              )}
+            </div>
+
+            {/* Category & Location */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                   Shop Category *
                 </label>
                 <select
                   required
                   name="category"
                   value={formData.category}
-                  onChange={(e) => {
-                    const newCatId = e.target.value;
-                    setFormData((prev) => ({ ...prev, category: newCatId, shop_type: '' }));
-                    if (fieldErrors.category) setFieldErrors((p) => ({ ...p, category: null }));
-                    if (fieldErrors.shop_type) setFieldErrors((p) => ({ ...p, shop_type: null }));
-                  }}
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border ${
-                    fieldErrors.category ? 'border-rose-400 focus:border-rose-500' : 'border-slate-200 focus:border-indigo-500'
-                  } focus:bg-white outline-none text-sm transition-all`}
+                  onChange={handleChange}
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50/80 border ${
+                    fieldErrors.category
+                      ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100'
+                      : 'border-slate-200 focus:border-slate-800 focus:ring-slate-100'
+                  } focus:bg-white focus:ring-4 outline-none text-sm transition-all text-slate-800`}
                 >
                   <option value="">Select Category</option>
                   {categories.map((c) => (
@@ -307,38 +277,47 @@ export default function ShopkeeperRegisterPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Type of Shop *
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Campus Location / Stall *
                 </label>
-                <select
-                  required
-                  name="shop_type"
-                  value={formData.shop_type}
-                  onChange={handleChange}
-                  disabled={!formData.category}
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border ${
-                    fieldErrors.shop_type ? 'border-rose-400 focus:border-rose-500' : 'border-slate-200 focus:border-indigo-500'
-                  } focus:bg-white outline-none text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed`}
-                >
-                  <option value="">
-                    {!formData.category ? 'Select Category First' : 'Select Type of Shop'}
-                  </option>
-                  {availableShopTypes.map((st) => (
-                    <option key={st.id || st.slug || st.name} value={st.id}>
-                      {st.name}
-                    </option>
-                  ))}
-                </select>
-                {fieldErrors.shop_type && (
-                  <p className="text-xs text-rose-600 font-semibold mt-1">{fieldErrors.shop_type}</p>
+                <div className="relative">
+                  <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    required
+                    name="location"
+                    value={formData.location}
+                    onChange={handleChange}
+                    placeholder="e.g. Uni Mall, 1st Floor, Stall 3"
+                    className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50/80 border ${
+                      fieldErrors.location
+                        ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100'
+                        : 'border-slate-200 focus:border-slate-800 focus:ring-slate-100'
+                    } focus:bg-white focus:ring-4 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400`}
+                  />
+                </div>
+                {fieldErrors.location ? (
+                  <p className="text-xs text-rose-600 font-semibold mt-1">{fieldErrors.location}</p>
+                ) : (
+                  <p className="text-[10px] text-slate-400 mt-1">Where students pick up their orders</p>
                 )}
               </div>
             </div>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Section 2: Merchant Contact Details */}
+          <div className="space-y-3.5 pt-2">
+            <div className="flex items-center gap-2 pb-1 border-b border-slate-100">
+              <User className="w-4 h-4 text-emerald-600" />
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                2. Merchant Contact Details
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Full Name / Contact Person *
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Contact Person *
                 </label>
                 <input
                   type="text"
@@ -347,75 +326,72 @@ export default function ShopkeeperRegisterPage() {
                   value={formData.full_name}
                   onChange={handleChange}
                   placeholder="e.g. Ramesh Gupta"
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border ${
-                    fieldErrors.full_name ? 'border-rose-400 focus:border-rose-500' : 'border-slate-200 focus:border-indigo-500'
-                  } focus:bg-white outline-none text-sm transition-all`}
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50/80 border ${
+                    fieldErrors.full_name
+                      ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100'
+                      : 'border-slate-200 focus:border-slate-800 focus:ring-slate-100'
+                  } focus:bg-white focus:ring-4 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400`}
                 />
-                {fieldErrors.full_name && (
-                  <p className="text-xs text-rose-600 font-semibold mt-1">{fieldErrors.full_name}</p>
-                )}
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Phone Number *
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Mobile Number *
                 </label>
-                <input
-                  type="tel"
-                  required
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="+91 98765 43210"
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border ${
-                    fieldErrors.phone ? 'border-rose-400 focus:border-rose-500' : 'border-slate-200 focus:border-indigo-500'
-                  } focus:bg-white outline-none text-sm transition-all`}
-                />
-                {fieldErrors.phone && (
-                  <p className="text-xs text-rose-600 font-semibold mt-1">{fieldErrors.phone}</p>
-                )}
+                <div className="relative">
+                  <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="tel"
+                    required
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="+91 98765 43210"
+                    className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50/80 border ${
+                      fieldErrors.phone
+                        ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100'
+                        : 'border-slate-200 focus:border-slate-800 focus:ring-slate-100'
+                    } focus:bg-white focus:ring-4 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400`}
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Store / Contact Email *
-                </label>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Store Email Address *
+              </label>
+              <div className="relative">
+                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="email"
                   required
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="e.g. store@campus.edu"
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border ${
-                    fieldErrors.email ? 'border-rose-400 focus:border-rose-500' : 'border-slate-200 focus:border-indigo-500'
-                  } focus:bg-white outline-none text-sm transition-all`}
-                />
-                {fieldErrors.email && (
-                  <p className="text-xs text-rose-600 font-semibold mt-1">{fieldErrors.email}</p>
-                )}
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Campus Location or Building Affiliation
-                </label>
-                <input
-                  type="text"
-                  name="department"
-                  value={formData.department}
-                  onChange={handleChange}
-                  placeholder="e.g. Canteen Complex, Main Academic Arcade, or North Stall 4"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-sm transition-all"
+                  placeholder="e.g. canteen@campus.edu"
+                  className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50/80 border ${
+                    fieldErrors.email
+                      ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100'
+                      : 'border-slate-200 focus:border-slate-800 focus:ring-slate-100'
+                  } focus:bg-white focus:ring-4 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400`}
                 />
               </div>
             </div>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Section 3: Account Security */}
+          <div className="space-y-3.5 pt-2">
+            <div className="flex items-center gap-2 pb-1 border-b border-slate-100">
+              <Lock className="w-4 h-4 text-emerald-600" />
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                3. Merchant Password
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                   Password *
                 </label>
                 <div className="relative">
@@ -427,9 +403,11 @@ export default function ShopkeeperRegisterPage() {
                     value={formData.password}
                     onChange={handleChange}
                     placeholder="Min 6 characters"
-                    className={`w-full pl-3.5 pr-11 py-2.5 rounded-xl bg-slate-50 border ${
-                      fieldErrors.password ? 'border-rose-400 focus:border-rose-500' : 'border-slate-200 focus:border-indigo-500'
-                    } focus:bg-white outline-none text-sm transition-all`}
+                    className={`w-full pl-3.5 pr-11 py-2.5 rounded-xl bg-slate-50/80 border ${
+                      fieldErrors.password
+                        ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100'
+                        : 'border-slate-200 focus:border-slate-800 focus:ring-slate-100'
+                    } focus:bg-white focus:ring-4 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400`}
                   />
                   <button
                     type="button"
@@ -441,13 +419,10 @@ export default function ShopkeeperRegisterPage() {
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
-                {fieldErrors.password && (
-                  <p className="text-xs text-rose-600 font-semibold mt-1">{fieldErrors.password}</p>
-                )}
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                   Confirm Password *
                 </label>
                 <div className="relative">
@@ -458,9 +433,11 @@ export default function ShopkeeperRegisterPage() {
                     value={formData.confirm_password}
                     onChange={handleChange}
                     placeholder="Re-enter password"
-                    className={`w-full pl-3.5 pr-11 py-2.5 rounded-xl bg-slate-50 border ${
-                      fieldErrors.confirm_password ? 'border-rose-400 focus:border-rose-500' : 'border-slate-200 focus:border-indigo-500'
-                    } focus:bg-white outline-none text-sm transition-all`}
+                    className={`w-full pl-3.5 pr-11 py-2.5 rounded-xl bg-slate-50/80 border ${
+                      fieldErrors.confirm_password
+                        ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100'
+                        : 'border-slate-200 focus:border-slate-800 focus:ring-slate-100'
+                    } focus:bg-white focus:ring-4 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400`}
                   />
                   <button
                     type="button"
@@ -472,30 +449,32 @@ export default function ShopkeeperRegisterPage() {
                     {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
-                {fieldErrors.confirm_password && (
-                  <p className="text-xs text-rose-600 font-semibold mt-1">{fieldErrors.confirm_password}</p>
-                )}
               </div>
             </div>
+          </div>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20 inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+          {/* Submit CTA Button */}
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md shadow-slate-900/25 inline-flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 hover:shadow-lg active:scale-[0.99] mt-3"
+          >
+            <UserPlus className="w-4 h-4 text-emerald-400" />
+            {loading ? 'Creating Shopkeeper Account...' : 'Register as Campus Shopkeeper'}
+          </button>
+        </form>
+
+        {/* Footer Link */}
+        <div className="pt-2 text-center border-t border-slate-100">
+          <p className="text-xs text-slate-500">
+            Already registered as a shopkeeper?{' '}
+            <Link
+              to="/shopkeeper/login"
+              className="font-bold text-indigo-600 hover:text-indigo-700 hover:underline"
             >
-              <UserPlus className="w-4 h-4" />
-              {loading ? 'Creating Shopkeeper Account...' : 'Register as Shopkeeper'}
-            </button>
-
-            <div className="pt-2 text-center border-t border-slate-100">
-              <p className="text-sm text-slate-600">
-                Already registered as a shopkeeper?{' '}
-                <Link to="/shopkeeper/login" className="font-bold text-indigo-600 hover:underline">
-                  Shopkeeper Sign In
-                </Link>
-              </p>
-            </div>
-          </form>
+              Shopkeeper Sign In
+            </Link>
+          </p>
         </div>
       </div>
     </div>

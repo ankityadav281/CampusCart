@@ -61,12 +61,24 @@ class RegisterSerializer(serializers.ModelSerializer):
         ]
 
     def to_internal_value(self, data):
-        if isinstance(data, dict) and 'username' in data:
+        if isinstance(data, dict):
             import re
             data = data.copy()
-            cleaned = re.sub(r'\s+', '_', str(data.get('username', '')).strip())
-            cleaned = re.sub(r'[^\w.@+-]', '', cleaned)
-            data['username'] = cleaned.lower()
+            raw_username = str(data.get('username', '')).strip()
+            if not raw_username and 'email' in data:
+                raw_username = str(data.get('email', '')).split('@')[0]
+            if not raw_username and 'full_name' in data:
+                raw_username = str(data.get('full_name', '')).strip().replace(' ', '_')
+            cleaned = re.sub(r'[\s_]+', '_', raw_username)
+            cleaned = re.sub(r'[^\w.@+-]', '', cleaned).strip('_')
+            base_un = cleaned.lower() or 'student'
+            candidate_un = base_un
+            counter = 1
+            while User.objects.filter(username__iexact=candidate_un).exists():
+                candidate_un = f"{base_un}{counter}"
+                counter += 1
+            data['username'] = candidate_un
+
             if 'email' in data and data['email']:
                 data['email'] = str(data['email']).strip().lower()
             if 'phone' in data and data['phone']:
@@ -106,6 +118,10 @@ class ShopkeeperRegisterSerializer(serializers.ModelSerializer):
     shop_type_id = serializers.IntegerField(required=False, allow_null=True, write_only=True)
     category = serializers.CharField(required=False, allow_blank=True, write_only=True)
     shop_type = serializers.CharField(required=False, allow_blank=True, write_only=True)
+    location = serializers.CharField(required=False, allow_blank=True, write_only=True)
+    description = serializers.CharField(required=False, allow_blank=True, write_only=True)
+    opening_time = serializers.TimeField(required=False, allow_null=True, write_only=True)
+    closing_time = serializers.TimeField(required=False, allow_null=True, write_only=True)
 
     class Meta:
         model = User
@@ -122,6 +138,10 @@ class ShopkeeperRegisterSerializer(serializers.ModelSerializer):
             'shop_type_id',
             'category',
             'shop_type',
+            'location',
+            'description',
+            'opening_time',
+            'closing_time',
         ]
 
     def to_internal_value(self, data):
@@ -138,7 +158,13 @@ class ShopkeeperRegisterSerializer(serializers.ModelSerializer):
             # Strip spaces, underscores, and invalid symbols -> lowercase alphanumeric username
             cleaned = re.sub(r'[\s_]+', '', username_input)
             cleaned = re.sub(r'[^\w.@+-]', '', cleaned).replace('_', '')
-            data['username'] = cleaned.lower()
+            base_un = cleaned.lower() or 'shop'
+            candidate_un = base_un
+            counter = 1
+            while User.objects.filter(username__iexact=candidate_un).exists():
+                candidate_un = f"{base_un}{counter}"
+                counter += 1
+            data['username'] = candidate_un
 
             if 'email' in data and data['email']:
                 data['email'] = str(data['email']).strip().lower()
@@ -146,6 +172,12 @@ class ShopkeeperRegisterSerializer(serializers.ModelSerializer):
                 data['phone'] = str(data['phone']).strip()
             if shop_name:
                 data['shop_name'] = shop_name
+            if 'location' in data and data['location']:
+                data['location'] = str(data['location']).strip()
+                if 'department' not in data or not data['department']:
+                    data['department'] = data['location']
+            if 'description' in data and data['description']:
+                data['description'] = str(data['description']).strip()
             if 'shop_type' in data and data['shop_type']:
                 try:
                     data['shop_type_id'] = int(data['shop_type'])
@@ -184,6 +216,10 @@ class ShopkeeperRegisterSerializer(serializers.ModelSerializer):
         shop_type_id = validated_data.pop('shop_type_id', None)
         raw_category = validated_data.pop('category', '').strip()
         raw_shop_type = validated_data.pop('shop_type', '').strip()
+        raw_location = validated_data.pop('location', '').strip()
+        raw_description = validated_data.pop('description', '').strip()
+        opening_time = validated_data.pop('opening_time', None)
+        closing_time = validated_data.pop('closing_time', None)
         full_name = validated_data.get('full_name', '')
         phone = validated_data.get('phone', '')
         email = validated_data.get('email', '')
@@ -241,9 +277,12 @@ class ShopkeeperRegisterSerializer(serializers.ModelSerializer):
         Shop.objects.create(
             owner=user,
             name=shop_name,
+            description=raw_description or '',
             category=target_category,
             shop_type=target_shop_type,
-            location=department or 'Main University Campus',
+            location=raw_location or department or 'Main University Campus',
+            opening_time=opening_time or '09:00:00',
+            closing_time=closing_time or '21:00:00',
             contact_number=phone or '',
             contact_email=email or '',
             approval_status=Shop.ApprovalStatus.APPROVED,

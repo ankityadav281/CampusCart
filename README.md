@@ -1,40 +1,65 @@
 # CampusCart – University Multi-Vendor E-Commerce Marketplace
 
 [![CampusCart GitHub](https://img.shields.io/badge/GitHub-CampusCart-indigo.svg)](https://github.com/ankityadav281/CampusCart.git)
-[![React](https://img.shields.io/badge/Frontend-React_18_+_Vite_+_Tailwind_CSS-blue.svg)](https://vitejs.dev/)
+[![React](https://img.shields.io/badge/Frontend-React_18_+_Vite_+_Tailwind_CSS_v4-blue.svg)](https://vitejs.dev/)
 [![Django](https://img.shields.io/badge/Backend-Django_6_+_Django_REST_Framework-green.svg)](https://www.djangoproject.com/)
 [![Database](https://img.shields.io/badge/Database-SQLite3-lightgrey.svg)](https://sqlite.org/)
 
-**CampusCart** is a production-ready, multi-vendor university marketplace web application designed specifically for college campuses, faculty, hostel residents, and campus shopkeepers. Built with **React 18 (Vite + Tailwind CSS)** on the frontend and **Django REST Framework + SQLite** on the backend, it unifies campus canteens, stationery stores, photocopy centers, bookstores, grocery marts, and lifestyle kiosks into a single digital platform.
+**CampusCart** is a production-grade, multi-vendor university marketplace web application tailored for college campuses, faculty members, hostel residents, and campus shopkeepers. Built with **React 18 (Vite + Tailwind CSS v4)** on the frontend and **Django REST Framework + SQLite** on the backend, it unifies campus canteens, stationery stores, print kiosks, bakeries, tuck shops, and convenience stalls into a single digital marketplace.
 
-Students and campus members can browse verified stores, check live inventory, place a unified multi-vendor order with smart pickup slot reservations, and collect their items without waiting in chaotic break-time queues. Campus merchants receive a dedicated **Shop Owner Dashboard** for managing inventory, tracking incoming pickup orders, and analyzing daily sales.
+Students and campus members can explore verified campus stores, browse catalogs, reserve scheduled counter pickup slots (e.g., *10:00 AM – 10:15 AM Recess Break*), and pick up their orders without waiting in chaotic canteen queues. Campus merchants receive a dedicated **Seller Hub Dashboard** to manage their catalog, adjust inventory in real time, and fulfill orders with zero commission fees.
+
+---
+
+## Brand Identity & Design System
+
+CampusCart follows a modern, punchy quick-commerce design philosophy inspired by high-conversion platforms (Zomato, Blinkit, and modern SaaS dashboards) using a structured **60-30-10** color distribution:
+
+* **60% Neutrals**: Light Slate canvas (`#F8FAFC`), crisp white cards (`#FFFFFF`), slate surfaces (`#F1F5F9`), and subtle borders (`#E2E8F0`).
+* **30% Primary Brand**: Deep Midnight Navy (`#0F172A`) for structural headers, Electric Indigo (`#4F46E5`), and Royal Blue (`#2563EB`) for primary CTAs.
+* **10% Semantic Accents**:
+  * **Warm Amber & Gold** (`#F59E0B`, `#FACC15`): Express pickup badges, flash deals, and review stars.
+  * **Emerald Green** (`#10B981`): In-stock indicators, successful order statuses, and Seller Hub highlights.
+  * **Rose / Red** (`#EF4444`): Out-of-stock notices, cancellations, and destructive actions.
+
+### Unified Authentication Design
+All authentication portals (**Student Sign In**, **Student Registration**, **Shopkeeper Sign In**, and **Shopkeeper Registration**) share a unified centered-card architecture:
+* **Elevated Centered Geometry**: Clean white cards with double-layer soft shadows (`shadow-2xl shadow-slate-200/60`), rounded-3xl corners, and comfortable input spacing.
+* **Segmented Mode Switchers**: Integrated 2-button pill toggles (`[Sign In] | [Create Account]` for students, and `[Shopkeeper Sign In] | [Register Shop]` for merchants) providing instant 1-click switching.
+* **Role-Specific Color Accents**: Electric Indigo highlights for student shoppers, and executive Dark Slate with Emerald accents for campus merchants.
+* **Automatic Handle Derivation**: Handles (`@username`) are automatically derived from names or store names, eliminating friction and handle collisions.
 
 ---
 
 ## Key Features
 
 ### 1. Customer & Student Shopping Experience
-- **Interactive Marketplace Home**: Showcase featured campus shops, top product categories, discount offers, student favorites, and live campus marketplace metrics.
-- **Shop Discovery & Detailed Storefronts**: Explore approved campus stores with live Open/Closed indicators (calculated against configured opening hours), campus locations (e.g. Uni Mall, Canteen Complex, Academic Blocks), contact numbers, and in-shop catalog search.
+- **Interactive Marketplace Home**: Showcase verified campus stores, dynamic categories, special deals, student favorites, and live campus metrics.
+- **Dynamic-Only Catalog**: Displays store storefronts and product grids strictly when registered and uploaded by verified merchants.
+- **Streamlined Student Registration (`/register`)**: Fast onboarding with Full Name, University Email, Mobile Number (for pickup SMS alerts), Password, and auto-derived handle `@handle`. Includes an optional collapsible accordion for Student ID and Department.
+- **Student Sign In (`/login`)**: Focused, centered authentication card matching the registration design language.
+- **Shop Discovery & Detailed Storefronts**: Explore approved campus stores with live Open/Closed indicators (calculated against configured opening hours), campus building locations (e.g., Uni Mall, Canteen Complex, Academic Blocks), contact numbers, and in-shop catalog search.
 - **Advanced Search & Multi-Facet Filtering**: Real-time debounce search across products, shops, and categories with filters for category, specific store, price range (₹), in-stock availability, and discounted deals. Sort by newest, popularity, or price.
 - **Multi-Shop Unified Cart**: Add items from multiple campus shops into a single cart. The system automatically groups items by vendor.
 - **Atomic Multi-Order Checkout**: At checkout, the backend executes inside a database transaction (`transaction.atomic()` + `select_for_update()`) to atomically generate:
   - **1 Parent `OrderGroup`** representing the overall student checkout.
   - **N Independent Shop `Order` records** (one for each vendor), allowing each merchant to independently accept, prepare, and fulfill their portion.
-- **Campus Pickup Slot Reservation**: Select scheduled counter pickup slots (e.g., *10:00 AM – 10:15 AM Recess Break*) to eliminate queue congestion between lectures.
+- **Campus Pickup Slot Reservation**: Select scheduled counter pickup slots to eliminate queue congestion between lectures.
 - **Honest Payment Tracking**: Supports **Cash on Pickup** and **Pay at Counter / UPI**. Payment statuses (`Pending`, `Paid`, `Failed`, `Refunded`) are tracked explicitly without fake payment gateway confirmations.
 - **Live 5-Stage Order Tracking**: Real-time visual timeline tracking each order's progression (`Pending → Accepted → Preparing → Ready for Pickup → Completed`). Customers can cancel eligible (`Pending` / `Accepted`) orders to automatically restore inventory stock.
+- **Automatic Scroll-to-Top**: Every navigation step across routes, queries, and dashboard tabs automatically scrolls the viewport to the very top with instant scroll restoration.
 - **Product Reviews & Ratings**: Verified customer ratings, text reviews, and review moderation reporting.
 - **User Profile & Security**: Dedicated user profile settings to manage contact info, student ID, department affiliation, and password updates.
 
 ### 2. Dedicated Merchant Portal & Shopkeeper Onboarding
-- **CampusCart Seller Hub (`/become-shopkeeper`)**: An informational portal for prospective campus merchants outlining platform benefits (0% commission, scheduled slot pickups, 5,000+ campus community reach, and FAQs).
+- **CampusCart Seller Hub (`/become-shopkeeper`)**: An informational portal for prospective campus merchants outlining platform benefits (0% commission, scheduled slot pickups, direct campus reach, and FAQs).
 - **Direct Shopkeeper Registration (`/shopkeeper/register`)**:
-  - Dedicated vendor onboarding with an explicit **Shop Name** field.
-  - **Real-Time Username Derivation**: Typing the shop name automatically generates a clean, lowercase username handle **without spaces or underscores** (e.g., `Lovely Bake Studio` $\rightarrow$ `lovelybakestudio`).
-  - Strict input sanitization strips spaces and underscores on direct edits.
+  - Centered, spacious vendor onboarding card with structured sections:
+    1. **Store Profile**: Shop Name (with real-time handle derivation e.g., `Campus Stationery & Prints` $\rightarrow$ `@campusstationery`), Category selector, and Campus Location / Stall.
+    2. **Merchant Contact**: Contact Person, Mobile Number, and Store Email.
+    3. **Account Security**: Password and Confirm Password with eye toggles.
   - Backend automatically provisions the user as a `SHOP_OWNER` and creates an approved `Shop` entity, redirecting the merchant straight into their **Shop Dashboard**.
-- **Shopkeeper Sign In (`/shopkeeper/login`)**: Streamlined vendor login portal without distraction.
+- **Shopkeeper Sign In (`/shopkeeper/login`)**: Executive-style merchant login portal with instant switching between login and registration.
 - **Seamless Logout Flow**: Logging out from the shopkeeper panel (`/shop-dashboard`) or navigation bar gracefully routes the vendor back to the `/become-shopkeeper` Seller Hub.
 
 ### 3. Shop Owner / Manager Dashboard (`/shop-dashboard`)
@@ -43,7 +68,7 @@ Students and campus members can browse verified stores, check live inventory, pl
 - **Product & Inventory Management**: Complete CRUD operations for products with image upload, category assignment, pricing, discount pricing, stock threshold tracking, and availability toggles.
 - **Order Fulfillment State Machine**: Strict transition validations ensuring orders move legitimately through `PENDING → ACCEPTED/REJECTED → PREPARING → READY_FOR_PICKUP → COMPLETED`, along with payment status updates.
 - **Sales Analytics**: Visual breakdown of 7-day daily turnover, monthly totals, and best-selling menu / catalog items.
-- **Shop Profile & Operating Hours**: Configure opening/closing times, building location, contact phone, and store banners.
+- **Shop Profile & Operating Hours**: Configure opening/closing times, building location, contact phone, store description, and store banners directly from the dashboard profile section.
 
 ### 4. Campus Administrator Dashboard (`/admin-dashboard`)
 - **Campus-Wide Analytics**: High-level platform KPIs covering total registered students, active shops, pending verification queues, total products, and university-wide sales volume.
@@ -59,10 +84,11 @@ Students and campus members can browse verified stores, check live inventory, pl
 | Layer | Technologies |
 |---|---|
 | **Frontend Framework** | React 18, Vite 8, Tailwind CSS v4 |
-| **Routing & State** | React Router v7, Context API (`AuthContext`, `CartContext`, `ToastContext`) |
+| **Routing & Navigation** | React Router v7, Custom Global `<ScrollToTop />` component |
+| **State Management** | Context API (`AuthContext`, `CartContext`, `ToastContext`) |
 | **UI Components & Icons** | Lucide React, Custom Modals, Responsive Drawers |
 | **Backend Framework** | Django 6.1, Django REST Framework (DRF) |
-| **Authentication** | Django Custom User model, JWT Authentication (`rest_framework_simplejwt`) |
+| **Authentication** | Django Custom User model, JWT Authentication (`rest_framework_simplejwt`) with Token Blacklist |
 | **Database** | SQLite3 (`backend/campuscart.sqlite3`) with atomic transactions |
 | **API Architecture** | RESTful JSON APIs, CORS headers, JWT Bearer Token auto-refresh interceptors |
 
@@ -78,10 +104,10 @@ CampusCart/
 │   ├── requirements.txt
 │   ├── .env.example
 │   ├── campuscart.sqlite3       # Active SQLite database
-│   ├── media/                  # Seeded & uploaded shop logos, banners, product images
+│   ├── media/                  # Uploaded shop logos, banners, product images
 │   ├── config/                 # Django settings, root URLs, WSGI/ASGI, RBAC permissions
-│   ├── accounts/               # Custom User (Student/ShopOwner/Admin), JWT auth, serializers, tests
-│   ├── shops/                  # Shop models, category hierarchies, seed_campuscart command
+│   ├── accounts/               # Custom User (Customer/ShopOwner/Admin), JWT auth, serializers, tests
+│   ├── shops/                  # Shop models, category hierarchies, seed commands
 │   ├── products/               # Product models, stock checks, filtering, review bindings
 │   ├── cart/                   # Multi-shop Cart & CartItem models with inventory reservation
 │   ├── orders/                 # OrderGroup, Order, OrderItem, atomic checkout, state machine
@@ -93,7 +119,7 @@ CampusCart/
     └── src/
         ├── App.jsx             # Route definitions & Role-based ProtectedRoute wrappers
         ├── main.jsx            # React root mount
-        ├── index.css           # Tailwind CSS styles
+        ├── index.css           # Tailwind CSS theme & tokens
         ├── services/api.js     # Axios client with JWT auto-refresh & API functions
         ├── context/            # AuthContext, CartContext, ToastContext
         ├── layouts/
@@ -103,6 +129,7 @@ CampusCart/
         ├── components/
         │   ├── Navbar.jsx            # Main customer navigation bar
         │   ├── ShopkeeperNavbar.jsx  # Seller Hub navigation bar
+        │   ├── ScrollToTop.jsx       # Automatic route scroll restoration component
         │   ├── ProtectedRoute.jsx    # Role-based route guard with smart redirect
         │   ├── ShopRegistrationWizard.jsx
         │   ├── NotificationBell.jsx
@@ -110,19 +137,19 @@ CampusCart/
         └── pages/
             ├── HomePage.jsx
             ├── ShopsPage.jsx
-            ├── ShopDetailPage.jsx
+            ├── ShopDetailsPage.jsx
+            ├── ShopCategoryDetailsPage.jsx
             ├── ProductsPage.jsx
-            ├── ProductDetailPage.jsx
+            ├── ProductDetailsPage.jsx
             ├── CartPage.jsx
             ├── CheckoutPage.jsx
-            ├── OrderHistoryPage.jsx
-            ├── OrderDetailPage.jsx
+            ├── MyOrdersPage.jsx
             ├── ProfilePage.jsx
-            ├── LoginPage.jsx
-            ├── RegisterPage.jsx
+            ├── LoginPage.jsx                 # Unified Student Sign In
+            ├── RegisterPage.jsx              # Unified Student Registration
             ├── BecomeShopkeeperPage.jsx
-            ├── ShopkeeperLoginPage.jsx
-            ├── ShopkeeperRegisterPage.jsx
+            ├── ShopkeeperLoginPage.jsx       # Unified Merchant Sign In
+            ├── ShopkeeperRegisterPage.jsx    # Unified Merchant Registration
             ├── ShopOwnerDashboardPage.jsx
             └── AdminDashboardPage.jsx
 ```
@@ -154,20 +181,17 @@ python -m venv venv
 # Install backend dependencies
 pip install -r requirements.txt
 
-# Run migrations
+# Run database migrations
 python manage.py migrate
 
-# Seed sample campus shops, products, and categories
+# (Optional) Seed sample categories & demo campus stores
 python manage.py seed_campuscart
 
 # Start Django development server
 python manage.py runserver 127.0.0.1:8000
 ```
 
-> **Tip:** You can re-seed or reset sample campus data anytime with:
-> ```powershell
-> python manage.py seed_campuscart --reset
-> ```
+> **Note:** The platform supports a **zero-mock dynamic model**. Stores and products appear live as soon as shopkeepers register and add items. If you wish to populate demo stores for local development, run `python manage.py seed_campuscart` or reset with `--reset`.
 
 ### 3. Start the React Frontend
 
@@ -187,21 +211,13 @@ Visit **`http://localhost:5173`** in your browser. Vite automatically proxies al
 
 ---
 
-## Development Accounts & Credentials
+## Authentication & Access Roles
 
-| Role | Username | Email | Password | Assigned Shop / Scope |
-|---|---|---|---|---|
-| **Administrator** | `admin` | `admin@campuscart.edu` | `admin123` | Full platform control & governance |
-| **Customer (Student)** | `student1` | `aarav.sharma@campuscart.edu` | `student123` | Pre-loaded student cart & order history |
-| **Customer (Student)** | `student2` | `priya.patel@campuscart.edu` | `student123` | Active pickup orders |
-| **Shop Owner** | `owner_stationery` | `stationery@campuscart.edu` | `shop123` | University Stationery Shop |
-| **Shop Owner** | `owner_canteen` | `canteen@campuscart.edu` | `shop123` | Campus Central Canteen |
-| **Shop Owner** | `owner_grocery` | `grocery@campuscart.edu` | `shop123` | Campus Daily Grocery Mart |
-| **Shop Owner** | `owner_electronics`| `electronics@campuscart.edu` | `shop123` | Campus Tech & Electronics Kiosk |
-| **Shop Owner** | `owner_printing` | `printing@campuscart.edu` | `shop123` | Academic Printing & Photocopy |
-| **Shop Owner** | `owner_bakery` | `bakery@campuscart.edu` | `shop123` | University Bake Studio |
-
-*New shop owners can also register freely at `http://localhost:5173/shopkeeper/register`.*
+| Role | Portal / Route | Description |
+|---|---|---|
+| **Administrator** | `/admin-dashboard` | Full platform control, merchant verification, category management, and user auditing. (Default superuser: `admin` / `admin123`) |
+| **Student / Customer** | `/login`, `/register` | Browse stores, place multi-vendor pickup orders, reserve time slots, and track order stages. |
+| **Campus Shopkeeper** | `/shopkeeper/login`, `/shopkeeper/register`, `/shop-dashboard` | Dedicated merchant hub to manage store profile, operating hours, product catalog, inventory, and order fulfillment. |
 
 ---
 
@@ -272,7 +288,7 @@ The project includes unit and integration tests covering JWT authentication, sho
 To run the automated tests:
 
 ```powershell
-cd d:\CampusCart\backend
+cd backend
 .\venv\Scripts\python.exe manage.py test accounts shops orders products cart -v 2
 ```
 
