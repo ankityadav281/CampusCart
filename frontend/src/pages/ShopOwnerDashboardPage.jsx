@@ -1575,58 +1575,23 @@ export default function ShopOwnerDashboardPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-bold uppercase text-slate-500">Category</label>
-                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md">
-                      Scoped to {shop?.category_name || 'Store'}
-                    </span>
-                  </div>
-
-                  {relevantCategories.length <= 1 ? (
-                    <div className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800 flex items-center justify-between">
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <Tag className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span className="truncate">{relevantCategories[0]?.name || shop?.shop_type_name || shop?.category_name}</span>
-                      </div>
-                      <span className="text-[10px] uppercase tracking-wider text-slate-500 font-bold bg-white px-1.5 py-0.5 rounded border border-slate-200 shrink-0">
-                        From Shop
-                      </span>
-                    </div>
-                  ) : (
-                    <div className="space-y-1">
-                      <select
-                        value={productForm.category || defaultCategory?.id || ''}
-                        onChange={(e) => setProductForm((f) => ({ ...f, category: e.target.value }))}
-                        className="w-full px-3 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 outline-none cursor-pointer hover:border-slate-300 focus:bg-white focus:border-blue-500 transition"
-                      >
-                        {relevantCategories.map((c) => (
-                          <option key={c.id} value={c.id}>
-                            {c.name}
-                          </option>
-                        ))}
-                      </select>
-                      <p className="text-[10px] text-slate-400">
-                        Subcategories for {shop?.shop_type_name || shop?.category_name}
-                      </p>
-                    </div>
-                  )}
+              {/* Auto-Assigned Category Badge (Clean, full-width single line) */}
+              <div className="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/90 text-xs">
+                <div className="flex items-center gap-2 text-slate-600 font-bold">
+                  <Tag className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <span>Category</span>
                 </div>
-
-                <div>
-                  <label className="block text-xs font-bold uppercase text-slate-500 mb-1.5">Stock Quantity *</label>
-                  <input
-                    type="number"
-                    min="0"
-                    required
-                    value={productForm.stock_quantity}
-                    onChange={(e) => setProductForm((f) => ({ ...f, stock_quantity: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-blue-500 transition"
-                  />
+                <div className="flex items-center gap-2">
+                  <span className="font-extrabold text-slate-900">
+                    {defaultCategory?.name || shop?.shop_type_name || shop?.category_name || 'Store Item'}
+                  </span>
+                  <span className="text-[10px] uppercase font-bold text-emerald-700 bg-emerald-100/90 px-2 py-0.5 rounded-md">
+                    Auto-set from Shop
+                  </span>
                 </div>
               </div>
 
+              {/* Pricing */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold uppercase text-slate-500 mb-1.5">Regular MRP (₹) *</label>
@@ -1663,16 +1628,31 @@ export default function ShopOwnerDashboardPage() {
                 </div>
               )}
 
-              <div>
-                <label className="block text-xs font-bold uppercase text-slate-500 mb-1.5">Low-Stock Alert Level</label>
-                <input
-                  type="number"
-                  min="1"
-                  value={productForm.low_stock_threshold}
-                  onChange={(e) => setProductForm((f) => ({ ...f, low_stock_threshold: e.target.value }))}
-                  placeholder="5"
-                  className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-blue-500 transition"
-                />
+              {/* Inventory: Stock Quantity & Low-Stock Threshold */}
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-500 mb-1.5">Stock Quantity *</label>
+                  <input
+                    type="number"
+                    min="0"
+                    required
+                    value={productForm.stock_quantity}
+                    onChange={(e) => setProductForm((f) => ({ ...f, stock_quantity: e.target.value }))}
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-blue-500 transition"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-500 mb-1.5">Low-Stock Alert Level</label>
+                  <input
+                    type="number"
+                    min="1"
+                    value={productForm.low_stock_threshold}
+                    onChange={(e) => setProductForm((f) => ({ ...f, low_stock_threshold: e.target.value }))}
+                    placeholder="5"
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-blue-500 transition"
+                  />
+                </div>
               </div>
 
               <div>
