@@ -1575,18 +1575,16 @@ export default function ShopOwnerDashboardPage() {
                 />
               </div>
 
-              {/* Auto-Assigned Category Badge (Clean, full-width single line) */}
-              <div className="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/90 text-xs">
-                <div className="flex items-center gap-2 text-slate-600 font-bold">
-                  <Tag className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span>Category</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-slate-900">
-                    {defaultCategory?.name || shop?.shop_type_name || shop?.category_name || 'Store Item'}
-                  </span>
-                  <span className="text-[10px] uppercase font-bold text-emerald-700 bg-emerald-100/90 px-2 py-0.5 rounded-md">
-                    Auto-set from Shop
+              {/* Clean Read-Only Auto-Assigned Category Field */}
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-500 mb-1.5">Category</label>
+                <div className="w-full px-4 py-2.5 rounded-2xl bg-slate-100/90 border border-slate-200 text-sm font-bold text-slate-800 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Tag className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>{defaultCategory?.name || shop?.shop_type_name || shop?.category_name || 'Store Item'}</span>
+                  </div>
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md shrink-0">
+                    Auto-assigned from Shop
                   </span>
                 </div>
               </div>
