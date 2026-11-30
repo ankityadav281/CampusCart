@@ -63,19 +63,19 @@ export default function ProductCard({ product }) {
           </div>
         )}
 
-        {/* Top-Left Discount Badge */}
+        {/* Top-Left Discount Badge - Zomato Punchy Red */}
         {product.discount_percent > 0 && (
           <div className="absolute top-2 left-2">
-            <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-emerald-600 text-white shadow-xs">
+            <span className="px-2 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-rose-600 text-white shadow-sm">
               {product.discount_percent}% OFF
             </span>
           </div>
         )}
 
-        {/* Top-Right Quick-Commerce 10-Min ETA Badge */}
+        {/* Top-Right Quick-Commerce 10-Min ETA Badge - Blinkit High Contrast */}
         <div className="absolute top-2 right-2">
-          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-white/95 text-slate-800 border border-slate-100 shadow-2xs backdrop-blur-xs">
-            <Zap className="w-3 h-3 fill-amber-400 text-amber-500" />
+          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg text-[10px] font-black bg-slate-950/90 text-amber-300 shadow-2xs backdrop-blur-xs">
+            <Zap className="w-3 h-3 fill-amber-400 text-amber-400" />
             10 MINS
           </span>
         </div>

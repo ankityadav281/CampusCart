@@ -96,43 +96,45 @@ export default function HomePage() {
 
   return (
     <div className="space-y-12 pb-16">
-      {/* Top Quick-Commerce Announcement Strip */}
-      <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 text-white text-xs font-black py-2 px-4 shadow-xs">
+      {/* Top Quick-Commerce Announcement Strip - Zomato/Blinkit Punchy Strip */}
+      <div className="bg-gradient-to-r from-rose-600 via-red-600 to-amber-500 text-white text-xs font-black py-2.5 px-4 shadow-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 truncate">
-            <span className="px-2 py-0.5 rounded-full bg-white text-emerald-800 text-[10px] font-black uppercase tracking-wider shrink-0">
+            <span className="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-black uppercase tracking-wider shrink-0 shadow-2xs">
               ⚡ 10-15 Min Ready
             </span>
             <span className="truncate">
-              Pre-order from campus canteens & stationery stores • Skip recess rush queues!
+              Order from university canteens, stationery & daily marts • Zero recess queues!
             </span>
           </div>
           <Link
             to="/products?on_sale=true"
-            className="hidden sm:inline-flex items-center gap-1 text-white hover:underline shrink-0 font-bold"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 hover:bg-white text-white hover:text-slate-900 transition-colors shrink-0 font-black text-[11px]"
           >
-            <Percent className="w-3.5 h-3.5" />
+            <Percent className="w-3.5 h-3.5 text-amber-300" />
             <span>Campus Deals</span>
           </Link>
         </div>
       </div>
 
-      {/* Hero Section (Blinkit / Zepto Quick-Commerce Style) */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#0F172A] text-white rounded-3xl mx-4 sm:mx-6 lg:mx-8 p-6 sm:p-10 lg:p-14 shadow-xl border border-indigo-950">
+      {/* Hero Section (Blinkit / Zomato Quick-Commerce Style) */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#1E112A] to-[#0F172A] text-white rounded-3xl mx-4 sm:mx-6 lg:mx-8 p-6 sm:p-10 lg:p-14 shadow-xl border border-rose-950/40">
         <div className="absolute inset-0 opacity-20 pointer-events-none">
-          <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-emerald-500 blur-3xl" />
-          <div className="absolute -bottom-32 right-0 w-[30rem] h-[30rem] rounded-full bg-indigo-500 blur-3xl" />
+          <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-rose-600 blur-3xl" />
+          <div className="absolute -bottom-32 right-0 w-[30rem] h-[30rem] rounded-full bg-amber-500 blur-3xl" />
         </div>
 
         <div className="relative max-w-5xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-extrabold text-emerald-300">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/20 backdrop-blur-md border border-rose-400/30 text-xs sm:text-sm font-black text-rose-300">
             <Zap className="w-4 h-4 fill-amber-400 text-amber-400" />
             <span>Instant Counter Pickup Across All University Stores</span>
           </div>
 
           <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]">
-            Groceries, Snacks & Campus Essentials,{' '}
-            <span className="text-emerald-400">Ready in Minutes.</span>
+            Campus Food, Books & Essentials,{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-400 to-amber-200">
+              Ready in 10 Mins ⚡
+            </span>
           </h1>
 
           <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
