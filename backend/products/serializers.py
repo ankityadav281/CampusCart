@@ -31,7 +31,7 @@ class ProductSerializer(serializers.ModelSerializer):
     shop_opening_time = serializers.TimeField(source='shop.opening_time', read_only=True)
     shop_closing_time = serializers.TimeField(source='shop.closing_time', read_only=True)
     shop_is_open = serializers.SerializerMethodField()
-    category_name = serializers.CharField(source='category.name', read_only=True, default='Uncategorized')
+    category_name = serializers.SerializerMethodField()
     effective_price = serializers.DecimalField(max_digits=10, decimal_places=2, read_only=True)
     discount_percent = serializers.IntegerField(read_only=True)
     in_stock = serializers.BooleanField(read_only=True)
@@ -40,6 +40,13 @@ class ProductSerializer(serializers.ModelSerializer):
     review_count = serializers.SerializerMethodField()
     order_count = serializers.SerializerMethodField()
     image_url = serializers.SerializerMethodField()
+
+    def get_category_name(self, obj):
+        if obj.category:
+            return obj.category.name
+        if obj.shop:
+            return obj.shop.shop_type_name or obj.shop.category_name or 'General'
+        return 'General'
 
     class Meta:
         model = Product

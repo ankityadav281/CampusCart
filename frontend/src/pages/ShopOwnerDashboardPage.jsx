@@ -53,6 +53,62 @@ const EMPTY_PRODUCT_FORM = {
   image: null,
 };
 
+// Helper: Filter product categories to ONLY those matching the shop's registered category and shop type
+const getRelevantCategoriesForShop = (shop, allCategories) => {
+  if (!shop || !allCategories?.length) return allCategories || [];
+  const shopCat = (shop.category_name || '').toLowerCase();
+  const shopType = (shop.shop_type_name || '').toLowerCase();
+
+  let targetSlugs = [];
+
+  if (shopCat.includes('food') || shopCat.includes('beverage')) {
+    targetSlugs = ['bakery-cafes', 'food-canteen'];
+  } else if (shopCat.includes('stationery') || shopCat.includes('education')) {
+    targetSlugs = ['stationery-books', 'printing-services'];
+  } else if (shopCat.includes('electronic') || shopCat.includes('tech')) {
+    targetSlugs = ['electronics-accessories'];
+  } else if (shopCat.includes('grocery') || shopCat.includes('daily')) {
+    targetSlugs = ['groceries-daily-needs'];
+  } else if (shopCat.includes('fashion') || shopCat.includes('lifestyle')) {
+    targetSlugs = ['apparel-merchandise'];
+  } else if (shopCat.includes('sports') || shopCat.includes('fitness')) {
+    targetSlugs = ['sports-fitness'];
+  } else if (shopCat.includes('beauty') || shopCat.includes('personal')) {
+    targetSlugs = ['groceries-daily-needs'];
+  } else if (shopCat.includes('other') || shopCat.includes('service')) {
+    targetSlugs = ['printing-services'];
+  }
+
+  const filtered = allCategories.filter((c) => targetSlugs.includes(c.slug));
+  return filtered.length > 0 ? filtered : allCategories;
+};
+
+// Helper: Pick the most specific default category for the shop
+const getDefaultCategoryForShop = (shop, relevantCategories) => {
+  if (!relevantCategories?.length) return null;
+  const shopType = (shop?.shop_type_name || '').toLowerCase();
+
+  if (
+    shopType.includes('bake') ||
+    shopType.includes('bakery') ||
+    shopType.includes('cake') ||
+    shopType.includes('cafe') ||
+    shopType.includes('coffee') ||
+    shopType.includes('sweet') ||
+    shopType.includes('ice cream')
+  ) {
+    const match = relevantCategories.find((c) => c.slug === 'bakery-cafes');
+    if (match) return match;
+  }
+
+  if (shopType.includes('print') || shopType.includes('photo') || shopType.includes('xerox')) {
+    const match = relevantCategories.find((c) => c.slug === 'printing-services');
+    if (match) return match;
+  }
+
+  return relevantCategories[0];
+};
+
 const NEXT_ACTION_META = {
   ACCEPTED: {
     label: 'Accept Order',
@@ -97,6 +153,12 @@ export default function ShopOwnerDashboardPage() {
   const [productCategoryFilter, setProductCategoryFilter] = useState('all');
   const [orderStatusFilter, setOrderStatusFilter] = useState('ALL');
   const [orderSearch, setOrderSearch] = useState('');
+
+  // Shop & Category resolution
+  const shop = dashboard?.shop;
+  const metrics = dashboard?.metrics || {};
+  const relevantCategories = getRelevantCategoriesForShop(shop, categories);
+  const defaultCategory = getDefaultCategoryForShop(shop, relevantCategories);
 
   // Product modal
   const [productModalOpen, setProductModalOpen] = useState(false);
@@ -175,7 +237,7 @@ export default function ShopOwnerDashboardPage() {
     setEditingProduct(null);
     setProductForm({
       ...EMPTY_PRODUCT_FORM,
-      category: categories[0]?.id || '',
+      category: defaultCategory?.id ? String(defaultCategory.id) : '',
     });
     setProductModalOpen(true);
   };
@@ -184,7 +246,7 @@ export default function ShopOwnerDashboardPage() {
     setEditingProduct(prod);
     setProductForm({
       name: prod.name,
-      category: prod.category || '',
+      category: prod.category ? String(prod.category) : (defaultCategory?.id ? String(defaultCategory.id) : ''),
       description: prod.description || '',
       price: prod.price,
       discount_price: prod.discount_price || '',
@@ -203,7 +265,8 @@ export default function ShopOwnerDashboardPage() {
     try {
       const fd = new FormData();
       fd.append('name', productForm.name);
-      if (productForm.category) fd.append('category', productForm.category);
+      const catToSave = productForm.category || (defaultCategory?.id ? String(defaultCategory.id) : '');
+      if (catToSave) fd.append('category', catToSave);
       fd.append('description', productForm.description);
       fd.append('price', productForm.price);
       if (productForm.discount_price !== '' && productForm.discount_price !== null) {
@@ -301,9 +364,6 @@ export default function ShopOwnerDashboardPage() {
       setSavingShop(false);
     }
   };
-
-  const metrics = dashboard?.metrics || {};
-  const shop = dashboard?.shop;
 
   const tabs = [
     { key: 'overview', label: 'Dashboard Overview', icon: LayoutDashboard },
@@ -973,18 +1033,25 @@ export default function ShopOwnerDashboardPage() {
                       <option value="out">Out of Stock Only</option>
                     </select>
 
-                    <select
-                      value={productCategoryFilter}
-                      onChange={(e) => setProductCategoryFilter(e.target.value)}
-                      className="px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 outline-none cursor-pointer hover:border-slate-300"
-                    >
-                      <option value="all">All Product Categories</option>
-                      {categories.map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {c.name}
-                        </option>
-                      ))}
-                    </select>
+                    {relevantCategories.length > 1 ? (
+                      <select
+                        value={productCategoryFilter}
+                        onChange={(e) => setProductCategoryFilter(e.target.value)}
+                        className="px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 outline-none cursor-pointer hover:border-slate-300"
+                      >
+                        <option value="all">All Shop Categories</option>
+                        {relevantCategories.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.name}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600">
+                        <Tag className="w-3.5 h-3.5 text-slate-400" />
+                        <span>{relevantCategories[0]?.name || shop?.category_name}</span>
+                      </div>
+                    )}
                   </div>
 
                   <button
@@ -1510,19 +1577,41 @@ export default function ShopOwnerDashboardPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-500 mb-1.5">Category</label>
-                  <select
-                    value={productForm.category}
-                    onChange={(e) => setProductForm((f) => ({ ...f, category: e.target.value }))}
-                    className="w-full px-3 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 outline-none cursor-pointer"
-                  >
-                    <option value="">Select category</option>
-                    {categories.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="block text-xs font-bold uppercase text-slate-500">Category</label>
+                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md">
+                      Scoped to {shop?.category_name || 'Store'}
+                    </span>
+                  </div>
+
+                  {relevantCategories.length <= 1 ? (
+                    <div className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800 flex items-center justify-between">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <Tag className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span className="truncate">{relevantCategories[0]?.name || shop?.shop_type_name || shop?.category_name}</span>
+                      </div>
+                      <span className="text-[10px] uppercase tracking-wider text-slate-500 font-bold bg-white px-1.5 py-0.5 rounded border border-slate-200 shrink-0">
+                        From Shop
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="space-y-1">
+                      <select
+                        value={productForm.category || defaultCategory?.id || ''}
+                        onChange={(e) => setProductForm((f) => ({ ...f, category: e.target.value }))}
+                        className="w-full px-3 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 outline-none cursor-pointer hover:border-slate-300 focus:bg-white focus:border-blue-500 transition"
+                      >
+                        {relevantCategories.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.name}
+                          </option>
+                        ))}
+                      </select>
+                      <p className="text-[10px] text-slate-400">
+                        Subcategories for {shop?.shop_type_name || shop?.category_name}
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 <div>

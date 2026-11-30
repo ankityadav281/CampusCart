@@ -207,7 +207,10 @@ class ShopProductListCreateView(generics.ListCreateAPIView):
                 {'detail': 'You do not have a shop associated with your account.'},
                 status=status.HTTP_400_BAD_REQUEST,
             )
-        serializer = self.get_serializer(data=request.data)
+        data = request.data.copy() if hasattr(request.data, 'copy') else dict(request.data)
+        if 'category' in data and (data['category'] == '' or data['category'] is None):
+            data.pop('category', None)
+        serializer = self.get_serializer(data=data)
         serializer.is_valid(raise_exception=True)
         product = serializer.save(shop=shop)
         return Response(

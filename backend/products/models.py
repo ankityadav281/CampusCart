@@ -75,9 +75,47 @@ class Product(models.Model):
             ),
         ]
 
+    def _resolve_category_from_shop(self):
+        if not self.shop:
+            return None
+        shop_cat = (self.shop.category_name or '').lower()
+        shop_type = (self.shop.shop_type_name or '').lower()
+
+        if 'food' in shop_cat or 'beverage' in shop_cat:
+            if any(k in shop_type for k in ['bake', 'bakery', 'cake', 'cafe', 'coffee', 'sweet', 'ice cream']):
+                return Category.objects.filter(slug='bakery-cafes').first()
+            return Category.objects.filter(slug='food-canteen').first()
+
+        if 'stationery' in shop_cat or 'education' in shop_cat:
+            if any(k in shop_type for k in ['print', 'photo', 'xerox']):
+                return Category.objects.filter(slug='printing-services').first()
+            return Category.objects.filter(slug='stationery-books').first()
+
+        if 'electronic' in shop_cat or 'tech' in shop_cat:
+            return Category.objects.filter(slug='electronics-accessories').first()
+
+        if 'grocery' in shop_cat or 'daily' in shop_cat:
+            return Category.objects.filter(slug='groceries-daily-needs').first()
+
+        if 'fashion' in shop_cat or 'lifestyle' in shop_cat:
+            return Category.objects.filter(slug='apparel-merchandise').first()
+
+        if 'sports' in shop_cat or 'fitness' in shop_cat:
+            return Category.objects.filter(slug='sports-fitness').first()
+
+        if 'beauty' in shop_cat or 'personal' in shop_cat:
+            return Category.objects.filter(slug='groceries-daily-needs').first()
+
+        if 'other' in shop_cat or 'service' in shop_cat:
+            return Category.objects.filter(slug='printing-services').first()
+
+        return Category.objects.first()
+
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.name)[:220]
+        if not self.category_id and self.shop_id:
+            self.category = self._resolve_category_from_shop()
         super().save(*args, **kwargs)
 
     @property
