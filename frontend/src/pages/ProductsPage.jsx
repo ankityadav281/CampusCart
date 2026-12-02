@@ -125,12 +125,12 @@ export default function ProductsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between pb-3 border-b border-slate-100">
         <h3 className="font-extrabold text-slate-900 flex items-center gap-2 text-sm">
-          <Filter className="w-4 h-4 text-indigo-600" />
+          <Filter className="w-4 h-4 text-emerald-600" />
           Refine Products
         </h3>
         <button
           onClick={clearFilters}
-          className="text-xs font-bold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1 cursor-pointer transition-colors"
+          className="text-xs font-bold text-emerald-600 hover:text-emerald-800 inline-flex items-center gap-1 cursor-pointer transition-colors"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           Reset All
@@ -145,7 +145,7 @@ export default function ProductsPage() {
         <select
           value={shop}
           onChange={(e) => setShop(e.target.value)}
-          className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 text-slate-800 cursor-pointer"
+          className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold outline-none focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 text-slate-800 cursor-pointer"
         >
           <option value="">{category ? 'All Stores in Category' : 'All Campus Stores'}</option>
           {shops.map((s) => (
@@ -168,7 +168,7 @@ export default function ProductsPage() {
             value={minPrice}
             onChange={(e) => setMinPrice(e.target.value)}
             placeholder="Min ₹"
-            className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold outline-none focus:bg-white focus:border-indigo-500 text-slate-800"
+            className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold outline-none focus:bg-white focus:border-emerald-500 text-slate-800"
           />
           <input
             type="number"
@@ -176,7 +176,7 @@ export default function ProductsPage() {
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
             placeholder="Max ₹"
-            className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold outline-none focus:bg-white focus:border-indigo-500 text-slate-800"
+            className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold outline-none focus:bg-white focus:border-emerald-500 text-slate-800"
           />
         </div>
       </div>
@@ -188,7 +188,7 @@ export default function ProductsPage() {
             type="checkbox"
             checked={availableOnly}
             onChange={(e) => setAvailableOnly(e.target.checked)}
-            className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 cursor-pointer"
+            className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 accent-emerald-600 border-slate-300 cursor-pointer"
           />
           <span>In-Stock Only</span>
         </label>
@@ -197,9 +197,9 @@ export default function ProductsPage() {
             type="checkbox"
             checked={onSale}
             onChange={(e) => setOnSale(e.target.checked)}
-            className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 cursor-pointer"
+            className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 accent-emerald-600 border-slate-300 cursor-pointer"
           />
-          <span className="inline-flex items-center gap-1 text-amber-700 font-bold">
+          <span className="inline-flex items-center gap-1 text-teal-700 font-bold">
             <Tag className="w-3.5 h-3.5" />
             Special Deals & Discounts
           </span>
@@ -220,7 +220,7 @@ export default function ProductsPage() {
           {(category || onSale || availableOnly || shop || minPrice || maxPrice || search) && (
             <button
               onClick={clearFilters}
-              className="text-xs font-bold text-indigo-600 hover:text-indigo-800 hover:underline cursor-pointer"
+              className="text-xs font-bold text-emerald-600 hover:text-emerald-800 hover:underline cursor-pointer"
             >
               Clear All
             </button>
@@ -232,8 +232,8 @@ export default function ProductsPage() {
             onClick={() => handleCategorySelect('')}
             className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 ${
               !category
-                ? 'bg-slate-900 text-white shadow-md shadow-slate-900/20'
-                : 'bg-white text-slate-700 border border-slate-200/90 hover:border-indigo-400 hover:text-indigo-600'
+                ? 'bg-emerald-950 text-white shadow-md shadow-emerald-950/20'
+                : 'bg-white text-slate-700 border border-slate-200/90 hover:border-emerald-400 hover:text-emerald-600'
             }`}
           >
             All Items
@@ -243,8 +243,8 @@ export default function ProductsPage() {
             onClick={() => setOnSale((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 ${
               onSale
-                ? 'bg-amber-500 text-white shadow-md shadow-amber-500/20'
-                : 'bg-amber-50 text-amber-900 border border-amber-200/80 hover:bg-amber-100'
+                ? 'bg-teal-600 text-white shadow-md shadow-teal-600/20'
+                : 'bg-teal-50 text-teal-900 border border-teal-200/80 hover:bg-teal-100'
             }`}
           >
             <Tag className="w-3.5 h-3.5" />
@@ -259,8 +259,8 @@ export default function ProductsPage() {
                 onClick={() => handleCategorySelect(c.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0 ${
                   isSelected
-                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20 font-bold'
-                    : 'bg-white text-slate-700 border border-slate-200/90 hover:border-indigo-400 hover:text-indigo-600'
+                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20 font-bold'
+                    : 'bg-white text-slate-700 border border-slate-200/90 hover:border-emerald-400 hover:text-emerald-600'
                 }`}
               >
                 <span>{c.name}</span>
@@ -298,7 +298,7 @@ export default function ProductsPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search food, stationery, books, lab coats, snacks..."
-                className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all text-slate-800"
+                className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none text-sm transition-all text-slate-800"
               />
               {search && (
                 <button
@@ -315,13 +315,13 @@ export default function ProductsPage() {
                 onClick={() => setMobileFiltersOpen(true)}
                 className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 bg-white"
               >
-                <SlidersHorizontal className="w-4 h-4 text-indigo-600" />
+                <SlidersHorizontal className="w-4 h-4 text-emerald-600" />
                 Filters
               </button>
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 outline-none focus:border-indigo-500 cursor-pointer"
+                className="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 outline-none focus:border-emerald-500 cursor-pointer"
               >
                 <option value="newest">Sort: Newest</option>
                 <option value="popular">Sort: Most Popular</option>
@@ -336,17 +336,17 @@ export default function ProductsPage() {
             <div className="flex flex-wrap items-center gap-2 px-1">
               <span className="text-xs text-slate-500 font-semibold">Active filters:</span>
               {category && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                   Category: {categories.find((c) => String(c.id) === category)?.name || category}
-                  <button onClick={() => handleCategorySelect(category)} className="hover:text-indigo-900">
+                  <button onClick={() => handleCategorySelect(category)} className="hover:text-emerald-900">
                     <X className="w-3 h-3" />
                   </button>
                 </span>
               )}
               {onSale && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">
                   On Sale
-                  <button onClick={() => setOnSale(false)} className="hover:text-amber-950">
+                  <button onClick={() => setOnSale(false)} className="hover:text-teal-950">
                     <X className="w-3 h-3" />
                   </button>
                 </span>
@@ -403,7 +403,7 @@ export default function ProductsPage() {
                 (search || category || shop || minPrice || maxPrice || availableOnly || onSale) && (
                   <button
                     onClick={clearFilters}
-                    className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors shadow"
+                    className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors shadow"
                   >
                     Reset All Filters
                   </button>
@@ -439,7 +439,7 @@ export default function ProductsPage() {
             </div>
             <button
               onClick={() => setMobileFiltersOpen(false)}
-              className="mt-6 w-full py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow-md shadow-indigo-600/20"
+              className="mt-6 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20"
             >
               Show {products.length} Products
             </button>

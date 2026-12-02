@@ -160,7 +160,7 @@ export default function ProductDetailsPage() {
           title="Campus Product Not Found"
           description="This item may have been removed or its shop is temporarily unavailable."
           action={
-            <Link to="/products" className="px-5 py-2.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm shadow-md">
+            <Link to="/products" className="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md">
               Browse All Campus Products
             </Link>
           }
@@ -177,7 +177,7 @@ export default function ProductDetailsPage() {
       <div className="flex items-center justify-between">
         <Link
           to="/products"
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-indigo-600 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-emerald-600 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Campus Products
@@ -202,17 +202,17 @@ export default function ProductDetailsPage() {
               {product.image_url ? (
                 <img src={product.image_url} alt={product.name} className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-indigo-400 text-5xl font-extrabold">
+                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-emerald-50 to-teal-50 text-emerald-500 text-5xl font-extrabold">
                   {product.name.slice(0, 2).toUpperCase()}
                 </div>
               )}
               {product.discount_percent > 0 && (
-                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-extrabold shadow-md">
+                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-teal-600 text-white text-xs font-extrabold shadow-md">
                   {product.discount_percent}% OFF
                 </span>
               )}
-              <div className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/85 text-white backdrop-blur-xs text-xs font-bold">
-                <Zap className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+              <div className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/85 text-white backdrop-blur-xs text-xs font-bold">
+                <Zap className="w-3.5 h-3.5 fill-teal-300 text-teal-300" />
                 <span>10-15 Min Pickup Ready</span>
               </div>
             </div>
@@ -222,7 +222,7 @@ export default function ProductDetailsPage() {
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-100">
+                <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-100">
                   {product.category_name}
                 </span>
                 {product.in_stock ? (
@@ -283,12 +283,12 @@ export default function ProductDetailsPage() {
               {/* Shop Info Card */}
               <Link
                 to={`/shops/${product.shop}`}
-                className="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-indigo-400 transition-colors flex items-center justify-between gap-3 group"
+                className="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-emerald-400 transition-colors flex items-center justify-between gap-3 group"
               >
                 <div className="space-y-1">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Store Counter</p>
-                  <p className="font-bold text-slate-900 flex items-center gap-1.5 text-sm group-hover:text-indigo-600 transition-colors">
-                    <Store className="w-4 h-4 text-indigo-600" />
+                  <p className="font-bold text-slate-900 flex items-center gap-1.5 text-sm group-hover:text-emerald-600 transition-colors">
+                    <Store className="w-4 h-4 text-emerald-600" />
                     {product.shop_name}
                   </p>
                   <p className="text-xs text-slate-500 flex items-center gap-1.5">
@@ -302,7 +302,7 @@ export default function ProductDetailsPage() {
                     </p>
                   )}
                 </div>
-                <span className="text-xs font-bold text-indigo-600 shrink-0 group-hover:translate-x-1 transition-transform">
+                <span className="text-xs font-bold text-emerald-600 shrink-0 group-hover:translate-x-1 transition-transform">
                   Visit Store →
                 </span>
               </Link>
@@ -353,7 +353,7 @@ export default function ProductDetailsPage() {
               {inCartItem && (
                 <button
                   onClick={() => navigate('/cart')}
-                  className="px-5 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md shadow-indigo-600/20 cursor-pointer"
+                  className="px-5 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm shadow-md shadow-teal-600/20 cursor-pointer"
                 >
                   View Cart ({inCartItem.quantity})
                 </button>
@@ -399,13 +399,13 @@ export default function ProductDetailsPage() {
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="How was the product freshness, quality, and shop counter service?"
-                className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-xs sm:text-sm text-slate-800 transition-all"
+                className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-500 outline-none text-xs sm:text-sm text-slate-800 transition-all"
               />
             </div>
             <button
               type="submit"
               disabled={submittingReview}
-              className="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md shadow-indigo-600/20 transition-all cursor-pointer disabled:opacity-60"
+              className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md shadow-emerald-600/20 transition-all cursor-pointer disabled:opacity-60"
             >
               {submittingReview ? 'Submitting...' : 'Submit Review'}
             </button>
@@ -479,7 +479,7 @@ export default function ProductDetailsPage() {
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
               Related Campus Items
             </h2>
-            <Link to={`/products?category=${product.category}`} className="text-xs font-bold text-indigo-600 hover:underline">
+            <Link to={`/products?category=${product.category}`} className="text-xs font-bold text-emerald-600 hover:underline">
               View all in {product.category_name} →
             </Link>
           </div>
@@ -506,7 +506,7 @@ export default function ProductDetailsPage() {
                 value={reportReason}
                 onChange={(e) => setReportReason(e.target.value)}
                 placeholder="e.g. Incorrect pricing, expired item, misleading description..."
-                className="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200 text-xs sm:text-sm outline-none focus:border-indigo-500"
+                className="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200 text-xs sm:text-sm outline-none focus:border-emerald-500"
               />
               <div className="flex justify-end gap-2">
                 <button

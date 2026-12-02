@@ -123,17 +123,17 @@ const NEXT_ACTION_META = {
   PREPARING: {
     label: 'Start Preparing',
     icon: Zap,
-    cls: 'bg-blue-600 hover:bg-blue-700 text-white shadow-xs',
+    cls: 'bg-teal-600 hover:bg-teal-700 text-white shadow-xs',
   },
   READY_FOR_PICKUP: {
     label: 'Mark Ready for Pickup',
     icon: Package,
-    cls: 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs',
+    cls: 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs',
   },
   COMPLETED: {
     label: 'Mark Completed / Handed Over',
     icon: Check,
-    cls: 'bg-slate-900 hover:bg-slate-800 text-white shadow-xs',
+    cls: 'bg-emerald-950 hover:bg-emerald-900 text-white shadow-xs',
   },
 };
 
@@ -416,7 +416,7 @@ export default function ShopOwnerDashboardPage() {
       </a>
       <button
         onClick={openAddProduct}
-        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shadow-xs cursor-pointer active:scale-95"
+        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-white text-xs font-bold transition shadow-xs cursor-pointer active:scale-95"
       >
         <Plus className="w-4 h-4 text-emerald-400" />
         <span>Add Product</span>
@@ -469,7 +469,7 @@ export default function ShopOwnerDashboardPage() {
           {activeTab === 'overview' && (
             <div className="space-y-6">
               {/* Store Status Welcome Banner */}
-              <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] text-white p-6 sm:p-8 shadow-xl border border-slate-800">
+              <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#04241d] via-[#063a2e] to-[#04241d] text-white p-6 sm:p-8 shadow-xl border border-slate-800">
                 <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
                 <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                   <div className="space-y-3">
@@ -492,7 +492,7 @@ export default function ShopOwnerDashboardPage() {
                         {shop.shop_type_name || shop.category_name}
                       </span>
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
-                        <Clock className="w-3.5 h-3.5 text-blue-400" />
+                        <Clock className="w-3.5 h-3.5 text-emerald-400" />
                         {shop.opening_time ? `${shop.opening_time.slice(0, 5)} - ${shop.closing_time?.slice(0, 5) || ''}` : 'All Day'}
                       </span>
                       <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border font-bold ${
@@ -528,7 +528,7 @@ export default function ShopOwnerDashboardPage() {
               {/* Bento Grid KPI Stat Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
                 {/* 1. Total Sales / Revenue (Hero Highlight) */}
-                <div className="sm:col-span-2 lg:col-span-2 rounded-2xl p-5 bg-gradient-to-br from-[#0F172A] to-[#1E293B] text-white border border-slate-800 shadow-lg shadow-slate-950/20 relative overflow-hidden group">
+                <div className="sm:col-span-2 lg:col-span-2 rounded-2xl p-5 bg-gradient-to-br from-[#04241d] to-[#063a2e] text-white border border-slate-800 shadow-lg shadow-slate-950/20 relative overflow-hidden group">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl group-hover:bg-emerald-500/20 transition-colors" />
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Gross Sales Volume</span>
@@ -567,7 +567,7 @@ export default function ShopOwnerDashboardPage() {
                 <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-500">In Prep / Ready</span>
-                    <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                       <Zap className="w-4 h-4" />
                     </div>
                   </div>
@@ -616,7 +616,7 @@ export default function ShopOwnerDashboardPage() {
                 <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-6 shadow-xs space-y-5">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                      <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
                         <ShoppingBag className="w-4 h-4" />
                       </div>
                       <div>
@@ -626,7 +626,7 @@ export default function ShopOwnerDashboardPage() {
                     </div>
                     <button
                       onClick={() => setActiveTab('orders')}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:text-emerald-700 hover:underline cursor-pointer"
                     >
                       <span>Manage All</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -671,7 +671,7 @@ export default function ShopOwnerDashboardPage() {
                               </p>
                             </div>
                             <div className="text-right">
-                              <span className="inline-flex items-center gap-1 font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">
+                              <span className="inline-flex items-center gap-1 font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
                                 <Clock className="w-3 h-3" />
                                 {ord.pickup_time}
                               </span>
@@ -717,7 +717,7 @@ export default function ShopOwnerDashboardPage() {
                     </div>
                     <button
                       onClick={openAddProduct}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:text-emerald-700 hover:underline cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>New Product</span>
@@ -769,7 +769,7 @@ export default function ShopOwnerDashboardPage() {
                           <div className="flex items-center gap-1.5 shrink-0">
                             <button
                               onClick={() => handleQuickStockToggle(p, { stock_quantity: p.stock_quantity + 10 })}
-                              className="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer transition shadow-2xs"
+                              className="px-2.5 py-1.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-white text-xs font-bold cursor-pointer transition shadow-2xs"
                               title="Add 10 units"
                             >
                               +10
@@ -788,12 +788,12 @@ export default function ShopOwnerDashboardPage() {
                   )}
 
                   {/* Store Performance Quick Tip */}
-                  <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-100 text-xs text-blue-900 space-y-1">
+                  <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 text-xs text-emerald-900 space-y-1">
                     <p className="font-extrabold flex items-center gap-1.5">
-                      <Sparkles className="w-4 h-4 text-blue-600" />
+                      <Sparkles className="w-4 h-4 text-emerald-600" />
                       Merchant Pro-Tip
                     </p>
-                    <p className="text-blue-800/90 leading-relaxed">
+                    <p className="text-emerald-800/90 leading-relaxed">
                       Keep your counter pickup inventory updated before peak campus recess hours (12:00 PM - 2:00 PM) to minimize order cancellations.
                     </p>
                   </div>
@@ -814,7 +814,7 @@ export default function ShopOwnerDashboardPage() {
                       value={orderSearch}
                       onChange={(e) => setOrderSearch(e.target.value)}
                       placeholder="Search by order #, student name, ID or phone..."
-                      className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 transition"
                     />
                     {orderSearch && (
                       <button
@@ -897,7 +897,7 @@ export default function ShopOwnerDashboardPage() {
                               Student: <strong className="text-slate-900">{ord.customer_name}</strong>
                             </span>
                             {ord.customer_phone && (
-                              <a href={`tel:${ord.customer_phone}`} className="text-blue-600 hover:underline flex items-center gap-1">
+                              <a href={`tel:${ord.customer_phone}`} className="text-emerald-600 hover:underline flex items-center gap-1">
                                 <Phone className="w-3 h-3" />
                                 {ord.customer_phone}
                               </a>
@@ -931,13 +931,13 @@ export default function ShopOwnerDashboardPage() {
                       </div>
 
                       {/* Pickup Timing Banner */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-blue-50/80 border border-blue-100 text-xs text-blue-900">
+                      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-emerald-50/80 border border-emerald-100 text-xs text-emerald-900">
                         <div className="flex items-center gap-2 font-bold">
-                          <Clock className="w-4 h-4 text-blue-600 shrink-0" />
+                          <Clock className="w-4 h-4 text-emerald-600 shrink-0" />
                           <span>Scheduled Pickup Slot: <strong>{ord.pickup_time}</strong></span>
                         </div>
                         {ord.created_at && (
-                          <span className="text-blue-700/80">Placed at {new Date(ord.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                          <span className="text-emerald-700/80">Placed at {new Date(ord.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                         )}
                       </div>
 
@@ -1019,7 +1019,7 @@ export default function ShopOwnerDashboardPage() {
                         value={productSearch}
                         onChange={(e) => setProductSearch(e.target.value)}
                         placeholder="Search products..."
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm outline-none focus:bg-white focus:border-blue-500 transition"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm outline-none focus:bg-white focus:border-emerald-500 transition"
                       />
                     </div>
 
@@ -1119,7 +1119,7 @@ export default function ShopOwnerDashboardPage() {
                                   <p className="font-extrabold text-slate-900 truncate max-w-[220px]">{p.name}</p>
                                   <div className="flex items-center gap-2 mt-0.5">
                                     {p.is_featured && (
-                                      <span className="px-2 py-0.2 rounded-md bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-extrabold uppercase">
+                                      <span className="px-2 py-0.2 rounded-md bg-teal-50 border border-teal-200 text-teal-700 text-[10px] font-extrabold uppercase">
                                         Featured
                                       </span>
                                     )}
@@ -1197,7 +1197,7 @@ export default function ShopOwnerDashboardPage() {
                               <div className="inline-flex items-center gap-1">
                                 <button
                                   onClick={() => openEditProduct(p)}
-                                  className="p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 cursor-pointer transition"
+                                  className="p-2 rounded-xl text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 cursor-pointer transition"
                                   title="Edit product details"
                                 >
                                   <Edit3 className="w-4 h-4" />
@@ -1300,7 +1300,7 @@ export default function ShopOwnerDashboardPage() {
                   <div className="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-xs space-y-4">
                     <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                       <h3 className="font-extrabold text-slate-900 text-base flex items-center gap-2">
-                        <BarChart3 className="w-4 h-4 text-blue-600" />
+                        <BarChart3 className="w-4 h-4 text-emerald-600" />
                         Daily Order Trends (Past 7 Days)
                       </h3>
                       <span className="text-xs font-bold text-slate-400">Daily Volume</span>
@@ -1324,7 +1324,7 @@ export default function ShopOwnerDashboardPage() {
                               </div>
                               <div className="h-3 rounded-full bg-slate-100 overflow-hidden">
                                 <div
-                                  className="h-full bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full transition-all"
+                                  className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all"
                                   style={{ width: `${pct}%` }}
                                 />
                               </div>
@@ -1382,7 +1382,7 @@ export default function ShopOwnerDashboardPage() {
                       required
                       value={shopForm.name}
                       onChange={(e) => setShopForm((p) => ({ ...p, name: e.target.value }))}
-                      className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-blue-500 transition"
+                      className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-emerald-500 transition"
                     />
                   </div>
 
@@ -1407,7 +1407,7 @@ export default function ShopOwnerDashboardPage() {
                       value={shopForm.location}
                       onChange={(e) => setShopForm((p) => ({ ...p, location: e.target.value }))}
                       placeholder="e.g. Canteen Complex, Stall 4"
-                      className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-blue-500 transition"
+                      className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-emerald-500 transition"
                     />
                   </div>
 
@@ -1417,7 +1417,7 @@ export default function ShopOwnerDashboardPage() {
                       value={shopForm.contact_number}
                       onChange={(e) => setShopForm((p) => ({ ...p, contact_number: e.target.value }))}
                       placeholder="e.g. +91 98765 43210"
-                      className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-blue-500 transition"
+                      className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-emerald-500 transition"
                     />
                   </div>
                 </div>
@@ -1436,7 +1436,7 @@ export default function ShopOwnerDashboardPage() {
                       type="time"
                       value={shopForm.opening_time}
                       onChange={(e) => setShopForm((p) => ({ ...p, opening_time: e.target.value }))}
-                      className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-blue-500 transition"
+                      className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-emerald-500 transition"
                     />
                   </div>
 
@@ -1449,7 +1449,7 @@ export default function ShopOwnerDashboardPage() {
                       type="time"
                       value={shopForm.closing_time}
                       onChange={(e) => setShopForm((p) => ({ ...p, closing_time: e.target.value }))}
-                      className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-blue-500 transition"
+                      className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-emerald-500 transition"
                     />
                   </div>
                 </div>
@@ -1481,7 +1481,7 @@ export default function ShopOwnerDashboardPage() {
                     value={shopForm.description}
                     onChange={(e) => setShopForm((p) => ({ ...p, description: e.target.value }))}
                     placeholder="Tell students about your menu, specialties, and counter service..."
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-blue-500 transition"
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-emerald-500 transition"
                   />
                 </div>
               </div>
@@ -1501,7 +1501,7 @@ export default function ShopOwnerDashboardPage() {
                       type="file"
                       accept="image/*"
                       onChange={(e) => setShopFiles((f) => ({ ...f, logo: e.target.files?.[0] || null }))}
-                      className="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-blue-50 file:text-blue-700 file:font-bold cursor-pointer"
+                      className="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-emerald-50 file:text-emerald-700 file:font-bold cursor-pointer"
                     />
                   </div>
 
@@ -1516,7 +1516,7 @@ export default function ShopOwnerDashboardPage() {
                       type="file"
                       accept="image/*"
                       onChange={(e) => setShopFiles((f) => ({ ...f, banner: e.target.files?.[0] || null }))}
-                      className="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-blue-50 file:text-blue-700 file:font-bold cursor-pointer"
+                      className="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-emerald-50 file:text-emerald-700 file:font-bold cursor-pointer"
                     />
                   </div>
                 </div>
@@ -1527,7 +1527,7 @@ export default function ShopOwnerDashboardPage() {
                 <button
                   type="submit"
                   disabled={savingShop}
-                  className="px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md active:scale-95 cursor-pointer disabled:opacity-60"
+                  className="px-6 py-3 rounded-2xl bg-emerald-950 hover:bg-emerald-900 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md active:scale-95 cursor-pointer disabled:opacity-60"
                 >
                   {savingShop ? 'Saving Profile...' : 'Save Profile Changes'}
                 </button>
@@ -1571,7 +1571,7 @@ export default function ShopOwnerDashboardPage() {
                   value={productForm.name}
                   onChange={(e) => setProductForm((f) => ({ ...f, name: e.target.value }))}
                   placeholder="e.g. Grilled Cheese Sandwich, Notebook, Cold Coffee"
-                  className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-blue-500 transition"
+                  className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-emerald-500 transition"
                 />
               </div>
 
@@ -1601,7 +1601,7 @@ export default function ShopOwnerDashboardPage() {
                     value={productForm.price}
                     onChange={(e) => setProductForm((f) => ({ ...f, price: e.target.value }))}
                     placeholder="e.g. 50.00"
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-blue-500 transition"
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-emerald-500 transition"
                   />
                 </div>
 
@@ -1614,7 +1614,7 @@ export default function ShopOwnerDashboardPage() {
                     value={productForm.discount_price}
                     onChange={(e) => setProductForm((f) => ({ ...f, discount_price: e.target.value }))}
                     placeholder="Optional sale price"
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-blue-500 transition"
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-emerald-500 transition"
                   />
                 </div>
               </div>
@@ -1636,7 +1636,7 @@ export default function ShopOwnerDashboardPage() {
                     required
                     value={productForm.stock_quantity}
                     onChange={(e) => setProductForm((f) => ({ ...f, stock_quantity: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-blue-500 transition"
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-emerald-500 transition"
                   />
                 </div>
 
@@ -1648,7 +1648,7 @@ export default function ShopOwnerDashboardPage() {
                     value={productForm.low_stock_threshold}
                     onChange={(e) => setProductForm((f) => ({ ...f, low_stock_threshold: e.target.value }))}
                     placeholder="5"
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-blue-500 transition"
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-emerald-500 transition"
                   />
                 </div>
               </div>
@@ -1660,7 +1660,7 @@ export default function ShopOwnerDashboardPage() {
                   value={productForm.description}
                   onChange={(e) => setProductForm((f) => ({ ...f, description: e.target.value }))}
                   placeholder="Ingredients, size, brand, or flavor details..."
-                  className="w-full px-3.5 py-2 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-blue-500 transition"
+                  className="w-full px-3.5 py-2 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:border-emerald-500 transition"
                 />
               </div>
 
@@ -1673,7 +1673,7 @@ export default function ShopOwnerDashboardPage() {
                   type="file"
                   accept="image/*"
                   onChange={(e) => setProductForm((f) => ({ ...f, image: e.target.files?.[0] || null }))}
-                  className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-blue-50 file:text-blue-700 file:font-bold cursor-pointer"
+                  className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-emerald-50 file:text-emerald-700 file:font-bold cursor-pointer"
                 />
               </div>
 
@@ -1695,13 +1695,13 @@ export default function ShopOwnerDashboardPage() {
                 </label>
 
                 <label className={`p-3 rounded-2xl border flex items-center gap-3 cursor-pointer transition ${
-                  productForm.is_featured ? 'bg-indigo-50/70 border-indigo-300' : 'bg-slate-50 border-slate-200'
+                  productForm.is_featured ? 'bg-teal-50/70 border-teal-300' : 'bg-slate-50 border-slate-200'
                 }`}>
                   <input
                     type="checkbox"
                     checked={productForm.is_featured}
                     onChange={(e) => setProductForm((f) => ({ ...f, is_featured: e.target.checked }))}
-                    className="w-4 h-4 rounded text-indigo-600 accent-indigo-600 cursor-pointer"
+                    className="w-4 h-4 rounded text-teal-600 accent-teal-600 cursor-pointer"
                   />
                   <div>
                     <p className="text-xs font-bold text-slate-900">Featured</p>
@@ -1721,7 +1721,7 @@ export default function ShopOwnerDashboardPage() {
                 <button
                   type="submit"
                   disabled={savingProduct}
-                  className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-60"
+                  className="px-5 py-2.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-white font-bold text-xs uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-60"
                 >
                   {savingProduct ? 'Saving...' : editingProduct ? 'Save Product Changes' : 'Create Product'}
                 </button>

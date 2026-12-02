@@ -91,8 +91,8 @@ export default function MyOrdersPage() {
             onClick={() => setStatusFilter(tab.key)}
             className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               statusFilter === tab.key
-                ? 'bg-indigo-600 text-white shadow-sm'
-                : 'bg-white text-slate-600 border border-slate-200 hover:border-indigo-300'
+                ? 'bg-emerald-600 text-white shadow-sm'
+                : 'bg-white text-slate-600 border border-slate-200 hover:border-emerald-300'
             }`}
           >
             {tab.label}
@@ -109,7 +109,7 @@ export default function MyOrdersPage() {
           title="No orders found"
           description="Place your first campus pickup order and track every step live right here."
           action={
-            <Link to="/products" className="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">
+            <Link to="/products" className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">
               Start Shopping
             </Link>
           }
@@ -146,7 +146,7 @@ export default function MyOrdersPage() {
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Campus Shop</p>
                     <Link
                       to={`/shops/${order.shop_id}`}
-                      className="font-bold text-indigo-600 hover:underline inline-flex items-center gap-1.5 mt-0.5"
+                      className="font-bold text-emerald-600 hover:underline inline-flex items-center gap-1.5 mt-0.5"
                     >
                       <Store className="w-4 h-4" />
                       {order.shop_name}
@@ -159,7 +159,7 @@ export default function MyOrdersPage() {
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Pickup Slot</p>
                     <p className="font-semibold text-slate-800 flex items-center gap-1.5 mt-0.5">
-                      <Clock className="w-4 h-4 text-indigo-500" />
+                      <Clock className="w-4 h-4 text-emerald-500" />
                       {order.pickup_time}
                     </p>
                   </div>

@@ -51,19 +51,19 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-50 via-slate-100/60 to-slate-50">
-      <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200/90 shadow-2xl shadow-slate-200/60 p-7 sm:p-9 space-y-6">
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#f5faf7] via-emerald-50/40 to-[#f5faf7]">
+      <div className="w-full max-w-md bg-white rounded-3xl border border-emerald-100 shadow-2xl shadow-emerald-950/5 p-7 sm:p-9 space-y-6">
         {/* Top Header & Brand Switcher */}
         <div className="flex flex-col items-center text-center space-y-3">
           <Link to="/" className="inline-flex items-center gap-2.5 group">
-            <div className="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-600/30 group-hover:scale-105 transition-transform">
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-lg shadow-emerald-600/30 group-hover:scale-105 transition-transform">
               <ShoppingBag className="w-5 h-5" />
             </div>
             <div className="text-left">
               <span className="font-display font-extrabold text-xl text-slate-900 tracking-tight">
-                Campus<span className="text-indigo-600">Cart</span>
+                Campus<span className="text-emerald-600">Cart</span>
               </span>
-              <span className="block text-[10px] font-bold text-amber-500 tracking-wider uppercase">
+              <span className="block text-[10px] font-bold text-teal-600 tracking-wider uppercase">
                 Student Portal
               </span>
             </div>
@@ -71,7 +71,7 @@ export default function LoginPage() {
 
           {/* Segmented Auth Navigation Switcher */}
           <div className="flex items-center p-1 bg-slate-100 rounded-2xl w-full max-w-xs mt-2">
-            <span className="flex-1 py-2 text-center text-xs font-bold rounded-xl bg-white text-indigo-600 shadow-xs cursor-default">
+            <span className="flex-1 py-2 text-center text-xs font-bold rounded-xl bg-white text-emerald-600 shadow-xs cursor-default">
               Sign In
             </span>
             <Link
@@ -106,7 +106,7 @@ export default function LoginPage() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="e.g. rohan_cs or student@campus.edu"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400"
               />
             </div>
           </div>
@@ -118,7 +118,7 @@ export default function LoginPage() {
               </label>
               <Link
                 to="/forgot-password"
-                className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
+                className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 hover:underline"
               >
                 Forgot password?
               </Link>
@@ -131,7 +131,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your account password"
-                className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400"
+                className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400"
               />
               <button
                 type="button"
@@ -148,7 +148,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/25 inline-flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 hover:shadow-lg active:scale-[0.99] mt-2"
+            className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/25 inline-flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 hover:shadow-lg active:scale-[0.99] mt-2"
           >
             <LogIn className="w-4 h-4" />
             {loading ? 'Signing In...' : 'Sign In to CampusCart'}
@@ -159,7 +159,7 @@ export default function LoginPage() {
         <div className="pt-2 text-center border-t border-slate-100">
           <p className="text-xs text-slate-500">
             Don&apos;t have an account yet?{' '}
-            <Link to="/register" className="font-bold text-indigo-600 hover:text-indigo-700 hover:underline">
+            <Link to="/register" className="font-bold text-emerald-600 hover:text-emerald-700 hover:underline">
               Create student account
             </Link>
           </p>

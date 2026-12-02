@@ -41,24 +41,24 @@ export default function DashboardLayout({
     badgeText?.toLowerCase().includes('merchant');
 
   const SidebarContent = (
-    <div className="flex flex-col h-full bg-[#0F172A] text-slate-100 select-none">
+    <div className="flex flex-col h-full bg-[#04241d] text-slate-100 select-none">
       {/* Brand Header */}
-      <div className="p-5 border-b border-slate-800/80">
+      <div className="p-5 border-b border-emerald-900/60">
         <Link to="/" className="flex items-center gap-2.5 group">
           <div
             className={`w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-lg transition-transform group-hover:scale-105 ${
               isMerchant
-                ? 'bg-slate-900 border border-slate-700 text-emerald-400 shadow-slate-950/40'
-                : 'bg-indigo-600 shadow-indigo-600/30'
+                ? 'bg-emerald-950 border border-emerald-700/70 text-emerald-300 shadow-emerald-950/40'
+                : 'bg-emerald-600 shadow-emerald-600/30'
             }`}
           >
-            {isMerchant ? <Store className="w-5 h-5 text-emerald-400" /> : <ShoppingBag className="w-5 h-5" />}
+            {isMerchant ? <Store className="w-5 h-5 text-emerald-300" /> : <ShoppingBag className="w-5 h-5" />}
           </div>
           <div>
             <span className="font-display font-extrabold text-lg text-white tracking-tight">
-              Campus<span className={isMerchant ? 'text-emerald-400' : 'text-indigo-400'}>Cart</span>
+              Campus<span className="text-emerald-400">Cart</span>
             </span>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-teal-300">
               {badgeText || (isMerchant ? 'Seller Hub Portal' : 'Admin Portal')}
             </p>
           </div>
@@ -80,13 +80,13 @@ export default function DashboardLayout({
               className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
                 isActive
                   ? isMerchant
-                    ? 'bg-slate-800 text-emerald-400 border border-slate-700/80 shadow-md shadow-slate-950/30'
-                    : 'bg-indigo-600 text-white shadow-md shadow-indigo-600/25'
-                  : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-200'
+                    ? 'bg-emerald-900/70 text-emerald-300 border border-emerald-700/70 shadow-md shadow-emerald-950/30'
+                    : 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25'
+                  : 'text-emerald-100/65 hover:bg-emerald-900/40 hover:text-white'
               }`}
             >
               <span className="flex items-center gap-3">
-                <Icon className={`w-4 h-4 shrink-0 ${isActive ? (isMerchant ? 'text-emerald-400' : 'text-white') : 'text-slate-400'}`} />
+                <Icon className={`w-4 h-4 shrink-0 ${isActive ? (isMerchant ? 'text-emerald-300' : 'text-white') : 'text-emerald-200/60'}`} />
                 <span>{tab.label}</span>
               </span>
               {tab.badge > 0 && (
@@ -96,7 +96,7 @@ export default function DashboardLayout({
                       ? isMerchant
                         ? 'bg-emerald-500/20 text-emerald-300'
                         : 'bg-white/20 text-white'
-                      : 'bg-amber-500 text-white shadow-xs'
+                      : 'bg-teal-500 text-white shadow-xs'
                   }`}
                 >
                   {tab.badge}
@@ -108,14 +108,14 @@ export default function DashboardLayout({
       </nav>
 
       {/* User Info & Logout Footer */}
-      <div className="p-4 border-t border-slate-800/80 space-y-2">
-        <div className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs">
-          <div className="w-7 h-7 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-[11px] text-emerald-400">
+      <div className="p-4 border-t border-emerald-900/60 space-y-2">
+        <div className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-900/60 text-xs">
+          <div className="w-7 h-7 rounded-lg bg-emerald-900 border border-emerald-700/70 flex items-center justify-center font-bold text-[11px] text-emerald-300">
             {(user?.full_name || user?.username || 'M').slice(0, 1).toUpperCase()}
           </div>
           <div className="min-w-0 flex-1">
             <p className="font-bold text-white truncate">{user?.full_name || user?.username}</p>
-            <p className="text-[10px] text-slate-400 truncate uppercase tracking-wider font-semibold">
+            <p className="text-[10px] text-emerald-200/60 truncate uppercase tracking-wider font-semibold">
               {user?.role?.replace('_', ' ')}
             </p>
           </div>
@@ -133,17 +133,17 @@ export default function DashboardLayout({
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen bg-[#f5faf7] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-64 bg-[#0F172A] text-white shrink-0 sticky top-0 h-screen shadow-xl z-40">
+      <aside className="hidden lg:block w-64 bg-[#04241d] text-white shrink-0 sticky top-0 h-screen shadow-xl z-40">
         {SidebarContent}
       </aside>
 
       {/* Mobile Drawer */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs animate-fade-in" onClick={() => setSidebarOpen(false)} />
-          <div className="relative w-68 max-w-full bg-[#0F172A] text-white h-full shadow-2xl">
+          <div className="fixed inset-0 bg-emerald-950/70 backdrop-blur-xs animate-fade-in" onClick={() => setSidebarOpen(false)} />
+          <div className="relative w-68 max-w-full bg-[#04241d] text-white h-full shadow-2xl">
             <button
               onClick={() => setSidebarOpen(false)}
               className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-white"

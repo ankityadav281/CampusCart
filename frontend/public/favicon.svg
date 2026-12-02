@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
     <linearGradient id="cc-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#4F46E5" />
-      <stop offset="100%" stop-color="#2563EB" />
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#14B8A6" />
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#cc-grad)" />
@@ -22,7 +22,7 @@
   />
   <path
     d="M38.5 29.5C38.5 33.0899 35.5899 36 32 36C28.4101 36 25.5 33.0899 25.5 29.5"
-    stroke="#FDE047"
+    stroke="#A7F3D0"
     stroke-width="3.6"
     stroke-linecap="round"
     stroke-linejoin="round"

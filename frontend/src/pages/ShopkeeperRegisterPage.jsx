@@ -157,19 +157,19 @@ export default function ShopkeeperRegisterPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center py-10 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-50 via-slate-100/60 to-slate-50">
-      <div className="w-full max-w-2xl bg-white rounded-3xl border border-slate-200/90 shadow-2xl shadow-slate-200/60 p-7 sm:p-10 space-y-6">
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center py-10 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#f5faf7] via-emerald-50/40 to-[#f5faf7]">
+      <div className="w-full max-w-2xl bg-white rounded-3xl border border-emerald-100 shadow-2xl shadow-emerald-950/5 p-7 sm:p-10 space-y-6">
         {/* Top Header & Navigation Switcher */}
         <div className="flex flex-col items-center text-center space-y-3">
           <Link to="/" className="inline-flex items-center gap-2 group">
-            <div className="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-700 text-emerald-400 flex items-center justify-center shadow-lg shadow-slate-950/40 group-hover:scale-105 transition-transform">
-              <Store className="w-5 h-5 text-emerald-400" />
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-700 to-teal-500 border border-emerald-500/30 text-white flex items-center justify-center shadow-lg shadow-emerald-950/20 group-hover:scale-105 transition-transform">
+              <Store className="w-5 h-5 text-emerald-50" />
             </div>
             <div className="text-left">
               <span className="font-display font-extrabold text-xl text-slate-900 tracking-tight">
-                Campus<span className="text-emerald-500">Cart</span>
+                Campus<span className="text-emerald-600">Cart</span>
               </span>
-              <span className="block text-[10px] font-bold text-amber-500 tracking-wider uppercase">
+              <span className="block text-[10px] font-bold text-teal-600 tracking-wider uppercase">
                 Seller Hub
               </span>
             </div>
@@ -457,7 +457,7 @@ export default function ShopkeeperRegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md shadow-slate-900/25 inline-flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 hover:shadow-lg active:scale-[0.99] mt-3"
+            className="w-full py-3.5 rounded-xl bg-emerald-950 hover:bg-emerald-800 text-white font-bold text-sm shadow-md shadow-emerald-950/20 inline-flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 hover:shadow-lg active:scale-[0.99] mt-3"
           >
             <UserPlus className="w-4 h-4 text-emerald-400" />
             {loading ? 'Creating Shopkeeper Account...' : 'Register as Campus Shopkeeper'}
@@ -470,7 +470,7 @@ export default function ShopkeeperRegisterPage() {
             Already registered as a shopkeeper?{' '}
             <Link
               to="/shopkeeper/login"
-              className="font-bold text-indigo-600 hover:text-indigo-700 hover:underline"
+              className="font-bold text-emerald-600 hover:text-emerald-700 hover:underline"
             >
               Shopkeeper Sign In
             </Link>

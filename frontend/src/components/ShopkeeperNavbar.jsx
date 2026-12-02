@@ -44,14 +44,14 @@ export default function ShopkeeperNavbar() {
         <div className="h-16 flex items-center justify-between gap-4">
           {/* Logo & Seller Hub Badge */}
           <Link to="/become-shopkeeper" className="flex items-center gap-2.5 shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-900 to-blue-700 flex items-center justify-center text-white shadow-md shadow-blue-950/20">
-              <Store className="w-5 h-5 text-amber-300" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-700 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-950/20">
+              <Store className="w-5 h-5 text-emerald-100" />
             </div>
             <div className="flex items-center gap-2">
               <span className="font-display font-extrabold text-xl text-slate-900 tracking-tight whitespace-nowrap">
-                Campus<span className="text-blue-600">Cart</span>
+                Campus<span className="text-emerald-600">Cart</span>
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-50 text-amber-700 border border-amber-200 uppercase tracking-wider whitespace-nowrap">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-50 text-teal-700 border border-teal-200 uppercase tracking-wider whitespace-nowrap">
                 Seller Hub
               </span>
             </div>
@@ -61,7 +61,7 @@ export default function ShopkeeperNavbar() {
           <div className="hidden sm:flex items-center gap-3 shrink-0">
             <Link
               to="/shops"
-              className="text-xs sm:text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors whitespace-nowrap px-2"
+              className="text-xs sm:text-sm font-semibold text-slate-600 hover:text-emerald-600 transition-colors whitespace-nowrap px-2"
             >
               Campus Stores
             </Link>
@@ -72,16 +72,16 @@ export default function ShopkeeperNavbar() {
                 <button
                   type="button"
                   onClick={() => setDropdownOpen((v) => !v)}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100/70 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/70 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                 >
-                  <div className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs font-bold uppercase shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-bold uppercase shrink-0">
                     {user.username?.[0] || 'S'}
                   </div>
                   <div className="text-left hidden md:block">
                     <div className="text-xs font-bold text-slate-800 leading-none truncate max-w-[120px]">
                       {user.full_name || user.username}
                     </div>
-                    <div className="text-[10px] font-semibold text-blue-600 mt-0.5">
+                    <div className="text-[10px] font-semibold text-emerald-600 mt-0.5">
                       {isShopOwner ? 'Shopkeeper' : isAdmin ? 'Admin' : 'Campus Member'}
                     </div>
                   </div>
@@ -98,7 +98,7 @@ export default function ShopkeeperNavbar() {
                     <div className="px-4 py-2.5 border-b border-slate-100 bg-slate-50/60">
                       <p className="text-sm font-bold text-slate-900 truncate">{user.full_name || user.username}</p>
                       <p className="text-xs text-slate-500 truncate">{user.email}</p>
-                      <span className="inline-block mt-1 px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[10px] font-bold uppercase">
+                      <span className="inline-block mt-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold uppercase">
                         {user.role?.replace('_', ' ')}
                       </span>
                     </div>
@@ -109,15 +109,15 @@ export default function ShopkeeperNavbar() {
                           <Link
                             to="/shop-dashboard"
                             onClick={() => setDropdownOpen(false)}
-                            className="flex items-center gap-3 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                            className="flex items-center gap-3 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors"
                           >
-                            <LayoutDashboard className="w-4 h-4 text-blue-600" />
+                            <LayoutDashboard className="w-4 h-4 text-emerald-600" />
                             Shop Owner Dashboard
                           </Link>
                           <Link
                             to="/become-shopkeeper"
                             onClick={() => setDropdownOpen(false)}
-                            className="flex items-center gap-3 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors"
+                            className="flex items-center gap-3 px-4 py-2 text-sm text-slate-700 hover:bg-emerald-50/60 hover:text-emerald-600 transition-colors"
                           >
                             <Store className="w-4 h-4 text-slate-400" />
                             Shopkeeper Onboarding
@@ -129,9 +129,9 @@ export default function ShopkeeperNavbar() {
                         <Link
                           to="/become-shopkeeper"
                           onClick={() => setDropdownOpen(false)}
-                          className="flex items-center gap-3 px-4 py-2 text-sm font-bold text-blue-700 hover:bg-blue-50 transition-colors"
+                          className="flex items-center gap-3 px-4 py-2 text-sm font-bold text-emerald-700 hover:bg-emerald-50 transition-colors"
                         >
-                          <Store className="w-4 h-4 text-blue-600" />
+                          <Store className="w-4 h-4 text-emerald-600" />
                           Apply for Campus Shop
                         </Link>
                       )}
@@ -140,9 +140,9 @@ export default function ShopkeeperNavbar() {
                         <Link
                           to="/admin-dashboard"
                           onClick={() => setDropdownOpen(false)}
-                          className="flex items-center gap-3 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                          className="flex items-center gap-3 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors"
                         >
-                          <ShieldCheck className="w-4 h-4 text-blue-600" />
+                          <ShieldCheck className="w-4 h-4 text-emerald-600" />
                           Admin Dashboard
                         </Link>
                       )}
@@ -165,15 +165,15 @@ export default function ShopkeeperNavbar() {
               <div className="flex items-center gap-2 shrink-0">
                 <Link
                   to="/shopkeeper/login"
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-blue-500 hover:text-blue-600 text-slate-800 font-bold text-xs sm:text-sm bg-white transition-all shadow-2xs whitespace-nowrap shrink-0"
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-emerald-500 hover:text-emerald-600 text-slate-800 font-bold text-xs sm:text-sm bg-white transition-all shadow-2xs whitespace-nowrap shrink-0"
                 >
-                  <Store className="w-4 h-4 text-blue-600 shrink-0" />
+                  <Store className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span className="whitespace-nowrap">Shopkeeper Login</span>
                 </Link>
 
                 <Link
                   to="/shopkeeper/register"
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors whitespace-nowrap inline-flex items-center justify-center shrink-0"
+                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors whitespace-nowrap inline-flex items-center justify-center shrink-0"
                 >
                   Register Shop
                 </Link>
@@ -214,7 +214,7 @@ export default function ShopkeeperNavbar() {
                 <Link
                   to="/shop-dashboard"
                   onClick={() => setMobileOpen(false)}
-                  className="block px-3 py-2 rounded-xl font-bold text-blue-600 bg-blue-50"
+                  className="block px-3 py-2 rounded-xl font-bold text-emerald-600 bg-emerald-50"
                 >
                   Shop Owner Dashboard
                 </Link>
@@ -223,7 +223,7 @@ export default function ShopkeeperNavbar() {
                 <Link
                   to="/admin-dashboard"
                   onClick={() => setMobileOpen(false)}
-                  className="block px-3 py-2 rounded-xl font-bold text-white bg-slate-900"
+                  className="block px-3 py-2 rounded-xl font-bold text-white bg-emerald-950"
                 >
                   Admin Dashboard
                 </Link>
@@ -247,7 +247,7 @@ export default function ShopkeeperNavbar() {
               <Link
                 to="/shopkeeper/register"
                 onClick={() => setMobileOpen(false)}
-                className="py-2.5 text-center rounded-xl bg-blue-600 hover:bg-blue-700 font-semibold text-xs text-white"
+                className="py-2.5 text-center rounded-xl bg-emerald-600 hover:bg-emerald-700 font-semibold text-xs text-white"
               >
                 Register Shop
               </Link>

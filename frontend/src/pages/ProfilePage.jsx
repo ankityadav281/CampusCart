@@ -61,7 +61,7 @@ export default function ProfilePage() {
         {/* Profile Details */}
         <form onSubmit={handleProfileSave} className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
           <h2 className="font-extrabold text-slate-900 flex items-center gap-2 text-base">
-            <User className="w-5 h-5 text-indigo-600" />
+            <User className="w-5 h-5 text-emerald-600" />
             Personal Information
           </h2>
 
@@ -71,7 +71,7 @@ export default function ProfilePage() {
               <input
                 value={profileForm.full_name}
                 onChange={(e) => setProfileForm((p) => ({ ...p, full_name: e.target.value }))}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-500 outline-none text-sm"
               />
             </div>
             <div>
@@ -80,7 +80,7 @@ export default function ProfilePage() {
                 type="email"
                 value={profileForm.email}
                 onChange={(e) => setProfileForm((p) => ({ ...p, email: e.target.value }))}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-500 outline-none text-sm"
               />
             </div>
             <div>
@@ -88,7 +88,7 @@ export default function ProfilePage() {
               <input
                 value={profileForm.phone}
                 onChange={(e) => setProfileForm((p) => ({ ...p, phone: e.target.value }))}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-500 outline-none text-sm"
               />
             </div>
             <div>
@@ -96,7 +96,7 @@ export default function ProfilePage() {
               <input
                 value={profileForm.student_id}
                 onChange={(e) => setProfileForm((p) => ({ ...p, student_id: e.target.value }))}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-500 outline-none text-sm"
               />
             </div>
           </div>
@@ -106,14 +106,14 @@ export default function ProfilePage() {
             <input
               value={profileForm.department}
               onChange={(e) => setProfileForm((p) => ({ ...p, department: e.target.value }))}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-500 outline-none text-sm"
             />
           </div>
 
           <button
             type="submit"
             disabled={savingProfile}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer disabled:opacity-60"
           >
             <Save className="w-4 h-4" />
             {savingProfile ? 'Saving...' : 'Save Changes'}
@@ -123,7 +123,7 @@ export default function ProfilePage() {
         {/* Change Password */}
         <form onSubmit={handlePasswordChange} className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 space-y-4 h-fit">
           <h2 className="font-extrabold text-slate-900 flex items-center gap-2 text-base">
-            <Lock className="w-5 h-5 text-indigo-600" />
+            <Lock className="w-5 h-5 text-emerald-600" />
             Security & Password
           </h2>
           <div>
@@ -136,7 +136,7 @@ export default function ProfilePage() {
                 required
                 value={pwdForm.old_password}
                 onChange={(e) => setPwdForm((p) => ({ ...p, old_password: e.target.value }))}
-                className="w-full pl-3.5 pr-11 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-sm transition-all"
+                className="w-full pl-3.5 pr-11 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-500 outline-none text-sm transition-all"
               />
               <button
                 type="button"
@@ -160,7 +160,7 @@ export default function ProfilePage() {
                 minLength={6}
                 value={pwdForm.new_password}
                 onChange={(e) => setPwdForm((p) => ({ ...p, new_password: e.target.value }))}
-                className="w-full pl-3.5 pr-11 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-sm transition-all"
+                className="w-full pl-3.5 pr-11 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-500 outline-none text-sm transition-all"
               />
               <button
                 type="button"
@@ -176,7 +176,7 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={savingPwd}
-            className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-sm transition-colors cursor-pointer disabled:opacity-60"
+            className="w-full py-2.5 rounded-xl bg-emerald-950 hover:bg-emerald-700 text-white font-bold text-sm transition-colors cursor-pointer disabled:opacity-60"
           >
             {savingPwd ? 'Updating...' : 'Update Password'}
           </button>

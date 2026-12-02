@@ -143,7 +143,7 @@ export default function ShopsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search stores or locations..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all"
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none text-sm transition-all"
             />
             {search && (
               <button
@@ -175,13 +175,13 @@ export default function ShopsPage() {
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
           <span className="text-xs font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
-            <Store className="w-3.5 h-3.5 text-indigo-600" />
+            <Store className="w-3.5 h-3.5 text-emerald-600" />
             Campus Store Aisles
           </span>
           {selectedCategory !== 'All' && (
             <button
               onClick={() => handleCategoryChange('All')}
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 hover:underline cursor-pointer"
+              className="text-xs font-semibold text-emerald-600 hover:text-emerald-800 hover:underline cursor-pointer"
             >
               View All Stores
             </button>
@@ -193,8 +193,8 @@ export default function ShopsPage() {
             onClick={() => handleCategoryChange('All')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 ${
               selectedCategory === 'All'
-                ? 'bg-slate-900 text-white shadow-md shadow-slate-900/20'
-                : 'bg-white text-slate-700 border border-slate-200/90 hover:border-indigo-400 hover:text-indigo-600'
+                ? 'bg-emerald-950 text-white shadow-md shadow-emerald-950/20'
+                : 'bg-white text-slate-700 border border-slate-200/90 hover:border-emerald-400 hover:text-emerald-600'
             }`}
           >
             <Store className="w-4 h-4" />
@@ -213,8 +213,8 @@ export default function ShopsPage() {
                 onClick={() => handleCategoryChange(String(cat.id))}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0 ${
                   isSelected
-                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20 font-bold'
-                    : 'bg-white text-slate-700 border border-slate-200/90 hover:border-indigo-400 hover:text-indigo-600'
+                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20 font-bold'
+                    : 'bg-white text-slate-700 border border-slate-200/90 hover:border-emerald-400 hover:text-emerald-600'
                 }`}
               >
                 <CategoryIcon name={cat.name} icon={cat.icon} className="w-4 h-4" />
@@ -236,9 +236,9 @@ export default function ShopsPage() {
 
       {/* Dynamic Sub-Category / Shop Types for Selected Main Category */}
       {selectedCategory !== 'All' && currentShopTypes.length > 0 && (
-        <div className="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-bold text-indigo-950 uppercase tracking-wider">
-            <Filter className="w-3.5 h-3.5 text-indigo-600" />
+        <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 space-y-2.5">
+          <div className="flex items-center gap-2 text-xs font-bold text-emerald-950 uppercase tracking-wider">
+            <Filter className="w-3.5 h-3.5 text-emerald-600" />
             {activeCategoryObj?.name} Specialized Types:
           </div>
 
@@ -247,8 +247,8 @@ export default function ShopsPage() {
               onClick={() => handleTypeChange('All')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 selectedType === 'All'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'bg-white text-indigo-700 border border-indigo-200 hover:bg-indigo-50'
+                  ? 'bg-emerald-600 text-white shadow-xs'
+                  : 'bg-white text-emerald-700 border border-emerald-200 hover:bg-emerald-50'
               }`}
             >
               All {activeCategoryObj?.name} ({currentShopTypes.length})
@@ -262,8 +262,8 @@ export default function ShopsPage() {
                   onClick={() => handleTypeChange(String(st.id))}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-indigo-600 text-white shadow-xs font-bold'
-                      : 'bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 hover:text-indigo-600'
+                      ? 'bg-emerald-600 text-white shadow-xs font-bold'
+                      : 'bg-white text-slate-700 border border-slate-200 hover:border-emerald-300 hover:text-emerald-600'
                   }`}
                 >
                   {st.name}
@@ -301,7 +301,7 @@ export default function ShopsPage() {
                   setSearch('');
                   handleCategoryChange('All');
                 }}
-                className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors shadow"
+                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors shadow"
               >
                 Reset All Filters
               </button>

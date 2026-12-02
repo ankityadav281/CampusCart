@@ -58,24 +58,24 @@ export default function ProductCard({ product }) {
             loading="lazy"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-50 to-blue-50 text-indigo-500 font-bold text-2xl">
+          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-emerald-50 to-teal-50 text-emerald-600 font-bold text-2xl">
             {product.name?.slice(0, 2).toUpperCase()}
           </div>
         )}
 
-        {/* Top-Left Discount Badge - Zomato Punchy Red */}
+        {/* Top-Left Discount Badge */}
         {product.discount_percent > 0 && (
           <div className="absolute top-2 left-2">
-            <span className="px-2 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-rose-600 text-white shadow-sm">
+            <span className="px-2 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-teal-600 text-white shadow-sm">
               {product.discount_percent}% OFF
             </span>
           </div>
         )}
 
-        {/* Top-Right Quick-Commerce 10-Min ETA Badge - Blinkit High Contrast */}
+        {/* Top-Right Quick-Commerce 10-Min ETA Badge */}
         <div className="absolute top-2 right-2">
-          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg text-[10px] font-black bg-slate-950/90 text-amber-300 shadow-2xs backdrop-blur-xs">
-            <Zap className="w-3 h-3 fill-amber-400 text-amber-400" />
+          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg text-[10px] font-black bg-emerald-950/90 text-emerald-200 shadow-2xs backdrop-blur-xs">
+            <Zap className="w-3 h-3 fill-teal-300 text-teal-300" />
             10 MINS
           </span>
         </div>
@@ -100,7 +100,7 @@ export default function ProductCard({ product }) {
         <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1">
           <Link
             to={`/shops/${product.shop}`}
-            className="inline-flex items-center gap-1 truncate font-semibold text-indigo-600 hover:underline"
+            className="inline-flex items-center gap-1 truncate font-semibold text-emerald-600 hover:underline"
           >
             <Store className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">{product.shop_name}</span>
@@ -113,7 +113,7 @@ export default function ProductCard({ product }) {
         {/* Product Title */}
         <Link
           to={`/products/${product.id}`}
-          className="font-bold text-slate-900 text-sm leading-snug line-clamp-2 hover:text-indigo-600 transition-colors mb-2"
+          className="font-bold text-slate-900 text-sm leading-snug line-clamp-2 hover:text-emerald-600 transition-colors mb-2"
         >
           {product.name}
         </Link>

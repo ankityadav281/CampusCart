@@ -76,19 +76,19 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center py-10 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-50 via-slate-100/60 to-slate-50">
-      <div className="w-full max-w-xl bg-white rounded-3xl border border-slate-200/90 shadow-2xl shadow-slate-200/60 p-7 sm:p-10 space-y-6">
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center py-10 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#f5faf7] via-emerald-50/40 to-[#f5faf7]">
+      <div className="w-full max-w-xl bg-white rounded-3xl border border-emerald-100 shadow-2xl shadow-emerald-950/5 p-7 sm:p-10 space-y-6">
         {/* Top Header & Navigation Switcher */}
         <div className="flex flex-col items-center text-center space-y-3">
           <Link to="/" className="inline-flex items-center gap-2 group">
-            <div className="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-600/30 group-hover:scale-105 transition-transform">
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-lg shadow-emerald-600/30 group-hover:scale-105 transition-transform">
               <ShoppingBag className="w-5 h-5" />
             </div>
             <div className="text-left">
               <span className="font-display font-extrabold text-xl text-slate-900 tracking-tight">
-                Campus<span className="text-indigo-600">Cart</span>
+                Campus<span className="text-emerald-600">Cart</span>
               </span>
-              <span className="block text-[10px] font-bold text-amber-500 tracking-wider uppercase">
+              <span className="block text-[10px] font-bold text-teal-600 tracking-wider uppercase">
                 Student Account
               </span>
             </div>
@@ -102,7 +102,7 @@ export default function RegisterPage() {
             >
               Sign In
             </Link>
-            <span className="flex-1 py-2 text-center text-xs font-bold rounded-xl bg-white text-indigo-600 shadow-xs cursor-default">
+            <span className="flex-1 py-2 text-center text-xs font-bold rounded-xl bg-white text-emerald-600 shadow-xs cursor-default">
               Create Account
             </span>
           </div>
@@ -132,7 +132,7 @@ export default function RegisterPage() {
                 value={form.full_name}
                 onChange={handleChange}
                 placeholder="e.g. Rohan Mehta"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400"
               />
             </div>
           </div>
@@ -152,7 +152,7 @@ export default function RegisterPage() {
                   value={form.email}
                   onChange={handleChange}
                   placeholder="rohan@university.edu"
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400"
                 />
               </div>
             </div>
@@ -169,7 +169,7 @@ export default function RegisterPage() {
                   value={form.phone}
                   onChange={handleChange}
                   placeholder="+91 98765 43210"
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400"
                 />
               </div>
               <p className="text-[10px] text-slate-400 mt-1">For counter pickup SMS alerts</p>
@@ -178,12 +178,12 @@ export default function RegisterPage() {
 
           {/* Auto-derived Username Badge Preview */}
           {derivedUsername && (
-            <div className="px-3.5 py-2 rounded-xl bg-indigo-50/70 border border-indigo-100 flex items-center justify-between text-xs">
+            <div className="px-3.5 py-2 rounded-xl bg-emerald-50/70 border border-emerald-100 flex items-center justify-between text-xs">
               <span className="text-slate-600 font-medium inline-flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
                 Account Handle:
               </span>
-              <span className="font-mono font-bold text-indigo-700">@{derivedUsername}</span>
+              <span className="font-mono font-bold text-emerald-700">@{derivedUsername}</span>
             </div>
           )}
 
@@ -203,7 +203,7 @@ export default function RegisterPage() {
                   value={form.password}
                   onChange={handleChange}
                   placeholder="Min 6 characters"
-                  className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400"
+                  className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400"
                 />
                 <button
                   type="button"
@@ -231,7 +231,7 @@ export default function RegisterPage() {
                   value={form.confirm_password}
                   onChange={handleChange}
                   placeholder="Re-enter password"
-                  className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400"
+                  className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none text-sm transition-all text-slate-800 placeholder:text-slate-400"
                 />
                 <button
                   type="button"
@@ -251,7 +251,7 @@ export default function RegisterPage() {
             <button
               type="button"
               onClick={() => setShowOptionalFields((prev) => !prev)}
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1.5 cursor-pointer py-1"
+              className="text-xs font-semibold text-emerald-600 hover:text-emerald-800 inline-flex items-center gap-1.5 cursor-pointer py-1"
             >
               <GraduationCap className="w-3.5 h-3.5" />
               <span>{showOptionalFields ? 'Hide' : '+ Add'} Campus Details (Student ID, Department - Optional)</span>
@@ -269,7 +269,7 @@ export default function RegisterPage() {
                     value={form.student_id}
                     onChange={handleChange}
                     placeholder="e.g. CS2025091"
-                    className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 focus:border-indigo-500 outline-none text-xs text-slate-800 placeholder:text-slate-400"
+                    className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 focus:border-emerald-500 outline-none text-xs text-slate-800 placeholder:text-slate-400"
                   />
                 </div>
                 <div>
@@ -281,7 +281,7 @@ export default function RegisterPage() {
                     value={form.department}
                     onChange={handleChange}
                     placeholder="e.g. Computer Science / Block B"
-                    className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 focus:border-indigo-500 outline-none text-xs text-slate-800 placeholder:text-slate-400"
+                    className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 focus:border-emerald-500 outline-none text-xs text-slate-800 placeholder:text-slate-400"
                   />
                 </div>
               </div>
@@ -292,7 +292,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/25 inline-flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 hover:shadow-lg active:scale-[0.99] mt-3"
+            className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/25 inline-flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 hover:shadow-lg active:scale-[0.99] mt-3"
           >
             <UserPlus className="w-4 h-4" />
             {loading ? 'Creating Student Account...' : 'Create Student Account'}
@@ -303,7 +303,7 @@ export default function RegisterPage() {
         <div className="pt-2 text-center border-t border-slate-100">
           <p className="text-xs text-slate-500">
             Already have an account?{' '}
-            <Link to="/login" className="font-bold text-indigo-600 hover:text-indigo-700 hover:underline">
+            <Link to="/login" className="font-bold text-emerald-600 hover:text-emerald-700 hover:underline">
               Sign In
             </Link>
           </p>

@@ -20,7 +20,7 @@ export default function CartPage() {
           action={
             <Link
               to="/login"
-              className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20"
+              className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20"
             >
               Sign In Now
             </Link>
@@ -49,7 +49,7 @@ export default function CartPage() {
           action={
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20"
             >
               Browse Campus Products
               <ArrowRight className="w-4 h-4" />
@@ -76,7 +76,7 @@ export default function CartPage() {
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               My Campus Cart
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
               {cart.total_items} {cart.total_items === 1 ? 'item' : 'items'}
             </span>
           </div>
@@ -95,11 +95,11 @@ export default function CartPage() {
 
       {/* Multi-shop order splitting highlight banner */}
       {cart.shop_count > 1 && (
-        <div className="flex items-start gap-3 p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200 text-indigo-950 text-xs sm:text-sm">
-          <Info className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-3 p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-emerald-950 text-xs sm:text-sm">
+          <Info className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
           <div>
             <span className="font-extrabold">Smart Multi-Shop Splitting:</span> Your cart contains items from{' '}
-            <strong className="text-indigo-700">{cart.shop_count} different stores</strong>. At checkout, CampusCart creates{' '}
+            <strong className="text-emerald-700">{cart.shop_count} different stores</strong>. At checkout, CampusCart creates{' '}
             <strong>{cart.shop_count} separate store orders</strong> under one master order group, so each shop prepares and updates your counter pickup independently!
           </div>
         </div>
@@ -113,9 +113,9 @@ export default function CartPage() {
               <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <Link
                   to={`/shops/${group.shop_id}`}
-                  className="font-extrabold text-slate-900 hover:text-indigo-600 inline-flex items-center gap-2 text-sm transition-colors"
+                  className="font-extrabold text-slate-900 hover:text-emerald-600 inline-flex items-center gap-2 text-sm transition-colors"
                 >
-                  <Store className="w-4 h-4 text-indigo-600" />
+                  <Store className="w-4 h-4 text-emerald-600" />
                   {group.shop_name}
                 </Link>
                 <span className="text-xs text-slate-500 inline-flex items-center gap-1 font-medium">
@@ -138,7 +138,7 @@ export default function CartPage() {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-indigo-400 font-extrabold text-sm">
+                        <div className="w-full h-full flex items-center justify-center text-emerald-500 font-extrabold text-sm">
                           {item.product_name.slice(0, 2).toUpperCase()}
                         </div>
                       )}
@@ -147,7 +147,7 @@ export default function CartPage() {
                     <div className="flex-1 min-w-0">
                       <Link
                         to={`/products/${item.product_id}`}
-                        className="font-bold text-slate-900 hover:text-indigo-600 text-sm sm:text-base line-clamp-1 transition-colors"
+                        className="font-bold text-slate-900 hover:text-emerald-600 text-sm sm:text-base line-clamp-1 transition-colors"
                       >
                         {item.product_name}
                       </Link>
@@ -167,7 +167,7 @@ export default function CartPage() {
                       <div className="inline-flex items-center border border-slate-200 rounded-xl bg-slate-50 shadow-xs">
                         <button
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                          className="p-2 text-slate-600 hover:text-indigo-600 cursor-pointer active:scale-95 transition-transform"
+                          className="p-2 text-slate-600 hover:text-emerald-600 cursor-pointer active:scale-95 transition-transform"
                           aria-label="Decrease quantity"
                         >
                           <Minus className="w-3.5 h-3.5" />
@@ -176,7 +176,7 @@ export default function CartPage() {
                         <button
                           onClick={() => updateQuantity(item.id, item.quantity + 1)}
                           disabled={item.quantity >= item.stock_quantity}
-                          className="p-2 text-slate-600 hover:text-indigo-600 disabled:opacity-30 cursor-pointer active:scale-95 transition-transform"
+                          className="p-2 text-slate-600 hover:text-emerald-600 disabled:opacity-30 cursor-pointer active:scale-95 transition-transform"
                           aria-label="Increase quantity"
                         >
                           <Plus className="w-3.5 h-3.5" />
@@ -267,12 +267,12 @@ export default function CartPage() {
                 <span className="font-extrabold text-slate-900 text-base">To Pay</span>
                 <p className="text-[11px] text-slate-400">Inclusive of all campus discounts</p>
               </div>
-              <span className="font-extrabold text-2xl text-indigo-600">{formatINR(cart.grand_total)}</span>
+              <span className="font-extrabold text-2xl text-emerald-600">{formatINR(cart.grand_total)}</span>
             </div>
 
             <button
               onClick={() => navigate('/checkout')}
-              className="w-full py-3.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-lg shadow-indigo-600/25 inline-flex items-center justify-center gap-2 transition-all cursor-pointer hover:shadow-xl active:scale-[0.99]"
+              className="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 inline-flex items-center justify-center gap-2 transition-all cursor-pointer hover:shadow-xl active:scale-[0.99]"
             >
               <span>Proceed to Pickup Checkout</span>
               <ArrowRight className="w-4 h-4" />
